@@ -1,0 +1,729 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+<Layout title="ข้อสอบจำลอง Chapter 5" description="Internetwork Chapter 5 — ข้อสอบจำลอง 48 ข้อ ครอบคลุม VTP, DTP, EtherChannel (PAgP/LACP), Load Balancing, Troubleshooting และ Private VLANs">
+
+  <header class="masthead">
+    <p class="eyebrow" style="color:var(--slate)">Internetwork · Chapter 5 · VLAN Trunks &amp; EtherChannel</p>
+    <h1>ข้อสอบจำลอง Chapter 5</h1>
+    <p class="deck">48 ข้อ ครอบคลุมเนื้อหา Chapter 5 ทั้งหมด: VTP (โหมด/เวอร์ชัน/Configuration Revision), DTP (การเจรจา Trunk), EtherChannel (Static/PAgP/LACP), การอ่านสถานะ show etherchannel summary, LACP Tuning, Load Balancing, การไล่ปัญหา, และ Private VLANs — กดเลือกคำตอบได้จริง เลือกแล้วขึ้นถูก/ผิดทันทีพร้อมคำอธิบาย</p>
+    <div class="credit-bar">
+      <span>48 ข้อ</span><span>6 หัวข้อ</span><span>กดตอบได้จริง</span>
+    </div>
+  </header>
+
+  <div class="score-bar" id="scoreBar">
+    <span>ทำแล้ว <b id="scoreDone">0</b>/48 ข้อ</span>
+    <span>ถูก <b id="scoreCorrect">0</b> ข้อ</span>
+    <button type="button" id="resetMock">เริ่มใหม่</button>
+  </div>
+
+  <section>
+    <div class="sec-head"><span class="sec-tag">01</span><h2>VTP — VLAN Trunking Protocol</h2></div>
+    <p class="sec-sub">โหมด, เวอร์ชัน, และกับดัก Configuration Revision Number</p>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 1</p>
+      <p class="mcq-q">VTP มีกี่โหมด อะไรบ้าง?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> 2 โหมด: Server, Client</li>
+        <li data-letter="B"><b>B</b> 4 โหมด: Server, Client, Transparent, Off</li>
+        <li data-letter="C"><b>C</b> 3 โหมด: Master, Slave, Backup</li>
+        <li data-letter="D"><b>D</b> 5 โหมด</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 2</p>
+      <p class="mcq-q">VTP Transparent Mode มีพฤติกรรมอย่างไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> ไม่รับ/ไม่ส่งผลของการเปลี่ยนแปลง VLAN ของตัวเองเข้าฐานข้อมูล VTP กลาง แต่ยัง forward advertisement ที่ผ่านมาต่อได้ และแก้ VLAN ของตัวเองได้อิสระ</li>
+        <li data-letter="B"><b>B</b> รับทุกการเปลี่ยนแปลงจาก Server เหมือน Client</li>
+        <li data-letter="C"><b>C</b> ปิดพอร์ต Trunk ทั้งหมดอัตโนมัติ</li>
+        <li data-letter="D"><b>D</b> ไม่สามารถแก้ไข VLAN ของตัวเองได้เลย</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 3</p>
+      <p class="mcq-q">VTP Client Mode มีพฤติกรรมอย่างไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> แก้ไข VLAN ของตัวเองได้อิสระ ไม่ต้องรอ Server</li>
+        <li data-letter="B"><b>B</b> รับการเปลี่ยนแปลงจาก Server เท่านั้น แก้ไข VLAN ของตัวเองโดยตรงไม่ได้</li>
+        <li data-letter="C"><b>C</b> เป็นผู้แจกจ่าย VLAN Database ให้สวิตช์อื่นแทน Server</li>
+        <li data-letter="D"><b>D</b> ไม่รับ VTP advertisement ใดๆ เลย</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 4</p>
+      <p class="mcq-q">VTP มีกี่เวอร์ชัน อะไรบ้าง?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> v1, v2, v3</li>
+        <li data-letter="B"><b>B</b> v1, v2 เท่านั้น</li>
+        <li data-letter="C"><b>C</b> v2, v3, v4</li>
+        <li data-letter="D"><b>D</b> มีเวอร์ชันเดียว</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 5</p>
+      <p class="mcq-q">VTP มีการโฆษณา (advertisement) กี่ประเภท อะไรบ้าง?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> 2 ประเภท: Full, Partial</li>
+        <li data-letter="B"><b>B</b> 3 ประเภท: Summary Advertisement, Subset Advertisement, Client Request</li>
+        <li data-letter="C"><b>C</b> 1 ประเภทเดียว</li>
+        <li data-letter="D"><b>D</b> 4 ประเภท</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 6</p>
+      <p class="mcq-q">Configuration Revision Number ของ VTP คืออะไร และอันตรายอย่างไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> เลขระบุเวอร์ชันของ IOS ไม่เกี่ยวกับ VLAN</li>
+        <li data-letter="B"><b>B</b> เลขที่เพิ่มทุกครั้งที่แก้ VLAN Database — ถ้าเอาสวิตช์เก่าที่มีเลขสูงกว่ามาต่อเข้าเครือข่าย มันจะ "ชนะ" และเขียนทับฐานข้อมูล VLAN ทั้งเครือข่ายทันที แม้จะเป็นข้อมูลเก่า/ผิด</li>
+        <li data-letter="C"><b>C</b> เลขที่ใช้ระบุจำนวนพอร์ตของสวิตช์</li>
+        <li data-letter="D"><b>D</b> ไม่มีผลกระทบใดๆ ต่อเครือข่าย</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b> — อันตรายที่สุดของ VTP คือสวิตช์ตัวใหม่ (revision สูงกว่าเพราะเคยถูกทดสอบมาก่อน) เขียนทับฐานข้อมูลจริงทั้งเครือข่าย</div></details>
+    </div>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 7</p>
+      <p class="mcq-q">วิธีแก้ปัญหา Configuration Revision Number สูงผิดปกติ (reset กลับเป็น 0) ทำอย่างไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> เปลี่ยนชื่อ VTP domain ไปเป็นชื่ออื่นแล้วเปลี่ยนกลับมาชื่อเดิม — Revision Number จะรีเซ็ตเป็น 0</li>
+        <li data-letter="B"><b>B</b> Restart สวิตช์เฉยๆ Revision Number จะรีเซ็ตเอง</li>
+        <li data-letter="C"><b>C</b> ปิด VTP ทั้งเครือข่ายถาวร</li>
+        <li data-letter="D"><b>D</b> ไม่มีวิธีแก้ ต้องเปลี่ยนสวิตช์ใหม่</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b> — trick มาตรฐาน: เปลี่ยนชื่อ domain ไปกลับเพื่อบังคับ revision reset</div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 8</p>
+      <p class="mcq-q">คำสั่งตั้งค่า VTP mode คือข้อใด?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> vtp state server</li>
+        <li data-letter="B"><b>B</b> vtp mode server</li>
+        <li data-letter="C"><b>C</b> mode vtp server</li>
+        <li data-letter="D"><b>D</b> switch vtp server</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 9</p>
+      <p class="mcq-q">คำสั่งดูสถานะ VTP ปัจจุบันคือข้อใด?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> show vtp status</li>
+        <li data-letter="B"><b>B</b> show vtp summary</li>
+        <li data-letter="C"><b>C</b> show vlan vtp</li>
+        <li data-letter="D"><b>D</b> show running vtp</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 10</p>
+      <p class="mcq-q">คำสั่งตั้ง VTP domain และ password คือข้อใด?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> vtp name &lt;domain&gt; / vtp secret &lt;password&gt;</li>
+        <li data-letter="B"><b>B</b> vtp domain &lt;domain&gt; / vtp password &lt;password&gt;</li>
+        <li data-letter="C"><b>C</b> domain vtp &lt;domain&gt; / password vtp &lt;password&gt;</li>
+        <li data-letter="D"><b>D</b> vtp domain-name &lt;domain&gt; / vtp key &lt;password&gt;</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-tag">02</span><h2>DTP — Dynamic Trunking Protocol</h2></div>
+    <p class="sec-sub">การเจรจาว่าพอร์ตจะกลายเป็น Trunk หรือไม่ และความเสี่ยงด้านความปลอดภัย</p>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 11</p>
+      <p class="mcq-q">DTP มีโหมดอะไรบ้าง?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> Trunk, Dynamic Desirable, Dynamic Auto (และ Access/nonegotiate)</li>
+        <li data-letter="B"><b>B</b> Server, Client, Transparent</li>
+        <li data-letter="C"><b>C</b> Active, Passive เท่านั้น</li>
+        <li data-letter="D"><b>D</b> Primary, Secondary</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 12</p>
+      <p class="mcq-q">ถ้าพอร์ตทั้งสองฝั่งตั้งเป็น Dynamic Auto ทั้งคู่ ผลลัพธ์คืออะไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> กลายเป็น Trunk เสมอ</li>
+        <li data-letter="B"><b>B</b> ไม่กลายเป็น Trunk — ทั้งคู่ "รอให้อีกฝั่งเริ่ม" เหมือนกัน จึงไม่มีใครเริ่มก่อน (รูปแบบเดียวกับ Auto+Auto ของ PAgP/LACP)</li>
+        <li data-letter="C"><b>C</b> พอร์ตถูกปิดอัตโนมัติ</li>
+        <li data-letter="D"><b>D</b> ขึ้นอยู่กับว่าฝั่งไหนมี MAC ต่ำกว่า</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b> — Auto+Auto = ไม่มีใครขอเปิดก่อน จบด้วย Access ไม่ใช่ Trunk</div></details>
+    </div>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 13</p>
+      <p class="mcq-q">ถ้าฝั่งหนึ่งตั้ง Trunk (unconditional) และอีกฝั่งตั้ง Dynamic Auto ผลลัพธ์คืออะไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> กลายเป็น Trunk — ฝั่ง Trunk ยืนยันเปิดเสมอ ฝั่ง Auto ตอบรับเมื่อถูกขอ</li>
+        <li data-letter="B"><b>B</b> ไม่กลายเป็น Trunk</li>
+        <li data-letter="C"><b>C</b> เกิด Error ที่พอร์ตทันที</li>
+        <li data-letter="D"><b>D</b> กลายเป็น Access เท่านั้น</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 14</p>
+      <p class="mcq-q">ความเสี่ยงด้านความปลอดภัยของ DTP คืออะไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> DTP เข้ารหัสข้อมูลไม่ได้มาตรฐาน</li>
+        <li data-letter="B"><b>B</b> DTP ไม่มีการยืนยันตัวตน (authentication) — ผู้โจมตีปลอมพอร์ตเป็น Dynamic Desirable แล้วขอเปิด Trunk กับสวิตช์ที่ตั้ง Dynamic Auto ได้ (VLAN Hopping)</li>
+        <li data-letter="C"><b>C</b> DTP ใช้ได้กับ Cisco เท่านั้น</li>
+        <li data-letter="D"><b>D</b> ไม่มีความเสี่ยงใดๆ</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 15</p>
+      <p class="mcq-q">วิธีป้องกันความเสี่ยงของ DTP ที่ถูกต้องคือข้อใด?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> ใช้ <code>switchport nonegotiate</code> บนพอร์ตที่ตั้งเป็น Trunk/Access ตายตัวอยู่แล้ว เพื่อปิดการเจรจา DTP ไปเลย</li>
+        <li data-letter="B"><b>B</b> เปลี่ยน VTP password ให้ยากขึ้น</li>
+        <li data-letter="C"><b>C</b> ปิด Spanning Tree ทั้งหมด</li>
+        <li data-letter="D"><b>D</b> ไม่มีวิธีป้องกัน</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 16</p>
+      <p class="mcq-q">Dynamic Desirable ต่างจาก Dynamic Auto อย่างไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> ทั้งสองแบบทำงานเหมือนกันทุกประการ</li>
+        <li data-letter="B"><b>B</b> Desirable = เริ่มขอเปิด Trunk เองเชิงรุก, Auto = รอให้อีกฝั่งขอมาก่อนเท่านั้น</li>
+        <li data-letter="C"><b>C</b> Desirable ใช้กับ Router เท่านั้น</li>
+        <li data-letter="D"><b>D</b> Auto เข้ารหัสข้อมูลได้ Desirable ไม่ได้</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-tag">03</span><h2>EtherChannel — พื้นฐานและวิธีสร้าง 3 แบบ</h2></div>
+    <p class="sec-sub">Static / PAgP / LACP และคำสั่ง configure บน Port-channel</p>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 17</p>
+      <p class="mcq-q">EtherChannel คือมาตรฐานใด และรวมสายได้สูงสุดเท่าไหร่?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> 802.1Q รวมได้สูงสุด 4 active</li>
+        <li data-letter="B"><b>B</b> 802.3ad รวมได้สูงสุด 8 active + 8 standby</li>
+        <li data-letter="C"><b>C</b> 802.1D รวมได้ไม่จำกัด</li>
+        <li data-letter="D"><b>D</b> 802.1w รวมได้สูงสุด 16 active</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 18</p>
+      <p class="mcq-q">การ config พารามิเตอร์ของ EtherChannel (เช่น trunk, VLAN allowed) ควรทำที่จุดใด?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> บน Port-channel interface (virtual) — สวิตช์จะ sync ค่าลงไปที่สมาชิกให้เอง ไม่ต้องตั้งทีละพอร์ตกายภาพ</li>
+        <li data-letter="B"><b>B</b> ต้องตั้งซ้ำทีละพอร์ตกายภาพทุกพอร์ตแยกกัน</li>
+        <li data-letter="C"><b>C</b> ตั้งที่ VLAN Database เท่านั้น</li>
+        <li data-letter="D"><b>D</b> ไม่สามารถตั้งค่าอะไรได้เลยหลังสร้าง EtherChannel</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 19</p>
+      <p class="mcq-q">การสร้าง EtherChannel แบบ Static ("on") ใช้คำสั่งใด และมีข้อเสียอะไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> channel-group &lt;n&gt; mode active — ไม่มีข้อเสีย</li>
+        <li data-letter="B"><b>B</b> channel-group &lt;n&gt; mode on — ไม่มีการเจรจาใดๆ ทั้งคู่ต้องตั้ง on เหมือนกันเป๊ะ ผิดพลาด config จะไม่รู้เพราะไม่มี protocol แจ้งเตือน</li>
+        <li data-letter="C"><b>C</b> channel-group &lt;n&gt; mode desirable — ต้องมี Cisco เท่านั้น</li>
+        <li data-letter="D"><b>D</b> channel-group &lt;n&gt; mode passive — เจรจาอัตโนมัติเสมอ</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 20</p>
+      <p class="mcq-q">PAgP (Port Aggregation Protocol) ใช้คำสั่งโหมดใด และเป็นมาตรฐานของใคร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> mode desirable / mode auto — เป็นโปรโตคอลของ Cisco เท่านั้น</li>
+        <li data-letter="B"><b>B</b> mode active / mode passive — เป็นมาตรฐานเปิด IEEE</li>
+        <li data-letter="C"><b>C</b> mode on เท่านั้น — เป็นของ Cisco</li>
+        <li data-letter="D"><b>D</b> mode server / mode client — เป็นของ Cisco</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 21</p>
+      <p class="mcq-q">PAgP mode desirable non-silent มีความหมายอย่างไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> รอให้อีกฝั่งขอเปิดก่อนเท่านั้น</li>
+        <li data-letter="B"><b>B</b> เริ่มขอเปิด PAgP เชิงรุก (desirable) และต้องเห็นทราฟฟิกจริงเข้ามาก่อนถึงจะยืนยันสถานะ (non-silent)</li>
+        <li data-letter="C"><b>C</b> ปิดการเจรจา PAgP ไปเลย</li>
+        <li data-letter="D"><b>D</b> ใช้ได้เฉพาะกับ LACP เท่านั้น</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 22</p>
+      <p class="mcq-q">LACP (Link Aggregation Control Protocol) ใช้คำสั่งโหมดใด และเป็นมาตรฐานของใคร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> mode active / mode passive — เป็นมาตรฐานเปิด IEEE 802.3ad ใช้ข้ามยี่ห้อได้</li>
+        <li data-letter="B"><b>B</b> mode desirable / mode auto — เป็นของ Cisco</li>
+        <li data-letter="C"><b>C</b> mode on เท่านั้น</li>
+        <li data-letter="D"><b>D</b> mode server / mode client</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 23</p>
+      <p class="mcq-q">กรณี Passive+Passive ของ LACP (เหมือน Auto+Auto ของ PAgP) ผลลัพธ์คืออะไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> กลายเป็น EtherChannel ปกติ</li>
+        <li data-letter="B"><b>B</b> ไม่กลายเป็น EtherChannel — ทั้งคู่รอให้อีกฝั่งเริ่มก่อนเหมือนกัน ไม่มีใครเริ่ม</li>
+        <li data-letter="C"><b>C</b> พอร์ตถูกปิดถาวร</li>
+        <li data-letter="D"><b>D</b> ใช้ได้เฉพาะ VLAN 1</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b> — รูปแบบเดียวกับ Auto+Auto ของ DTP/PAgP ทั้งหมดคือ "รอ" ชนกัน จบด้วยไม่เกิดผล</div></details>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-tag">04</span><h2>show etherchannel summary — อ่านสถานะจากแลปจริง</h2></div>
+    <p class="sec-sub">รหัสสถานะ U/D/S/R/M/P/H/I</p>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 24</p>
+      <p class="mcq-q">รหัสสถานะ "U" ใน show etherchannel summary หมายถึงอะไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> In use — พอร์ต/channel นี้กำลังใช้งานอยู่จริง</li>
+        <li data-letter="B"><b>B</b> Unknown — สถานะไม่ทราบ</li>
+        <li data-letter="C"><b>C</b> Unbundled — ยังไม่รวมกลุ่ม</li>
+        <li data-letter="D"><b>D</b> Unstable — ไม่เสถียร</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 25</p>
+      <p class="mcq-q">รหัสสถานะ "P" (สมาชิกพอร์ต) ใน show etherchannel summary หมายถึงอะไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> Passive — โหมด LACP</li>
+        <li data-letter="B"><b>B</b> Bundled in port-channel — พอร์ตนี้ถูกรวมเข้า channel และใช้งานอยู่จริง</li>
+        <li data-letter="C"><b>C</b> Pending — รอการยืนยัน</li>
+        <li data-letter="D"><b>D</b> Priority — ระดับความสำคัญ</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 26</p>
+      <p class="mcq-q">รหัสสถานะ "H" (สมาชิกพอร์ต) ใน show etherchannel summary หมายถึงอะไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> Hot-standby — พอร์ตสำรอง ยังไม่ถูกใช้งานจริง (เกินโควตา active หรือรอสลับเข้าแทน)</li>
+        <li data-letter="B"><b>B</b> Half-duplex — โหมดสื่อสารครึ่งอัตรา</li>
+        <li data-letter="C"><b>C</b> Hardware error</li>
+        <li data-letter="D"><b>D</b> High priority</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 27</p>
+      <p class="mcq-q">จากแลปจริง Po3 เป็น LACP มี SU status พร้อมสมาชิก 3×P และ 1×H เกิดจากอะไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> ตั้งค่าผิดพลาดทั้งหมด</li>
+        <li data-letter="B"><b>B</b> ตั้ง max-bundle ไว้ที่ 3 — สมาชิกตัวที่ 4 จึงตกไปเป็น Hot-standby (H) แทนที่จะ active</li>
+        <li data-letter="C"><b>C</b> LACP รองรับสมาชิกได้สูงสุด 3 เท่านั้น</li>
+        <li data-letter="D"><b>D</b> พอร์ตตัวที่ 4 เสียหาย</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 28</p>
+      <p class="mcq-q">รหัสสถานะ "D" ใน show etherchannel summary หมายถึงอะไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> Down — พอร์ต/channel นี้ล่มอยู่ ใช้งานไม่ได้</li>
+        <li data-letter="B"><b>B</b> Desirable — โหมด PAgP</li>
+        <li data-letter="C"><b>C</b> Default — ค่าเริ่มต้น</li>
+        <li data-letter="D"><b>D</b> Disabled ถาวร ไม่สามารถเปิดใช้ได้อีก</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b></div></details>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-tag">05</span><h2>LACP Tuning &amp; Load Balancing</h2></div>
+    <p class="sec-sub">System Priority ≠ ต้องเป็นเลขคูณ 4096 (ต่างจาก STP), Load Balancing ใช้ hash</p>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 29</p>
+      <p class="mcq-q">LACP System Priority ใช้ทำอะไร และมีข้อจำกัดค่าอย่างไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> เลือก Root Bridge เหมือน STP — ต้องเป็นเลขคูณ 4096</li>
+        <li data-letter="B"><b>B</b> เลือกว่าฝั่งไหนเป็น "Master" ในการตัดสินใจ Active/Standby ของสมาชิก — ไม่มีข้อบังคับต้องเป็นเลขคูณ 4096 เหมือน STP Priority</li>
+        <li data-letter="C"><b>C</b> กำหนด Bandwidth ของ Port-channel</li>
+        <li data-letter="D"><b>D</b> ใช้เข้ารหัสข้อมูลระหว่างสวิตช์</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 30</p>
+      <p class="mcq-q">LACP Port Priority (Interface Priority) ใช้ทำอะไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> เลือกว่าพอร์ตไหนควรเป็น Active ก่อน เมื่อจำนวนสมาชิกเกินโควตา 8 active — ตัดสินฝั่งที่มี System Priority ต่ำกว่าเป็นผู้กำหนด</li>
+        <li data-letter="B"><b>B</b> กำหนดความเร็ว (speed) ของพอร์ต</li>
+        <li data-letter="C"><b>C</b> เลือก VLAN ที่พอร์ตนั้นอยู่</li>
+        <li data-letter="D"><b>D</b> ไม่มีผลใดๆ ต่อการทำงาน</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 31</p>
+      <p class="mcq-q">min-links และ max-bundle ของ LACP ใช้ทำอะไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> กำหนดความเร็วขั้นต่ำ/สูงสุดของแต่ละพอร์ต</li>
+        <li data-letter="B"><b>B</b> min-links = จำนวนสมาชิก active ขั้นต่ำที่ channel ต้องมีถึงจะ up, max-bundle = จำนวนสมาชิก active สูงสุดที่ยอมให้ทำงานพร้อมกัน</li>
+        <li data-letter="C"><b>C</b> ทั้งสองใช้กำหนดจำนวน VLAN สูงสุด</li>
+        <li data-letter="D"><b>D</b> ไม่มีผลต่อ EtherChannel</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 32</p>
+      <p class="mcq-q">LACP Fast ต่างจากค่า default อย่างไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> ส่ง LACPDU ทุก 1 วินาที (timeout 3s) แทนค่า default ทุก 30 วินาที (timeout 90s) — ตรวจจับลิงก์ตายได้เร็วขึ้น</li>
+        <li data-letter="B"><b>B</b> เพิ่มความเร็ว Bandwidth ของ Port-channel</li>
+        <li data-letter="C"><b>C</b> ปิดการเจรจา LACP ไปเลย</li>
+        <li data-letter="D"><b>D</b> ใช้ได้เฉพาะกับ Static EtherChannel เท่านั้น</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 33</p>
+      <p class="mcq-q">EtherChannel กระจายทราฟฟิกด้วยวิธีใด?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> Round-robin สลับพอร์ตทีละเฟรม</li>
+        <li data-letter="B"><b>B</b> Hash ค่าจากฟิลด์ที่กำหนด (เช่น src-mac, src-dst-ip) แล้วคำนวณว่าเฟรมนั้นควรไปพอร์ตไหน — ไม่ใช่ round-robin</li>
+        <li data-letter="C"><b>C</b> สุ่มเลือกพอร์ตทุกครั้ง</li>
+        <li data-letter="D"><b>D</b> ส่งทุกพอร์ตพร้อมกันเสมอ (broadcast)</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 34</p>
+      <p class="mcq-q">ค่า default Load Balancing บน Catalyst 3650/2960 คืออะไร และมีข้อเสียแบบใด?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> src-mac — ถ้าทราฟฟิกทั้งหมดมาจาก Router ตัวเดียว (MAC เดียว) hash จะออกมาค่าเดียวเสมอ ทำให้ใช้แค่พอร์ตเดียวจริง ไม่กระจายโหลด</li>
+        <li data-letter="B"><b>B</b> dst-ip — ไม่มีข้อเสียใดๆ</li>
+        <li data-letter="C"><b>C</b> round-robin — กระจายโหลดสมบูรณ์แบบเสมอ</li>
+        <li data-letter="D"><b>D</b> src-dst-port — ใช้ได้กับทุกกรณีไม่มีข้อจำกัด</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 35</p>
+      <p class="mcq-q">วิธีแก้ปัญหา "ทราฟฟิกจาก Router ตัวเดียวใช้แค่พอร์ตเดียว" คือข้อใด?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> เปลี่ยนไปใช้ Static EtherChannel</li>
+        <li data-letter="B"><b>B</b> เปลี่ยน Load Balancing algorithm เป็น src-dst-ip หรือ src-dst-port แทน src-mac เพื่อให้ hash แปรผันตามคู่ปลายทางจริง</li>
+        <li data-letter="C"><b>C</b> เพิ่มจำนวนสมาชิกใน EtherChannel</li>
+        <li data-letter="D"><b>D</b> ไม่มีวิธีแก้</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 36</p>
+      <p class="mcq-q">จำนวนสมาชิก EtherChannel ควรเป็นเลขแบบใดเพื่อให้ hash กระจายโหลดสม่ำเสมอที่สุด?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> กำลังของ 2 (2, 4, 8) — เพราะ hash ส่วนใหญ่คำนวณแบบ modulo กับกำลังของ 2</li>
+        <li data-letter="B"><b>B</b> เลขคี่เท่านั้น</li>
+        <li data-letter="C"><b>C</b> ไม่มีผลใดๆ จำนวนเท่าไหร่ก็กระจายเท่ากันเสมอ</li>
+        <li data-letter="D"><b>D</b> ต้องเป็นเลขคูณ 3 เท่านั้น</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b></div></details>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-tag">06</span><h2>Troubleshooting EtherChannel</h2></div>
+    <p class="sec-sub">Checklist ต้องตรงกัน — ยกเว้น LACP Port Priority</p>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 37</p>
+      <p class="mcq-q">พารามิเตอร์ใดที่ "ไม่จำเป็น" ต้องตรงกันระหว่างพอร์ตสมาชิก EtherChannel (ต่างจากพารามิเตอร์อื่นทั้งหมด)?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> Native VLAN</li>
+        <li data-letter="B"><b>B</b> LACP Port Priority — เป็นค่าเฉพาะพอร์ต ใช้ตัดสิน Active/Standby เมื่อเกินโควตา ไม่จำเป็นต้องตรงกัน</li>
+        <li data-letter="C"><b>C</b> Speed/Duplex</li>
+        <li data-letter="D"><b>D</b> Allowed VLAN list</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 38</p>
+      <p class="mcq-q">รายการพารามิเตอร์ที่ต้อง "ตรงกัน" ทุกพอร์ตสมาชิกมีอะไรบ้าง (เลือกกลุ่มที่ถูกต้องที่สุด)?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> Port type/mode, Native VLAN, Allowed VLAN, Speed, Duplex, MTU, Load-interval, Storm-control</li>
+        <li data-letter="B"><b>B</b> เฉพาะ Speed เท่านั้น</li>
+        <li data-letter="C"><b>C</b> เฉพาะ VLAN เท่านั้น</li>
+        <li data-letter="D"><b>D</b> ไม่มีพารามิเตอร์ใดต้องตรงกันเลย</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 39</p>
+      <p class="mcq-q">ถ้า Port-channel ไม่ยอม "bundle up" (สมาชิกยังเป็น Independent/แยกกันอยู่) สาเหตุอันดับแรกที่ควรตรวจคือข้อใด?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> ตรวจ IP Address ของ VLAN 1</li>
+        <li data-letter="B"><b>B</b> ตรวจว่าโหมด (on/desirable/auto/active/passive) ทั้งสองฝั่งเข้ากันได้ และพารามิเตอร์ต้องตรงกัน (VLAN/Speed/Duplex/MTU) ตรงกันหรือไม่</li>
+        <li data-letter="C"><b>C</b> ตรวจ Bridge Priority ของ STP</li>
+        <li data-letter="D"><b>D</b> ตรวจ VTP Revision Number</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 40</p>
+      <p class="mcq-q">คำสั่งดูสถานะสรุปของ EtherChannel ทั้งหมดคือข้อใด?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> show etherchannel summary</li>
+        <li data-letter="B"><b>B</b> show channel status</li>
+        <li data-letter="C"><b>C</b> show port-channel detail</li>
+        <li data-letter="D"><b>D</b> show interfaces channel</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b></div></details>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-tag">07</span><h2>Private VLANs — เพิ่มเติมจาก ch5-extra</h2></div>
+    <p class="sec-sub">Primary/Isolated/Community, Promiscuous/Host Port</p>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 41</p>
+      <p class="mcq-q">Private VLAN มี VLAN ชนิดใดบ้าง?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> Primary, Secondary เท่านั้น</li>
+        <li data-letter="B"><b>B</b> Primary VLAN, Isolated VLAN (Secondary), Community VLAN (Secondary)</li>
+        <li data-letter="C"><b>C</b> Server, Client, Transparent</li>
+        <li data-letter="D"><b>D</b> Trunk, Access</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 42</p>
+      <p class="mcq-q">Isolated Port (ใน Isolated VLAN) คุยกับใครได้บ้าง?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> คุยได้กับ Promiscuous Port เท่านั้น — คุยกับ Isolated Port อื่น หรือ Community Port อื่นไม่ได้เลย</li>
+        <li data-letter="B"><b>B</b> คุยได้กับทุกพอร์ตในทุก VLAN</li>
+        <li data-letter="C"><b>C</b> คุยได้กับ Isolated Port ตัวอื่นในกลุ่มเดียวกันเท่านั้น</li>
+        <li data-letter="D"><b>D</b> ไม่สามารถคุยกับใครได้เลย</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 43</p>
+      <p class="mcq-q">Community Port คุยกับใครได้บ้าง?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> คุยได้กับ Promiscuous Port เท่านั้น เหมือน Isolated Port</li>
+        <li data-letter="B"><b>B</b> คุยได้ทั้งกับ Promiscuous Port และ Community Port อื่นที่อยู่ community เดียวกัน</li>
+        <li data-letter="C"><b>C</b> คุยได้กับทุกพอร์ตในทุก Private VLAN</li>
+        <li data-letter="D"><b>D</b> ไม่สามารถคุยกับ Promiscuous Port ได้</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 44</p>
+      <p class="mcq-q">Promiscuous Port ใช้เชื่อมต่ออุปกรณ์ประเภทใด และคุยกับใครได้บ้าง?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> เชื่อมกับ Router/Gateway/Server กลาง — คุยได้กับพอร์ตทุกประเภทใน Private VLAN นั้น (Isolated และ Community ทั้งหมด)</li>
+        <li data-letter="B"><b>B</b> เชื่อมกับ PC ผู้ใช้ทั่วไปเท่านั้น — คุยได้เฉพาะ Isolated Port</li>
+        <li data-letter="C"><b>C</b> ใช้เชื่อมต่อระหว่างสวิตช์เท่านั้น ห้ามต่อ End-device</li>
+        <li data-letter="D"><b>D</b> คุยได้เฉพาะ Community Port เท่านั้น</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 45</p>
+      <p class="mcq-q">ขั้นตอนแรกของการ config Private VLAN คือข้อใด?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> switchport mode private-vlan promiscuous</li>
+        <li data-letter="B"><b>B</b> vlan &lt;id&gt; แล้วตามด้วย private-vlan primary หรือ private-vlan isolated/community — สร้างและกำหนดชนิด VLAN ก่อน</li>
+        <li data-letter="C"><b>C</b> private-vlan association ก่อนเสมอ</li>
+        <li data-letter="D"><b>D</b> switchport trunk allowed vlan</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 46</p>
+      <p class="mcq-q">คำสั่งผูก Secondary VLAN (Isolated/Community) เข้ากับ Primary VLAN คือข้อใด?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> private-vlan association &lt;secondary-vlan-list&gt; (สั่งบน Primary VLAN)</li>
+        <li data-letter="B"><b>B</b> private-vlan primary &lt;secondary-vlan-list&gt;</li>
+        <li data-letter="C"><b>C</b> switchport mode private-vlan association</li>
+        <li data-letter="D"><b>D</b> vlan association &lt;primary-vlan&gt;</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 47</p>
+      <p class="mcq-q">Private VLAN ระหว่างสวิตช์ 2 ตัวขึ้นไป ต้องมีเงื่อนไขใดเพิ่มเติม?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> ไม่ต้องมีเงื่อนไขพิเศษใดๆ ทำงานได้ทันที</li>
+        <li data-letter="B"><b>B</b> ต้องมี Trunk เชื่อมระหว่างสวิตช์ และอนุญาต (allow) ทั้ง Primary VLAN และ Secondary VLAN ทั้งหมดผ่าน trunk นั้น</li>
+        <li data-letter="C"><b>C</b> ต้องปิด STP ทั้งสองฝั่ง</li>
+        <li data-letter="D"><b>D</b> ต้องใช้ VTP Server mode เท่านั้น</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 48</p>
+      <p class="mcq-q"><code>switchport protected</code> ต่างจาก Private VLAN อย่างไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> Protected Port ทำงานแค่ระดับสวิตช์เดียว (local) กันไม่ให้พอร์ต protected คุยกันเองบนสวิตช์ตัวเดียว แต่ไม่มีแนวคิด Primary/Isolated/Community และไม่ทำงานข้ามสวิตช์ผ่าน trunk เหมือน Private VLAN</li>
+        <li data-letter="B"><b>B</b> ทำงานเหมือนกันทุกประการ ใช้แทนกันได้เสมอ</li>
+        <li data-letter="C"><b>C</b> Protected Port ทำงานข้ามสวิตช์ได้ดีกว่า Private VLAN</li>
+        <li data-letter="D"><b>D</b> Protected Port ต้องใช้ VTP เสมอ ต่างจาก Private VLAN</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b> — Protected Port เป็นฟีเจอร์ง่ายกว่า จำกัดแค่ในสวิตช์เดียว</div></details>
+    </div>
+  </section>
+
+  <section>
+    <div class="bridge">
+      <b>อยากทวนก่อนทำอีกรอบ:</b> กลับไปอ่าน <a href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/ch5`}>Chapter 5: VLAN Trunks &amp; EtherChannel</a> และ <a href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/ch5-extra`}>เพิ่มเติม: Private VLANs</a>
+    </div>
+  </section>
+
+  <footer>
+    Internetwork · ข้อสอบจำลอง Chapter 5 · 48 ข้อ · เรียบเรียงจากเนื้อหา Chapter 5: VLAN Trunks &amp; EtherChannel และ Private VLANs
+  </footer>
+
+  <style>
+    .score-bar{
+      position:sticky;top:0;z-index:5;
+      display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+      background:var(--slate-soft);border:1px solid var(--slate);border-radius:12px;
+      padding:12px 18px;margin:0 0 24px;font-size:.88rem;color:var(--ink);
+    }
+    .score-bar b{font-family:var(--mono);color:var(--slate);font-size:1rem}
+    .score-bar button{
+      margin-left:auto;border:1px solid var(--slate);background:var(--card);color:var(--slate);
+      font-family:var(--sans);font-size:.82rem;font-weight:700;padding:6px 14px;border-radius:999px;
+      cursor:pointer;transition:background .15s;
+    }
+    .score-bar button:hover{background:var(--slate);color:#fff}
+
+    .mcq{border:1px solid var(--rule-soft);border-radius:14px;padding:22px 24px;margin-bottom:14px;background:var(--card)}
+    .mcq-n{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--slate);font-weight:700;margin:0 0 8px}
+    .mcq-q{margin:0 0 12px;font-size:.98rem;color:var(--ink);font-weight:600;line-height:1.6}
+    .mcq-opts{list-style:none;margin:0 0 4px;padding:0;display:flex;flex-direction:column;gap:7px}
+    .mcq-opts li{padding:8px 12px;border:1px solid var(--rule-soft);border-radius:8px;font-size:.9rem;color:var(--ink-2);cursor:pointer;transition:border-color .12s, background .12s, transform .1s}
+    .mcq-opts li:hover{border-color:var(--slate);transform:translateX(2px)}
+    .mcq-opts li b{font-family:var(--mono);color:var(--slate);margin-right:8px}
+    .mcq[data-locked="1"] .mcq-opts li{cursor:default}
+    .mcq[data-locked="1"] .mcq-opts li:hover{transform:none}
+    .mcq-opts li.is-correct{border-color:var(--fwd);background:var(--fwd-soft);color:var(--ink)}
+    .mcq-opts li.is-correct b{color:var(--fwd)}
+    .mcq-opts li.is-wrong{border-color:var(--coral);background:var(--coral-soft);color:var(--ink)}
+    .mcq-opts li.is-wrong b{color:var(--coral)}
+    .mcq details{margin-top:12px}
+    .mcq summary{cursor:pointer;color:var(--slate);font-weight:700;font-size:.85rem;list-style:none}
+    .mcq summary::-webkit-details-marker{display:none}
+    .mcq summary::before{content:"▸ "}
+    .mcq details[open] summary::before{content:"▾ "}
+    .mcq-answer{margin-top:10px;padding-top:10px;border-top:1px dashed var(--rule);font-size:.88rem;color:var(--ink-2);line-height:1.6}
+    .mcq-answer b{color:var(--fwd)}
+
+    @media (max-width:640px){
+      .score-bar{gap:10px 16px}
+      .score-bar button{margin-left:0}
+    }
+  </style>
+
+  <script>
+    (function () {
+      const doneEl = document.getElementById("scoreDone");
+      const correctEl = document.getElementById("scoreCorrect");
+      const resetBtn = document.getElementById("resetMock");
+      let done = 0;
+      let correct = 0;
+
+      function updateScore() {
+        if (doneEl) doneEl.textContent = String(done);
+        if (correctEl) correctEl.textContent = String(correct);
+      }
+
+      document.querySelectorAll(".mcq[data-answer]").forEach((mcq) => {
+        const answer = mcq.getAttribute("data-answer");
+        mcq.querySelectorAll(".mcq-opts li").forEach((li) => {
+          li.addEventListener("click", () => {
+            if (mcq.getAttribute("data-locked") === "1") return;
+            mcq.setAttribute("data-locked", "1");
+
+            const letter = li.getAttribute("data-letter");
+            const isCorrect = letter === answer;
+            li.classList.add(isCorrect ? "is-correct" : "is-wrong");
+
+            if (!isCorrect) {
+              const correctLi = mcq.querySelector('.mcq-opts li[data-letter="' + answer + '"]');
+              if (correctLi) correctLi.classList.add("is-correct");
+            }
+
+            const details = mcq.querySelector("details");
+            if (details) details.open = true;
+
+            done += 1;
+            if (isCorrect) correct += 1;
+            updateScore();
+          });
+        });
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", () => location.reload());
+      }
+    })();
+  </script>
+
+</Layout>

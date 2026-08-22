@@ -1,0 +1,558 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+<Layout title="ข้อสอบจำลอง Chapter 3" description="Internetwork Chapter 3 — ข้อสอบจำลอง 35 ข้อ ครอบคลุม Root Placement, Cost/Port-Priority Tuning, PortFast, BPDU Guard/Filter, Root Guard, Loop Guard, UplinkFast, BackboneFast, UDLD">
+
+  <header class="masthead">
+    <p class="eyebrow" style="color:var(--gold)">Internetwork · Chapter 3 · Advanced STP Tuning</p>
+    <h1>ข้อสอบจำลอง Chapter 3</h1>
+    <p class="deck">35 ข้อ ครอบคลุมเนื้อหา Chapter 3 ทั้งหมด: Root Placement และกับดักเรื่อง Priority, ผลข้างเคียงของการปรับ Cost ข้าม VLAN, ลำดับ 3 วิธีคุมเส้นทาง, 5 เครื่องมือป้องกันพอร์ต (PortFast/BPDU Guard/BPDU Filter/Root Guard/Loop Guard), และ UplinkFast/BackboneFast/UDLD — กดเลือกคำตอบได้จริง เลือกแล้วขึ้นถูก/ผิดทันทีพร้อมคำอธิบาย</p>
+    <div class="credit-bar">
+      <span>35 ข้อ</span><span>4 หัวข้อ</span><span>กดตอบได้จริง</span>
+    </div>
+  </header>
+
+  <div class="score-bar" id="scoreBar">
+    <span>ทำแล้ว <b id="scoreDone">0</b>/35 ข้อ</span>
+    <span>ถูก <b id="scoreCorrect">0</b> ข้อ</span>
+    <button type="button" id="resetMock">เริ่มใหม่</button>
+  </div>
+
+  <section>
+    <div class="sec-head"><span class="sec-tag">01</span><h2>Root Placement และกับดักเรื่อง Priority</h2></div>
+    <p class="sec-sub">ตัวเลข priority ที่ได้จริงจากแลป ต่างจากที่ตำราสรุปไว้แบบง่ายเกินไป</p>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 1</p>
+      <p class="mcq-q">คำสั่ง <code>spanning-tree vlan &lt;id&gt; root primary</code> มีผลอย่างไร ถ้าสวิตช์นั้นเป็น Root ของ VLAN นั้นอยู่แล้ว (จาก MAC ต่ำสุดตามปกติ)?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> กระโดดไปที่ priority 24576 เสมอไม่ว่ากรณีใด</li>
+        <li data-letter="B"><b>B</b> แค่ลด priority ปัจจุบันลงอีกขั้น (32768 − 4096 = 28672) ไม่กระโดดไปเป้าหมายมาตรฐาน เพราะไม่จำเป็นต้องกระโดดไกลก็ชนะอยู่แล้ว</li>
+        <li data-letter="C"><b>C</b> ไม่มีผลใดๆ เลย</li>
+        <li data-letter="D"><b>D</b> ตั้ง priority เป็น 0 ทันที</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 2</p>
+      <p class="mcq-q">จากแลปจริง D1 (เป็น Root ของ VLAN1 อยู่แล้ว) สั่ง <code>root primary</code> กับ VLAN1 ค่า priority ที่ได้จริงคือเท่าใด?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> 24577</li>
+        <li data-letter="B"><b>B</b> 28673</li>
+        <li data-letter="C"><b>C</b> 32768</li>
+        <li data-letter="D"><b>D</b> 4096</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b> — 28672 (32768−4096) + System Extension ID ของ VLAN1 (+1) = 28673</div></details>
+    </div>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 3</p>
+      <p class="mcq-q">จากแลปจริง D2 (ไม่ได้เป็น Root มาก่อน) สั่ง <code>root primary</code> กับ VLAN2 ค่า priority ที่ได้คือเท่าใด?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> 24578 (เป้าหมายมาตรฐาน 24576 + System Extension ID ของ VLAN2)</li>
+        <li data-letter="B"><b>B</b> 28672</li>
+        <li data-letter="C"><b>C</b> 32768</li>
+        <li data-letter="D"><b>D</b> 24576 พอดี ไม่มีการบวกเพิ่ม</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b> — D2 ไม่ใช่ Root มาก่อน จึงกระโดดไปเป้าหมายมาตรฐาน 24576 ทันที บวก Extension ID ของ VLAN2 (+2)</div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 4</p>
+      <p class="mcq-q">ค่า Secondary Root Priority ที่ถูกต้อง (ก่อนบวก System Extension ID) คือเท่าใด?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> 24576 (32768−8192)</li>
+        <li data-letter="B"><b>B</b> 28672 (32768−4096)</li>
+        <li data-letter="C"><b>C</b> 28762</li>
+        <li data-letter="D"><b>D</b> 16384</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b> — 28762 เป็นค่าที่พิมพ์ผิดในเอกสารสรุปที่พบซ้ำบ่อย ค่าจริงคือ 28672</div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 5</p>
+      <p class="mcq-q">คำสั่งที่ถูกต้องสำหรับตั้งค่า Priority ของ STP แบบระบุ VLAN คือข้อใด?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> spanning-tree mode vlan &lt;id&gt; priority &lt;value&gt;</li>
+        <li data-letter="B"><b>B</b> spanning-tree vlan &lt;id&gt; priority &lt;value&gt;</li>
+        <li data-letter="C"><b>C</b> spanning-tree priority mode &lt;value&gt;</li>
+        <li data-letter="D"><b>D</b> stp vlan priority &lt;id&gt; &lt;value&gt;</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b> — ไม่มีคำว่า "mode" ปะปนอยู่</div></details>
+    </div>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 6</p>
+      <p class="mcq-q">บทเรียนสำคัญจากความคลาดเคลื่อนของค่า priority ในแลปคืออะไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> อย่าท่องจำเลขตายตัว ให้เช็คด้วย <code>show spanning-tree root</code> เสมอ</li>
+        <li data-letter="B"><b>B</b> ห้ามใช้คำสั่ง root primary เด็ดขาด</li>
+        <li data-letter="C"><b>C</b> Priority ไม่มีผลต่อการเลือก Root เลย</li>
+        <li data-letter="D"><b>D</b> ทุกสวิตช์ต้องมี priority เท่ากันเสมอ</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 7</p>
+      <p class="mcq-q">คำสั่ง <code>spanning-tree vlan &lt;id&gt; root secondary</code> ใช้ทำอะไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> ปิดการทำงาน STP บน VLAN นั้น</li>
+        <li data-letter="B"><b>B</b> เตรียมสวิตช์ตัวสำรองให้พร้อมเป็น Root ทันทีถ้า Root หลักล่ม โดยตั้ง priority ต่ำเป็นอันดับสอง</li>
+        <li data-letter="C"><b>C</b> ลบ VLAN นั้นทิ้ง</li>
+        <li data-letter="D"><b>D</b> บังคับให้เป็น Root ทันทีแทน Root เดิม</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-tag">02</span><h2>Cost ข้าม VLAN และลำดับ 3 วิธีคุมเส้นทาง</h2></div>
+    <p class="sec-sub">ปรับ Cost เพื่อ VLAN เดียว แต่ VLAN อื่นบนพอร์ตเดียวกันโดนหางเลขไปด้วยเสมอ</p>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 8</p>
+      <p class="mcq-q">คำสั่ง <code>spanning-tree cost &lt;value&gt;</code> (ไม่ระบุ VLAN) มีผลกับอะไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> เฉพาะ VLAN ที่ตั้งใจปรับเท่านั้น</li>
+        <li data-letter="B"><b>B</b> ทุก VLAN บนพอร์ตนั้นพร้อมกัน</li>
+        <li data-letter="C"><b>C</b> ไม่มีผลใดๆ จนกว่าจะ reload</li>
+        <li data-letter="D"><b>D</b> เฉพาะ VLAN 1 เท่านั้น</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 9</p>
+      <p class="mcq-q">จากแลปจริง เมื่อลด A1's F0/2 cost จาก 19 เหลือ 12 (ตั้งใจปรับเพื่อ VLAN1) เกิดผลข้างเคียงอะไรกับ VLAN2?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> ไม่มีผลใดๆ ต่อ VLAN2</li>
+        <li data-letter="B"><b>B</b> VLAN2 เปลี่ยนเส้นทางไปอ้อมผ่าน D1 แทนเส้นตรงไป D2 เพราะเส้นทางอ้อม (12+4=16) ต่ำกว่าเส้นตรง (19)</li>
+        <li data-letter="C"><b>C</b> VLAN2 หยุดทำงานทันที</li>
+        <li data-letter="D"><b>D</b> VLAN2 เปลี่ยนพอร์ตเป็น Trunk</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 10</p>
+      <p class="mcq-q">เรียงลำดับ 3 วิธีคุมเส้นทาง STP จากมีน้ำหนักมากไปน้อย</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> Root Bridge → Path Cost → Port-Priority</li>
+        <li data-letter="B"><b>B</b> Port-Priority → Path Cost → Root Bridge</li>
+        <li data-letter="C"><b>C</b> Path Cost → Root Bridge → Port-Priority</li>
+        <li data-letter="D"><b>D</b> ทั้งสามมีน้ำหนักเท่ากันเสมอ</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b> — Root Bridge เปลี่ยนภาพรวมทั้งเครือข่าย, Path Cost ชนะแบบเบ็ดเสร็จต่อพอร์ต, Port-Priority เป็น tie-breaker ชั้นสุดท้าย</div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 11</p>
+      <p class="mcq-q">Port-Priority ใช้เป็น Tie-breaker ได้เมื่อไหร่?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> ใช้ได้เสมอไม่ว่ากรณีใด</li>
+        <li data-letter="B"><b>B</b> ใช้ได้เฉพาะตอน Path Cost เท่ากันเป๊ะเท่านั้น</li>
+        <li data-letter="C"><b>C</b> ใช้แทนการเลือก Root Bridge ได้</li>
+        <li data-letter="D"><b>D</b> ใช้ได้เฉพาะ VLAN 1 เท่านั้น</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 12</p>
+      <p class="mcq-q">คำสั่ง <code>spanning-tree port-priority</code> ต้องตั้งที่ฝั่งใด?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> ฝั่งรับ BPDU เสมอ</li>
+        <li data-letter="B"><b>B</b> ฝั่งส่ง BPDU (ฝั่ง Designated ที่ส่งข้อมูลลงมา) — ฝั่งรับจะไม่เห็นเลขนี้ในเอาต์พุตของตัวเองเลย</li>
+        <li data-letter="C"><b>C</b> ตั้งที่ไหนก็ได้ ผลเหมือนกันทุกประการ</li>
+        <li data-letter="D"><b>D</b> ต้องตั้งทั้งสองฝั่งพร้อมกันเสมอ</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 13</p>
+      <p class="mcq-q">จากแลปจริง เมื่อ D2's G1/0/6 ลด port-priority เหลือ 64 เกิดผลอะไรที่ A1?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> ไม่มีผลใดๆ</li>
+        <li data-letter="B"><b>B</b> A1's VLAN2 Root Port ย้ายจาก F0/3 ไปเป็น F0/4 (คู่กับพอร์ตที่ D2 ปรับ)</li>
+        <li data-letter="C"><b>C</b> A1 กลายเป็น Root Bridge ทันที</li>
+        <li data-letter="D"><b>D</b> เชื่อมต่อขาดทันที</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 14</p>
+      <p class="mcq-q">ค่า Default ของ Port-Priority คือเท่าใด?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> 32768</li>
+        <li data-letter="B"><b>B</b> 128</li>
+        <li data-letter="C"><b>C</b> 4096</li>
+        <li data-letter="D"><b>D</b> 0</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b> — กติกาเดียวกับ Bridge Priority คือเลขน้อยยิ่งชนะ</div></details>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-tag">03</span><h2>5 เครื่องมือป้องกันพอร์ต</h2></div>
+    <p class="sec-sub">PortFast, BPDU Guard, BPDU Filter, Root Guard, Loop Guard — คนละหมุดบนวงจรชีวิตพอร์ตเดียวกัน</p>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 15</p>
+      <p class="mcq-q">PortFast ทำหน้าที่อะไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> เพิ่มความเร็วของ Trunk</li>
+        <li data-letter="B"><b>B</b> ข้ามสถานะ Listening/Learning (30 วิ) ไป Forwarding ทันที เพราะมั่นใจว่าไม่มีสวิตช์อื่นต่ออยู่ปลายสาย</li>
+        <li data-letter="C"><b>C</b> บล็อกพอร์ตถาวร</li>
+        <li data-letter="D"><b>D</b> เปลี่ยนพอร์ตเป็น Trunk อัตโนมัติ</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 16</p>
+      <p class="mcq-q">เพราะเหตุใดจึงต้อง "มั่นใจ" ก่อนเปิด PortFast บนพอร์ต?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> เพราะไม่มีผลกระทบใดๆ เลย</li>
+        <li data-letter="B"><b>B</b> เพราะถ้ามีสวิตช์อื่นมาต่อพอร์ตที่เปิด PortFast ไว้ อาจทำให้เกิด Loop ได้ เพราะข้ามการตรวจสอบ Listening/Learning</li>
+        <li data-letter="C"><b>C</b> เพราะ PortFast ใช้ได้กับ Router เท่านั้น</li>
+        <li data-letter="D"><b>D</b> เพราะต้องมี IP Address ก่อนเสมอ</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 17</p>
+      <p class="mcq-q">BPDU Guard ทำอะไรเมื่อพอร์ตที่เปิด PortFast ได้รับ BPDU?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> เพิกเฉย ไม่ทำอะไร</li>
+        <li data-letter="B"><b>B</b> ปิดพอร์ตทันทีเข้าสถานะ err-disabled</li>
+        <li data-letter="C"><b>C</b> ส่ง BPDU กลับไปยังต้นทาง</li>
+        <li data-letter="D"><b>D</b> เปลี่ยนพอร์ตเป็น Trunk</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b> — กันลูปจากอุปกรณ์แปลกปลอมที่มาต่อผิดที่ผิดทาง</div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 18</p>
+      <p class="mcq-q">BPDU Filter ต่างจาก BPDU Guard อย่างไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> เหมือนกันทุกประการ</li>
+        <li data-letter="B"><b>B</b> BPDU Filter ไม่ส่ง (และไม่ประมวลผล) BPDU บนพอร์ตนั้นเลย ต่างจาก BPDU Guard ที่ปิดพอร์ตเมื่อได้รับ BPDU</li>
+        <li data-letter="C"><b>C</b> BPDU Filter ปิดพอร์ตแทนที่จะกรอง</li>
+        <li data-letter="D"><b>D</b> BPDU Filter ใช้ได้กับ Router เท่านั้น</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 19</p>
+      <p class="mcq-q">เพราะเหตุใด BPDU Filter จึงเสี่ยงถ้าใช้ผิดที่?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> ไม่มีความเสี่ยงใดๆ เลย</li>
+        <li data-letter="B"><b>B</b> เพราะปิดการรับส่ง BPDU ไปเลย หากมีสวิตช์มาต่อโดยไม่ตั้งใจ พอร์ตนั้นจะไม่รู้เรื่อง Loop เลยและไม่มีกลไกป้องกันเหลืออยู่</li>
+        <li data-letter="C"><b>C</b> เพราะทำให้พอร์ตช้าลงมาก</li>
+        <li data-letter="D"><b>D</b> เพราะใช้ได้กับ VLAN 1 เท่านั้น</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 20</p>
+      <p class="mcq-q">Root Guard ปกป้องอะไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> ปกป้อง Access Port จาก MAC Flooding</li>
+        <li data-letter="B"><b>B</b> ปกป้อง Designated Port ไม่ให้ถูก "แย่ง" เป็น Root Port จากสวิตช์ปลายทางที่ประกาศตัวเป็น Root ใหม่</li>
+        <li data-letter="C"><b>C</b> ปกป้อง Trunk จากการโจมตี DTP</li>
+        <li data-letter="D"><b>D</b> ปกป้อง VLAN Database</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 21</p>
+      <p class="mcq-q">เมื่อ Root Guard ตรวจพบ BPDU ที่เหนือกว่า (มาจากผู้อ้างตัวเป็น Root ใหม่) พอร์ตจะเข้าสถานะใด?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> Forwarding ทันที</li>
+        <li data-letter="B"><b>B</b> Root-Inconsistent (ค้างในสถานะ Blocking)</li>
+        <li data-letter="C"><b>C</b> ปิดถาวรต้อง reboot สวิตช์</li>
+        <li data-letter="D"><b>D</b> เปลี่ยนเป็น Access Port</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 22</p>
+      <p class="mcq-q">จากแลปจริง เมื่อ A1 ตั้ง priority 16384 เพื่อแย่งเป็น Root ของ VLAN2 (ที่มี Root Guard ป้องกันอยู่ที่ D2) ผลลัพธ์ที่ D2 คืออะไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> D2 ยอมรับ A1 เป็น Root ใหม่</li>
+        <li data-letter="B"><b>B</b> Gi1/0/5 เข้าสถานะ Desg BKN*19 *ROOT_Inc — ปฏิเสธ BPDU ที่เหนือกว่านั้น</li>
+        <li data-letter="C"><b>C</b> D2 รีสตาร์ทตัวเองทันที</li>
+        <li data-letter="D"><b>D</b> เกิด Loop ทันที</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 23</p>
+      <p class="mcq-q">Loop Guard ป้องกันสถานการณ์ใด?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> ป้องกัน MAC Flooding</li>
+        <li data-letter="B"><b>B</b> ป้องกันพอร์ตที่กำลัง Block อยู่ เลื่อนสถานะเป็น Designated โดยไม่ตั้งใจ เมื่อหยุดได้รับ BPDU (เช่นสาย Fiber ขาดข้างเดียว)</li>
+        <li data-letter="C"><b>C</b> ป้องกัน VLAN Hopping</li>
+        <li data-letter="D"><b>D</b> ป้องกัน DHCP Spoofing</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 24</p>
+      <p class="mcq-q">เมื่อ Loop Guard ทำงาน พอร์ตจะเข้าสถานะใด?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> Forwarding ทันที</li>
+        <li data-letter="B"><b>B</b> Loop-Inconsistent (ค้างในสถานะ Blocking แทนที่จะเลื่อนเป็น Designated)</li>
+        <li data-letter="C"><b>C</b> ปิดถาวร</li>
+        <li data-letter="D"><b>D</b> err-disabled</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 25</p>
+      <p class="mcq-q">ข้อใดสรุปตำแหน่งการใช้งานเครื่องมือป้องกันได้ถูกต้อง?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> PortFast/BPDU Guard/Filter ใช้กับพอร์ตต่อ Host (ไม่ควรมี BPDU เลย) — Root Guard/Loop Guard ใช้กับพอร์ตต่อสวิตช์ด้วยกัน (ไม่ควรเป็นตัวเลือกใหม่)</li>
+        <li data-letter="B"><b>B</b> ทั้งหมดใช้ได้กับทุกสถานการณ์เหมือนกัน</li>
+        <li data-letter="C"><b>C</b> ใช้ได้เฉพาะพอร์ตต่อ Router เท่านั้น</li>
+        <li data-letter="D"><b>D</b> ต้องเปิดทุกตัวพร้อมกันเสมอบนทุกพอร์ต</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 26</p>
+      <p class="mcq-q">คำสั่งใดใช้ตรวจสอบพอร์ตทั้งหมดที่ค้างอยู่ในสถานะ Inconsistent (Root/Loop) พร้อมกันในครั้งเดียว?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> show spanning-tree inconsistentports</li>
+        <li data-letter="B"><b>B</b> show ip interface brief</li>
+        <li data-letter="C"><b>C</b> show vlan brief</li>
+        <li data-letter="D"><b>D</b> show mac address-table</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 27</p>
+      <p class="mcq-q">พอร์ตที่ถูกปิดด้วย err-disabled (จาก BPDU Guard) จะฟื้นคืนได้อย่างไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> ฟื้นเองอัตโนมัติเสมอโดยไม่ต้องทำอะไร</li>
+        <li data-letter="B"><b>B</b> ต้อง shutdown / no shutdown ด้วยตัวเอง (หรือตั้ง errdisable recovery ให้ฟื้นอัตโนมัติตามเวลา)</li>
+        <li data-letter="C"><b>C</b> ต้อง reload สวิตช์ทั้งตัวเท่านั้น</li>
+        <li data-letter="D"><b>D</b> ไม่สามารถฟื้นคืนได้เลย ต้องเปลี่ยนพอร์ต</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 28</p>
+      <p class="mcq-q">Inconsistent State (*ROOT_Inc, *LOOP_Inc) ต่างจาก err-disabled อย่างไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> เหมือนกันทุกประการ ต้อง shutdown/no shutdown เหมือนกัน</li>
+        <li data-letter="B"><b>B</b> Inconsistent อยู่ใน Blocking (Discarding) และกลับมาเองอัตโนมัติเมื่อสาเหตุหายไป ส่วน err-disabled ต้อง shutdown/no shutdown ด้วยตัวเอง</li>
+        <li data-letter="C"><b>C</b> err-disabled กลับมาเองอัตโนมัติ ส่วน Inconsistent ต้องทำเอง</li>
+        <li data-letter="D"><b>D</b> ทั้งคู่ต้อง reload สวิตช์เสมอ</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-tag">04</span><h2>UplinkFast, BackboneFast และ UDLD</h2></div>
+    <p class="sec-sub">กลไกเร่งความเร็ว Convergence ของ STP รุ่นเดิม ก่อนที่ RSTP จะรวมความสามารถคล้ายกันไว้ในตัวเอง</p>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 29</p>
+      <p class="mcq-q">UplinkFast ทำหน้าที่อะไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> เพิ่มความเร็ว Uplink ถาวร</li>
+        <li data-letter="B"><b>B</b> เมื่อ Root Port ใช้งานไม่ได้ สลับไปพอร์ตสำรองทันที ไม่ต้องรอ 30-50 วินาที</li>
+        <li data-letter="C"><b>C</b> บล็อกพอร์ตสำรองถาวร</li>
+        <li data-letter="D"><b>D</b> ใช้แทน BPDU Guard ได้</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 30</p>
+      <p class="mcq-q">หลังสลับไปพอร์ตสำรอง UplinkFast ทำอะไรเพิ่มเติมเพื่อเร่งการอัปเดต topology ของสวิตช์อื่น?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> ส่ง Dummy Multicast บีบให้สวิตช์อื่นอัปเดต MAC Table/topology ตาม</li>
+        <li data-letter="B"><b>B</b> รีสตาร์ทสวิตช์ทั้งเครือข่าย</li>
+        <li data-letter="C"><b>C</b> ปิด VLAN ทั้งหมดชั่วคราว</li>
+        <li data-letter="D"><b>D</b> ไม่ทำอะไรเพิ่มเติมเลย</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 31</p>
+      <p class="mcq-q">BackboneFast ทำหน้าที่อะไรเมื่อสายขาดที่จุดไกลออกไป (indirect failure)?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> รอ Max Age (20 วิ) ตามปกติเหมือนไม่มีอะไรเปลี่ยนแปลง</li>
+        <li data-letter="B"><b>B</b> ข้าม Max Age แล้วส่ง RLQ (Root Link Query) ถามหา Root Bridge ทันที ลดเวลารอคอยที่ไม่จำเป็น</li>
+        <li data-letter="C"><b>C</b> ปิดพอร์ตทั้งหมดในเครือข่าย</li>
+        <li data-letter="D"><b>D</b> บล็อก VLAN ที่เกี่ยวข้องถาวร</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 32</p>
+      <p class="mcq-q">UDLD ตรวจจับปัญหาประเภทใด?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> VLAN Mismatch</li>
+        <li data-letter="B"><b>B</b> Unidirectional Link (สายที่รับได้แต่ส่งไม่ได้ หรือกลับกัน) ด้วยการรอ Acknowledge</li>
+        <li data-letter="C"><b>C</b> DHCP Spoofing</li>
+        <li data-letter="D"><b>D</b> MAC Flooding</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 33</p>
+      <p class="mcq-q">UDLD โหมด Aggressive ต่างจากโหมด Normal อย่างไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> เหมือนกันทุกประการ ไม่มีความต่าง</li>
+        <li data-letter="B"><b>B</b> Aggressive ยิงแพ็กเก็ตถี่ขึ้น (8 แพ็กเก็ตต่อวินาที) ถ้ายังไม่ได้รับตอบกลับจะปรับพอร์ตเป็น Error ทันที ต่างจาก Normal ที่แค่ทำเครื่องหมายไว้</li>
+        <li data-letter="C"><b>C</b> Aggressive ใช้ได้กับ Router เท่านั้น</li>
+        <li data-letter="D"><b>D</b> Normal เร็วกว่า Aggressive เสมอ</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 34</p>
+      <p class="mcq-q">UDLD เกี่ยวข้องโดยตรงกับเครื่องมือใดในบทนี้มากที่สุด?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> DTP</li>
+        <li data-letter="B"><b>B</b> Loop Guard (ทั้งคู่แก้ปัญหาที่เกี่ยวกับ Unidirectional Link)</li>
+        <li data-letter="C"><b>C</b> VTP</li>
+        <li data-letter="D"><b>D</b> Port Security</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 35</p>
+      <p class="mcq-q">UplinkFast และ BackboneFast มีจุดร่วมกันอย่างไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> ทั้งคู่คือกลไกเร่งความเร็ว Convergence ของ STP รุ่นเดิม (ก่อนที่ RSTP จะรวมความสามารถคล้ายกันไว้ในตัวเองแล้ว)</li>
+        <li data-letter="B"><b>B</b> ทั้งคู่ใช้ป้องกัน MAC Flooding</li>
+        <li data-letter="C"><b>C</b> ทั้งคู่ใช้ได้กับ VLAN 1 เท่านั้น</li>
+        <li data-letter="D"><b>D</b> ทั้งคู่เป็นคำสั่งเดียวกัน ใช้แทนกันได้</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b></div></details>
+    </div>
+  </section>
+
+  <section>
+    <div class="bridge">
+      <b>อยากทวนก่อนทำอีกรอบ:</b> กลับไปอ่าน <a href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/ch3`}>Chapter 3: Advanced STP Modifications &amp; Mechanisms</a>
+    </div>
+  </section>
+
+  <footer>
+    Internetwork · ข้อสอบจำลอง Chapter 3 · 35 ข้อ · เรียบเรียงจากเนื้อหา Chapter 3: Advanced STP Tuning
+  </footer>
+
+  <style>
+    .score-bar{
+      position:sticky;top:0;z-index:5;
+      display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+      background:var(--gold-soft);border:1px solid var(--gold);border-radius:12px;
+      padding:12px 18px;margin:0 0 24px;font-size:.88rem;color:var(--ink);
+    }
+    .score-bar b{font-family:var(--mono);color:var(--gold);font-size:1rem}
+    .score-bar button{
+      margin-left:auto;border:1px solid var(--gold);background:var(--card);color:var(--gold);
+      font-family:var(--sans);font-size:.82rem;font-weight:700;padding:6px 14px;border-radius:999px;
+      cursor:pointer;transition:background .15s;
+    }
+    .score-bar button:hover{background:var(--gold);color:#fff}
+
+    .mcq{border:1px solid var(--rule-soft);border-radius:14px;padding:22px 24px;margin-bottom:14px;background:var(--card)}
+    .mcq-n{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 8px}
+    .mcq-q{margin:0 0 12px;font-size:.98rem;color:var(--ink);font-weight:600;line-height:1.6}
+    .mcq-opts{list-style:none;margin:0 0 4px;padding:0;display:flex;flex-direction:column;gap:7px}
+    .mcq-opts li{padding:8px 12px;border:1px solid var(--rule-soft);border-radius:8px;font-size:.9rem;color:var(--ink-2);cursor:pointer;transition:border-color .12s, background .12s, transform .1s}
+    .mcq-opts li:hover{border-color:var(--gold);transform:translateX(2px)}
+    .mcq-opts li b{font-family:var(--mono);color:var(--gold);margin-right:8px}
+    .mcq[data-locked="1"] .mcq-opts li{cursor:default}
+    .mcq[data-locked="1"] .mcq-opts li:hover{transform:none}
+    .mcq-opts li.is-correct{border-color:var(--fwd);background:var(--fwd-soft);color:var(--ink)}
+    .mcq-opts li.is-correct b{color:var(--fwd)}
+    .mcq-opts li.is-wrong{border-color:var(--coral);background:var(--coral-soft);color:var(--ink)}
+    .mcq-opts li.is-wrong b{color:var(--coral)}
+    .mcq details{margin-top:12px}
+    .mcq summary{cursor:pointer;color:var(--gold);font-weight:700;font-size:.85rem;list-style:none}
+    .mcq summary::-webkit-details-marker{display:none}
+    .mcq summary::before{content:"▸ "}
+    .mcq details[open] summary::before{content:"▾ "}
+    .mcq-answer{margin-top:10px;padding-top:10px;border-top:1px dashed var(--rule);font-size:.88rem;color:var(--ink-2);line-height:1.6}
+    .mcq-answer b{color:var(--fwd)}
+
+    @media (max-width:640px){
+      .score-bar{gap:10px 16px}
+      .score-bar button{margin-left:0}
+    }
+  </style>
+
+  <script>
+    (function () {
+      const doneEl = document.getElementById("scoreDone");
+      const correctEl = document.getElementById("scoreCorrect");
+      const resetBtn = document.getElementById("resetMock");
+      let done = 0;
+      let correct = 0;
+
+      function updateScore() {
+        if (doneEl) doneEl.textContent = String(done);
+        if (correctEl) correctEl.textContent = String(correct);
+      }
+
+      document.querySelectorAll(".mcq[data-answer]").forEach((mcq) => {
+        const answer = mcq.getAttribute("data-answer");
+        mcq.querySelectorAll(".mcq-opts li").forEach((li) => {
+          li.addEventListener("click", () => {
+            if (mcq.getAttribute("data-locked") === "1") return;
+            mcq.setAttribute("data-locked", "1");
+
+            const letter = li.getAttribute("data-letter");
+            const isCorrect = letter === answer;
+            li.classList.add(isCorrect ? "is-correct" : "is-wrong");
+
+            if (!isCorrect) {
+              const correctLi = mcq.querySelector('.mcq-opts li[data-letter="' + answer + '"]');
+              if (correctLi) correctLi.classList.add("is-correct");
+            }
+
+            const details = mcq.querySelector("details");
+            if (details) details.open = true;
+
+            done += 1;
+            if (isCorrect) correct += 1;
+            updateScore();
+          });
+        });
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", () => location.reload());
+      }
+    })();
+  </script>
+
+</Layout>

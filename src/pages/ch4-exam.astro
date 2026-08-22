@@ -1,0 +1,599 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+<Layout title="ข้อสอบจำลอง Chapter 4" description="Internetwork Chapter 4 — ข้อสอบจำลอง 38 ข้อ ครอบคลุม MST Concepts, Instance, MST Region Matching, ลำดับการตัดสินใจ, Cost/Port-Priority Tuning, PVST Simulation, Common Spanning Tree">
+
+  <header class="masthead">
+    <p class="eyebrow" style="color:var(--violet)">Internetwork · Chapter 4 · Multiple Spanning Tree</p>
+    <h1>ข้อสอบจำลอง Chapter 4</h1>
+    <p class="deck">38 ข้อ ครอบคลุมเนื้อหา Chapter 4 ทั้งหมด: MST แก้ปัญหาอะไร, Instance/IST, การจับคู่ 3 อย่างของ MST Region, ลำดับการตัดสินใจ 4 ขั้น, การปรับ Cost/Port-Priority แบบ MST, PVST Simulation/Region Boundary, และ CST vs PVST+ vs MST — กดเลือกคำตอบได้จริง เลือกแล้วขึ้นถูก/ผิดทันทีพร้อมคำอธิบาย</p>
+    <div class="credit-bar">
+      <span>38 ข้อ</span><span>5 หัวข้อ</span><span>กดตอบได้จริง</span>
+    </div>
+  </header>
+
+  <div class="score-bar" id="scoreBar">
+    <span>ทำแล้ว <b id="scoreDone">0</b>/38 ข้อ</span>
+    <span>ถูก <b id="scoreCorrect">0</b> ข้อ</span>
+    <button type="button" id="resetMock">เริ่มใหม่</button>
+  </div>
+
+  <section>
+    <div class="sec-head"><span class="sec-tag">01</span><h2>MST คืออะไร แก้ปัญหาอะไร</h2></div>
+    <p class="sec-sub">จับ VLAN หลายตัวมัดเป็น Instance แทนที่จะคำนวณแยกทีละ VLAN</p>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 1</p>
+      <p class="mcq-q">ปัญหาของ PVST+ ที่ MST แก้คืออะไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> PVST+ ไม่รองรับ VLAN Tagging</li>
+        <li data-letter="B"><b>B</b> PVST+ คำนวณ spanning tree แยกทีละ VLAN — มี 100 VLAN ก็คำนวณ 100 ครั้ง กิน CPU/RAM และมีเพดานจำนวน instance</li>
+        <li data-letter="C"><b>C</b> PVST+ ใช้ได้กับ Cisco เท่านั้น ไม่รองรับ Trunk</li>
+        <li data-letter="D"><b>D</b> PVST+ ไม่มี Root Bridge Election</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 2</p>
+      <p class="mcq-q">MST แก้ปัญหานั้นด้วยวิธีใด?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> ปิดการทำงาน STP ทั้งหมด</li>
+        <li data-letter="B"><b>B</b> จับ VLAN หลายตัวมัดเป็น "Instance" แล้วคำนวณ spanning tree ครั้งเดียวต่อ instance</li>
+        <li data-letter="C"><b>C</b> ใช้ IP Address แทน MAC Address ในการเลือก Root</li>
+        <li data-letter="D"><b>D</b> ลบ VLAN ที่ไม่ใช้งานทิ้งอัตโนมัติ</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 3</p>
+      <p class="mcq-q">Common Spanning Tree (CST) ทำงานอย่างไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> เหมารวมทุก VLAN เป็น topology เดียว ไม่มีทางเลือกเส้นทางแยกตาม VLAN เลย</li>
+        <li data-letter="B"><b>B</b> คำนวณแยกทีละ VLAN เหมือน PVST+</li>
+        <li data-letter="C"><b>C</b> จับกลุ่ม VLAN เป็น instance เหมือน MST</li>
+        <li data-letter="D"><b>D</b> ไม่มีการคำนวณ spanning tree เลย</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 4</p>
+      <p class="mcq-q">MST เป็นมาตรฐานประเภทใด ต่างจาก PVST+ อย่างไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> MST เป็นของ Cisco เหมือน PVST+ ใช้ข้ามยี่ห้อไม่ได้</li>
+        <li data-letter="B"><b>B</b> MST เป็นมาตรฐานเปิด (IEEE 802.1s) ใช้ข้ามยี่ห้อได้ ต่างจาก PVST+ ที่เป็นของ Cisco</li>
+        <li data-letter="C"><b>C</b> ทั้งสองเป็นมาตรฐานเปิดเหมือนกัน</li>
+        <li data-letter="D"><b>D</b> MST ใช้ได้เฉพาะกับ Router เท่านั้น</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 5</p>
+      <p class="mcq-q">ในแลปจริง Instance 0 (IST) เก็บ VLAN กลุ่มใด?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> เฉพาะ VLAN ที่ map ไว้ใน Instance อื่นเท่านั้น</li>
+        <li data-letter="B"><b>B</b> VLAN ที่เหลือทั้งหมดที่ไม่ได้ map เข้า Instance อื่น — ได้มาฟรีโดยไม่ต้องสั่งเพิ่ม</li>
+        <li data-letter="C"><b>C</b> ไม่มี VLAN ใดอยู่ใน Instance 0 เลย</li>
+        <li data-letter="D"><b>D</b> เฉพาะ VLAN 1 เท่านั้น</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 6</p>
+      <p class="mcq-q">จากแลปจริง Instance 1 (VLAN 2-3) มี Root คือ D1 และ Instance 2 (VLAN 4-5) มี Root คือ D2 ผลลัพธ์คืออะไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> สายกายภาพชุดเดียวกัน แต่ VLAN คนละกลุ่มวิ่งคนละเส้นทาง ตามแต่ละ instance</li>
+        <li data-letter="B"><b>B</b> ต้องเดินสายแยกกันสำหรับแต่ละ Instance</li>
+        <li data-letter="C"><b>C</b> VLAN 2-3 และ VLAN 4-5 ใช้เส้นทางเดียวกันเสมอ</li>
+        <li data-letter="D"><b>D</b> เกิด Loop ทันทีเพราะมีสอง Root</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b> — นี่คือหัวใจของ MST: สายกายภาพไม่เปลี่ยน แต่แต่ละ instance เลือกเส้นทางของตัวเอง</div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 7</p>
+      <p class="mcq-q">เมื่อเฟรมจาก Access Port ไม่มี tag ผ่านเข้าสวิตช์แล้วต้องออกทาง Trunk จะเกิดอะไรขึ้น?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> เฟรมถูกทิ้งเพราะไม่มี tag</li>
+        <li data-letter="B"><b>B</b> สวิตช์แทรกฟิลด์ 802.1Q ขนาด 4 ไบต์ (มีหมายเลข VLAN) เข้าไประหว่าง Source MAC กับ Type ก่อนส่งออก trunk</li>
+        <li data-letter="C"><b>C</b> เฟรมถูกส่งแบบ Broadcast แทน</li>
+        <li data-letter="D"><b>D</b> สวิตช์เปลี่ยน MAC Address ต้นทาง</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-tag">02</span><h2>MST Region — การจับคู่ 3 อย่างที่ต้องตรงกันเป๊ะ</h2></div>
+    <p class="sec-sub">ไม่ตรงแม้แต่ตัวเดียว = กลายเป็นคนละ region ทันที</p>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 8</p>
+      <p class="mcq-q">MST Region ต้องมีค่าใดตรงกันบ้างจึงจะถือเป็นกลุ่มเดียวกัน?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> Region name, Revision, และ VLAN-to-instance mapping</li>
+        <li data-letter="B"><b>B</b> แค่ Region name อย่างเดียว</li>
+        <li data-letter="C"><b>C</b> แค่ IP Address ของสวิตช์</li>
+        <li data-letter="D"><b>D</b> Bridge Priority เท่านั้น</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b> — ทั้งสามอย่างต้องตรงกันเป๊ะ</div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 9</p>
+      <p class="mcq-q">สวิตช์เปรียบเทียบว่าอยู่ Region เดียวกันหรือไม่ ด้วยวิธีใด?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> เทียบตัวหนังสือของ config โดยตรงทีละบรรทัด</li>
+        <li data-letter="B"><b>B</b> เทียบค่า digest (ค่า hash ที่คำนวณจากตาราง VLAN-to-instance mapping)</li>
+        <li data-letter="C"><b>C</b> เทียบ MAC Address ของสวิตช์</li>
+        <li data-letter="D"><b>D</b> ไม่มีการเปรียบเทียบใดๆ เชื่อทุกอย่างอัตโนมัติ</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b> — ในแลปได้ digest ตรงกัน 0x47CAC1CE... ทั้ง D1, D2, A1</div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 10</p>
+      <p class="mcq-q">ถ้า VLAN-to-instance mapping ของสวิตช์สองตัวไม่ตรงกันแม้แต่ VLAN เดียว จะเกิดอะไรขึ้น?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> ไม่มีผลใดๆ เพราะเป็นแค่ VLAN เดียว</li>
+        <li data-letter="B"><b>B</b> กลายเป็นคนละ Region ทันที และมองอีกฝั่งเป็นกล่องดำก้อนเดียว</li>
+        <li data-letter="C"><b>C</b> สวิตช์ทั้งสองจะ reboot อัตโนมัติ</li>
+        <li data-letter="D"><b>D</b> จะรวม VLAN mapping ให้อัตโนมัติ</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 11</p>
+      <p class="mcq-q">"Region" ในความหมายของ MST คืออะไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> กลุ่มสวิตช์ที่ config ตรงกันทั้ง 3 อย่าง — ภายนอกมองเห็นเป็นสวิตช์ตัวเดียว</li>
+        <li data-letter="B"><b>B</b> พื้นที่ทางภูมิศาสตร์ที่สวิตช์ตั้งอยู่</li>
+        <li data-letter="C"><b>C</b> จำนวน VLAN ทั้งหมดในเครือข่าย</li>
+        <li data-letter="D"><b>D</b> ชื่อของ Instance 0 เท่านั้น</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b></div></details>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-tag">03</span><h2>ลำดับการตัดสินใจปิดพอร์ต</h2></div>
+    <p class="sec-sub">โครงเดียวกับ STP/RSTP — ข้อไหนตัดสินได้ก็จบ ไม่ต้องดูข้อถัดไป</p>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 12</p>
+      <p class="mcq-q">ลำดับการตัดสินใจข้อแรกสุดของ MST คืออะไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> Sender Port ID</li>
+        <li data-letter="B"><b>B</b> Root Bridge — เลือกจาก Bridge ID (priority + MAC) ที่ต่ำสุด</li>
+        <li data-letter="C"><b>C</b> Port-Priority</li>
+        <li data-letter="D"><b>D</b> MST Region Name</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 13</p>
+      <p class="mcq-q">จากแลปจริง เมื่อ priority เท่ากันหมด D1 ชนะการเลือก Root Bridge เพราะเหตุใด?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> เพราะ D1 มี MAC Address ต่ำสุด (ลงท้าย 1000)</li>
+        <li data-letter="B"><b>B</b> เพราะ D1 เปิดเครื่องก่อน</li>
+        <li data-letter="C"><b>C</b> เพราะ D1 มี Port มากที่สุด</li>
+        <li data-letter="D"><b>D</b> เพราะ D1 อยู่ตำแหน่งกึ่งกลาง</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 14</p>
+      <p class="mcq-q">ลำดับการตัดสินใจข้อที่สองของ MST คืออะไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> Sender Bridge ID</li>
+        <li data-letter="B"><b>B</b> Root Path Cost — สวิตช์ที่ไม่ใช่ Root เลือกทางที่ cost สะสมถึง Root น้อยที่สุด</li>
+        <li data-letter="C"><b>C</b> Sender Port ID</li>
+        <li data-letter="D"><b>D</b> Region Revision</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 15</p>
+      <p class="mcq-q">จากแลปจริง เมื่อตั้ง cost 1000 บน A1's e0/1 ผลลัพธ์คืออะไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> e0/1 ชนะทันทีในขั้นตอน Root Path Cost ไม่ต้องดูข้อ 3-4 ต่อ</li>
+        <li data-letter="B"><b>B</b> ไม่มีผลใดๆ ต้องดูข้อ 3-4 ต่อเสมอ</li>
+        <li data-letter="C"><b>C</b> e0/1 ถูกบล็อกทันที</li>
+        <li data-letter="D"><b>D</b> ทั้งเครือข่ายหยุดทำงาน</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 16</p>
+      <p class="mcq-q">ลำดับการตัดสินใจข้อที่สามของ MST (เมื่อ cost เท่ากัน) คืออะไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> Root Path Cost อีกครั้ง</li>
+        <li data-letter="B"><b>B</b> Sender Bridge ID — ดูว่าใครเป็นคนส่ง BPDU มา ตัวที่ ID ต่ำกว่าชนะ</li>
+        <li data-letter="C"><b>C</b> Port Speed</li>
+        <li data-letter="D"><b>D</b> MST Region Revision</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 17</p>
+      <p class="mcq-q">จากแลปจริง A1 มี 2 เส้นไป D1 (cost เท่ากัน, ผู้ส่งคนเดียวกัน) ต้องตัดสินด้วยข้อใดถัดไป?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> ข้อ 4 — Sender Port ID</li>
+        <li data-letter="B"><b>B</b> กลับไปข้อ 1 — เลือก Root Bridge ใหม่</li>
+        <li data-letter="C"><b>C</b> ไม่ต้องตัดสินอะไรอีก ทั้งสองเส้นใช้งานพร้อมกันได้</li>
+        <li data-letter="D"><b>D</b> Region Name</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b> — เพราะ Sender Bridge ID เท่ากัน (ผู้ส่งคนเดียวกัน) ต้องไปข้อ 4 ต่อ</div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 18</p>
+      <p class="mcq-q">จากแลปจริง เมื่อลด priority ของ D2's e0/2 เหลือ 64 ผลลัพธ์คืออะไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> ไม่มีผลใดๆ</li>
+        <li data-letter="B"><b>B</b> A1 ย้าย Root Port ไป Et0/3 (คู่กับ e0/2 ที่ D2 ปรับ)</li>
+        <li data-letter="C"><b>C</b> D2 กลายเป็น Root Bridge</li>
+        <li data-letter="D"><b>D</b> เชื่อมต่อขาดทันที</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-tag">04</span><h2>การปรับ Path Cost / Port Priority แบบ MST</h2></div>
+    <p class="sec-sub">คำสั่งเดียวกับ STP แต่ต้องระบุหมายเลข Instance เสมอ</p>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 19</p>
+      <p class="mcq-q">คำสั่งปรับ Path Cost แบบ MST มีรูปแบบอย่างไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> spanning-tree mst &lt;instance&gt; cost &lt;value&gt;</li>
+        <li data-letter="B"><b>B</b> spanning-tree cost &lt;value&gt; mst</li>
+        <li data-letter="C"><b>C</b> mst cost &lt;instance&gt; &lt;value&gt;</li>
+        <li data-letter="D"><b>D</b> spanning-tree vlan &lt;id&gt; cost &lt;value&gt;</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b> — ต้องระบุหมายเลข instance เสมอ ต่างจาก PVST+ ที่ระบุ VLAN</div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 20</p>
+      <p class="mcq-q">คำสั่งปรับ Port Priority แบบ MST มีรูปแบบอย่างไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> spanning-tree port-priority &lt;instance&gt; &lt;value&gt;</li>
+        <li data-letter="B"><b>B</b> spanning-tree mst &lt;instance&gt; port-priority &lt;value&gt;</li>
+        <li data-letter="C"><b>C</b> mst port-priority &lt;value&gt;</li>
+        <li data-letter="D"><b>D</b> spanning-tree priority mst &lt;value&gt;</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 21</p>
+      <p class="mcq-q">คำสั่งตั้ง Port Priority ต้องตั้งที่ฝั่งใด (เหมือน STP ทั่วไป)?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> ฝั่งรับ BPDU</li>
+        <li data-letter="B"><b>B</b> ฝั่งผู้ส่ง BPDU — A1 จะไม่เห็นเลขนี้ในเอาต์พุตของตัวเองเลย</li>
+        <li data-letter="C"><b>C</b> ตั้งที่ไหนก็ได้</li>
+        <li data-letter="D"><b>D</b> ต้องตั้งทั้งสองฝั่ง</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 22</p>
+      <p class="mcq-q">ค่า Secondary Root Priority ของ MST คือเท่าใด (ก่อนบวก System Extension ID)?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> 28762</li>
+        <li data-letter="B"><b>B</b> 28672 (32768−4096)</li>
+        <li data-letter="C"><b>C</b> 24576</li>
+        <li data-letter="D"><b>D</b> 16384</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b> — 28762 เป็นจุดพิมพ์ผิดที่พบซ้ำในเอกสารสรุป ค่าจริงคือ 28672</div></details>
+    </div>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 23</p>
+      <p class="mcq-q">คำสั่งที่ถูกต้องสำหรับตั้ง MST Priority คือข้อใด?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> spanning-tree mst &lt;instance&gt; priority &lt;value&gt;</li>
+        <li data-letter="B"><b>B</b> spanning-tree mst mode priority &lt;value&gt;</li>
+        <li data-letter="C"><b>C</b> mst priority &lt;instance&gt;</li>
+        <li data-letter="D"><b>D</b> spanning-tree priority mst &lt;instance&gt;</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b> — ไม่มีคำว่า "mode" ปะปนอยู่</div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 24</p>
+      <p class="mcq-q">คำสั่ง <code>switchport trunk allowed vlan</code> (VLAN Pruning) มีผลต่อ STP อย่างไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> ทำให้ STP เปิดพอร์ตที่ปิดอยู่ให้ใหม่โดยอัตโนมัติ</li>
+        <li data-letter="B"><b>B</b> ไม่มีผลใดๆ ต่อ STP เลย — STP ไม่รับรู้เรื่อง allowed-vlan พอร์ตที่ถูก block ก็ยัง block ต่อไป</li>
+        <li data-letter="C"><b>C</b> ปิดการทำงาน MST ทั้งหมด</li>
+        <li data-letter="D"><b>D</b> ทำให้เกิด Loop ทันที</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b> — เหมือนตำรวจโบกให้วิ่งเข้าถนนที่มีแผงกั้นปิดอยู่ อนุญาตแค่ไหนก็ไปไม่ได้ ใช้ทำ Load-balancing ผ่าน Pruning ไม่ได้</div></details>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-tag">05</span><h2>PVST Simulation, Region Boundary และศัพท์สำคัญ</h2></div>
+    <p class="sec-sub">เมื่อ MST Region ต้องคุยกับสวิตช์ฝั่ง PVST+ ที่พูดคนละภาษา</p>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 25</p>
+      <p class="mcq-q">Boundary Port ของ MST คืออะไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> พอร์ตที่ต่อกับ PC เท่านั้น</li>
+        <li data-letter="B"><b>B</b> พอร์ตที่ MST Region เจอเพื่อนบ้านที่พูดคนละภาษา (เช่นฝั่ง PVST+) — เห็นสถานะ Bound(PVST)</li>
+        <li data-letter="C"><b>C</b> พอร์ตที่ถูก Block ถาวร</li>
+        <li data-letter="D"><b>D</b> พอร์ตที่ปิด STP ไปแล้ว</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 26</p>
+      <p class="mcq-q">PVST Simulation ทำหน้าที่อะไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> แตก BPDU ของ MST (ที่มัดหลาย VLAN ไว้ใบเดียว) ออกเป็นใบแยกทีละ VLAN ให้ฝั่ง PVST+ เข้าใจ</li>
+        <li data-letter="B"><b>B</b> รวม BPDU ของ PVST+ ทุกใบให้เป็นใบเดียว</li>
+        <li data-letter="C"><b>C</b> ปิดการส่ง BPDU ไปยังฝั่ง PVST+ ทั้งหมด</li>
+        <li data-letter="D"><b>D</b> เปลี่ยน PVST+ ให้กลายเป็น MST อัตโนมัติ</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 27</p>
+      <p class="mcq-q">ในขาเข้า (ฝั่งรับจาก PVST+) MST อ่าน BPDU ของ VLAN ใดเป็นหลัก?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> ทุก VLAN พร้อมกัน</li>
+        <li data-letter="B"><b>B</b> Native VLAN (VLAN 1) เท่านั้น เพราะใบนั้นสรุปโครงสร้างไว้ครบแล้ว</li>
+        <li data-letter="C"><b>C</b> VLAN ที่มีเลขสูงสุด</li>
+        <li data-letter="D"><b>D</b> ไม่มีการอ่าน BPDU ขาเข้าเลย</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 28</p>
+      <p class="mcq-q">กรณี MST Region เป็น Root ทุก VLAN ของฝั่ง PVST+ จะเกิดอะไรขึ้น?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> ส่ง IST BPDU ออกครบทุก VLAN ฝั่ง PVST+ มอง region เป็นสวิตช์ตัวเดียวและปิดพอร์ตได้ตามปกติ</li>
+        <li data-letter="B"><b>B</b> ทำ Load-balancing สลับเส้นทางได้ตามปกติทุกกรณี</li>
+        <li data-letter="C"><b>C</b> เกิด Loop ทันที</li>
+        <li data-letter="D"><b>D</b> Boundary Port ถูกปิดถาวร</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 29</p>
+      <p class="mcq-q">กรณี MST Region <b>ไม่ได้</b>เป็น Root ทุก VLAN ของฝั่ง PVST+ Boundary Port ทำได้แค่อะไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> ทำ Load-balancing สลับเส้นทางได้ตามปกติ</li>
+        <li data-letter="B"><b>B</b> "เปิดผ่านทุก VLAN" หรือ "ปิดทั้งหมด" เท่านั้น ทำ Load-balancing สลับเส้นทางไม่ได้</li>
+        <li data-letter="C"><b>C</b> เปลี่ยนเป็น Root Bridge ทันที</li>
+        <li data-letter="D"><b>D</b> ไม่มีข้อจำกัดใดๆ</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 30</p>
+      <p class="mcq-q">ถ้ามี BPDU สั่งเปลี่ยนโครงสร้างเข้ามาที่ Boundary Port (กรณี MST ไม่ได้เป็น Root ทุก VLAN) จะเกิดอะไรขึ้น?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> ยอมรับการเปลี่ยนแปลงทันที</li>
+        <li data-letter="B"><b>B</b> ใช้ BPDU Guard ปิดพอร์ตทันทีเพื่อกัน Loop</li>
+        <li data-letter="C"><b>C</b> ไม่มีผลใดๆ</li>
+        <li data-letter="D"><b>D</b> เปลี่ยนเป็น Access Port</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 31</p>
+      <p class="mcq-q">Trunk Port ในบริบทของ MST คืออะไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> พอร์ตที่อยู่ VLAN เดียว ไม่มี tag</li>
+        <li data-letter="B"><b>B</b> พอร์ตที่ขนหลาย VLAN บนสายเส้นเดียว แปะ tag 802.1Q บอกว่าเฟรมเป็นของ VLAN ไหน</li>
+        <li data-letter="C"><b>C</b> พอร์ตที่ปิดการทำงานถาวร</li>
+        <li data-letter="D"><b>D</b> พอร์ตที่ต่อ Router โดยตรงเท่านั้น</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 32</p>
+      <p class="mcq-q">Access Port ต่างจาก Trunk Port อย่างไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> Access Port อยู่ VLAN เดียว ไม่มี tag — สวิตช์แปะ/ถอด tag ให้เองที่ขอบเครือข่าย</li>
+        <li data-letter="B"><b>B</b> Access Port ขนได้หลาย VLAN เหมือน Trunk</li>
+        <li data-letter="C"><b>C</b> ทั้งสองแบบเหมือนกันทุกประการ</li>
+        <li data-letter="D"><b>D</b> Access Port ใช้กับ Router เท่านั้น</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 33</p>
+      <p class="mcq-q">Root Port ในบริบทของ MST มีได้กี่ตัวต่อ Instance?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> ไม่จำกัดจำนวน</li>
+        <li data-letter="B"><b>B</b> มีได้ตัวเดียวต่อ instance — เป็นทางออกที่ดีที่สุดไปหา Root ของ instance นั้น</li>
+        <li data-letter="C"><b>C</b> มีได้สองตัวเสมอ</li>
+        <li data-letter="D"><b>D</b> ขึ้นอยู่กับจำนวน VLAN</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 34</p>
+      <p class="mcq-q">Alternate Port คืออะไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> ทางสำรองที่แพ้การเลือก ถูกปิดไว้กัน loop พร้อมขึ้นมาแทนถ้า Root Port ตาย</li>
+        <li data-letter="B"><b>B</b> พอร์ตที่รับหน้าที่ส่งต่อข้อมูลของ segment เสมอ</li>
+        <li data-letter="C"><b>C</b> พอร์ตที่เชื่อมกับ PC เท่านั้น</li>
+        <li data-letter="D"><b>D</b> พอร์ตที่ปิดถาวรไม่มีวันกลับมาใช้ได้</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 35</p>
+      <p class="mcq-q">Designated Port คืออะไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> พอร์ตที่ถูก Block เสมอ</li>
+        <li data-letter="B"><b>B</b> พอร์ตที่รับหน้าที่ส่งต่อข้อมูลของ segment นั้น (พอร์ตของ Root Bridge เป็นแบบนี้ทั้งหมด)</li>
+        <li data-letter="C"><b>C</b> พอร์ตสำรองที่รอ Root Port ตาย</li>
+        <li data-letter="D"><b>D</b> พอร์ตที่ต่อกับ PC เท่านั้น</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 36</p>
+      <p class="mcq-q">เปรียบเทียบ CST, PVST+, และ MST ในแง่การแบ่ง Topology</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> CST = ก้อนเดียวทุก VLAN, PVST+ = แยกทีละ VLAN, MST = แยกทีละกลุ่ม VLAN (Instance)</li>
+        <li data-letter="B"><b>B</b> ทั้งสามแบบทำงานเหมือนกันทุกประการ</li>
+        <li data-letter="C"><b>C</b> CST แยกทีละ VLAN, PVST+ เป็นก้อนเดียว, MST ไม่มี Instance</li>
+        <li data-letter="D"><b>D</b> MST คือชื่อเดิมของ CST</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 37</p>
+      <p class="mcq-q">BPDU ในบริบทของ MST มีหน้าที่อะไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> ขนส่งข้อมูลผู้ใช้งานจริงระหว่างสวิตช์</li>
+        <li data-letter="B"><b>B</b> ข้อความที่สวิตช์คุยกันเพื่อเลือก Root และตกลงว่าพอร์ตไหนต้องปิด</li>
+        <li data-letter="C"><b>C</b> ใช้แจกจ่าย IP Address เท่านั้น</li>
+        <li data-letter="D"><b>D</b> ใช้เข้ารหัสข้อมูล VLAN</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 38</p>
+      <p class="mcq-q">Instance ในบริบทของ MST คืออะไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> กลุ่ม VLAN ที่ใช้ผลคำนวณ spanning tree ร่วมกัน 1 ชุด</li>
+        <li data-letter="B"><b>B</b> ชื่อของสวิตช์แต่ละตัว</li>
+        <li data-letter="C"><b>C</b> จำนวนพอร์ตทั้งหมดบนสวิตช์</li>
+        <li data-letter="D"><b>D</b> ชื่ออื่นของ Trunk Port</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b></div></details>
+    </div>
+  </section>
+
+  <section>
+    <div class="bridge">
+      <b>อยากทวนก่อนทำอีกรอบ:</b> กลับไปอ่าน <a href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/ch4`}>Chapter 4: Multiple Spanning Tree Protocol</a>
+    </div>
+  </section>
+
+  <footer>
+    Internetwork · ข้อสอบจำลอง Chapter 4 · 38 ข้อ · เรียบเรียงจากเนื้อหา Chapter 4: Multiple Spanning Tree Protocol
+  </footer>
+
+  <style>
+    .score-bar{
+      position:sticky;top:0;z-index:5;
+      display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+      background:var(--violet-soft);border:1px solid var(--violet);border-radius:12px;
+      padding:12px 18px;margin:0 0 24px;font-size:.88rem;color:var(--ink);
+    }
+    .score-bar b{font-family:var(--mono);color:var(--violet);font-size:1rem}
+    .score-bar button{
+      margin-left:auto;border:1px solid var(--violet);background:var(--card);color:var(--violet);
+      font-family:var(--sans);font-size:.82rem;font-weight:700;padding:6px 14px;border-radius:999px;
+      cursor:pointer;transition:background .15s;
+    }
+    .score-bar button:hover{background:var(--violet);color:#fff}
+
+    .mcq{border:1px solid var(--rule-soft);border-radius:14px;padding:22px 24px;margin-bottom:14px;background:var(--card)}
+    .mcq-n{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--violet);font-weight:700;margin:0 0 8px}
+    .mcq-q{margin:0 0 12px;font-size:.98rem;color:var(--ink);font-weight:600;line-height:1.6}
+    .mcq-opts{list-style:none;margin:0 0 4px;padding:0;display:flex;flex-direction:column;gap:7px}
+    .mcq-opts li{padding:8px 12px;border:1px solid var(--rule-soft);border-radius:8px;font-size:.9rem;color:var(--ink-2);cursor:pointer;transition:border-color .12s, background .12s, transform .1s}
+    .mcq-opts li:hover{border-color:var(--violet);transform:translateX(2px)}
+    .mcq-opts li b{font-family:var(--mono);color:var(--violet);margin-right:8px}
+    .mcq[data-locked="1"] .mcq-opts li{cursor:default}
+    .mcq[data-locked="1"] .mcq-opts li:hover{transform:none}
+    .mcq-opts li.is-correct{border-color:var(--fwd);background:var(--fwd-soft);color:var(--ink)}
+    .mcq-opts li.is-correct b{color:var(--fwd)}
+    .mcq-opts li.is-wrong{border-color:var(--coral);background:var(--coral-soft);color:var(--ink)}
+    .mcq-opts li.is-wrong b{color:var(--coral)}
+    .mcq details{margin-top:12px}
+    .mcq summary{cursor:pointer;color:var(--violet);font-weight:700;font-size:.85rem;list-style:none}
+    .mcq summary::-webkit-details-marker{display:none}
+    .mcq summary::before{content:"▸ "}
+    .mcq details[open] summary::before{content:"▾ "}
+    .mcq-answer{margin-top:10px;padding-top:10px;border-top:1px dashed var(--rule);font-size:.88rem;color:var(--ink-2);line-height:1.6}
+    .mcq-answer b{color:var(--fwd)}
+
+    @media (max-width:640px){
+      .score-bar{gap:10px 16px}
+      .score-bar button{margin-left:0}
+    }
+  </style>
+
+  <script>
+    (function () {
+      const doneEl = document.getElementById("scoreDone");
+      const correctEl = document.getElementById("scoreCorrect");
+      const resetBtn = document.getElementById("resetMock");
+      let done = 0;
+      let correct = 0;
+
+      function updateScore() {
+        if (doneEl) doneEl.textContent = String(done);
+        if (correctEl) correctEl.textContent = String(correct);
+      }
+
+      document.querySelectorAll(".mcq[data-answer]").forEach((mcq) => {
+        const answer = mcq.getAttribute("data-answer");
+        mcq.querySelectorAll(".mcq-opts li").forEach((li) => {
+          li.addEventListener("click", () => {
+            if (mcq.getAttribute("data-locked") === "1") return;
+            mcq.setAttribute("data-locked", "1");
+
+            const letter = li.getAttribute("data-letter");
+            const isCorrect = letter === answer;
+            li.classList.add(isCorrect ? "is-correct" : "is-wrong");
+
+            if (!isCorrect) {
+              const correctLi = mcq.querySelector('.mcq-opts li[data-letter="' + answer + '"]');
+              if (correctLi) correctLi.classList.add("is-correct");
+            }
+
+            const details = mcq.querySelector("details");
+            if (details) details.open = true;
+
+            done += 1;
+            if (isCorrect) correct += 1;
+            updateScore();
+          });
+        });
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", () => location.reload());
+      }
+    })();
+  </script>
+
+</Layout>
