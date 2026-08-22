@@ -1,19 +1,19 @@
 ---
 import Layout from "../layouts/Layout.astro";
 ---
-<Layout title="ข้อสอบจำลอง Chapter 1" description="Internetwork Chapter 1 — ข้อสอบจำลอง 30 ข้อ ครอบคลุม Inter-VLAN Routing, Frame Forwarding Decision, CEF, Native VLAN, TCAM/SDM/ASIC">
+<Layout title="ข้อสอบจำลอง Chapter 1" description="Internetwork Chapter 1 — ข้อสอบจำลอง 44 ข้อ ครอบคลุม Inter-VLAN Routing, Frame Forwarding Decision, CEF, Native VLAN, TCAM/SDM/ASIC, CAM, Switching Methods, Port Security">
 
   <header class="masthead">
     <p class="eyebrow" style="color:var(--slate)">Internetwork · Chapter 1 · Packet Forwarding</p>
     <h1>ข้อสอบจำลอง Chapter 1</h1>
-    <p class="deck">30 ข้อ ครอบคลุมเนื้อหา Chapter 1: Collision/Broadcast Domain, Inter-VLAN Routing (SVI vs Router-on-a-Stick), การตัดสินใจส่งเฟรม, CEF (FIB + Adjacency Table), Native VLAN, และ TCAM/SDM/ASIC/NPU — กดเลือกคำตอบได้จริง เลือกแล้วขึ้นถูก/ผิดทันทีพร้อมคำอธิบาย</p>
+    <p class="deck">44 ข้อ ครอบคลุมเนื้อหา Chapter 1: Collision/Broadcast Domain, Inter-VLAN Routing (SVI vs Router-on-a-Stick), การตัดสินใจส่งเฟรม, CEF (FIB + Adjacency Table), Native VLAN, TCAM/SDM/ASIC/NPU, และ CAM/Process-Fast Switching/Port Security — กดเลือกคำตอบได้จริง เลือกแล้วขึ้นถูก/ผิดทันทีพร้อมคำอธิบาย</p>
     <div class="credit-bar">
-      <span>30 ข้อ</span><span>กดตอบได้จริง</span>
+      <span>44 ข้อ</span><span>กดตอบได้จริง</span>
     </div>
   </header>
 
   <div class="score-bar" id="scoreBar">
-    <span>ทำแล้ว <b id="scoreDone">0</b>/30 ข้อ</span>
+    <span>ทำแล้ว <b id="scoreDone">0</b>/44 ข้อ</span>
     <span>ถูก <b id="scoreCorrect">0</b> ข้อ</span>
     <button type="button" id="resetMock">เริ่มใหม่</button>
   </div>
@@ -394,8 +394,181 @@ import Layout from "../layouts/Layout.astro";
   </section>
 
   <section>
+    <div class="sec-head"><span class="sec-tag">04</span><h2>CAM, Switching Methods และ Port Security</h2></div>
+    <p class="sec-sub">เนื้อหาเสริมจาก <a href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/ch1-extra`}>หน้าเพิ่มเติมบทที่ 1</a> — CAM/TCAM, Process/Fast Switching/CEF, และ Port Security</p>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 31</p>
+      <p class="mcq-q">MAC Address Table เก็บอยู่ในหน่วยความจำชนิดใด?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> TCAM</li>
+        <li data-letter="B"><b>B</b> CAM (Content-Addressable Memory)</li>
+        <li data-letter="C"><b>C</b> RAM ทั่วไป</li>
+        <li data-letter="D"><b>D</b> ROM</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 32</p>
+      <p class="mcq-q">CAM ต่างจาก TCAM อย่างไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> CAM ค้นหาแบบ exact match เท่านั้น (0/1) ส่วน TCAM ค้นหาแบบมีเงื่อนไข/wildcard ได้ (Value/Mask/Result)</li>
+        <li data-letter="B"><b>B</b> เป็นหน่วยความจำตัวเดียวกัน ใช้แทนกันได้</li>
+        <li data-letter="C"><b>C</b> CAM ใช้กับ Router เท่านั้น</li>
+        <li data-letter="D"><b>D</b> TCAM ช้ากว่า CAM มาก</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 33</p>
+      <p class="mcq-q">Process Switching คืออะไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> วิธีส่งแพ็กเก็ตที่เร็วที่สุด ทำงานบนฮาร์ดแวร์ล้วน</li>
+        <li data-letter="B"><b>B</b> วิธีส่งแพ็กเก็ตที่ CPU ทั่วไปของ Router ประมวลผลทุกแพ็กเก็ตทีละตัว ช้าที่สุด</li>
+        <li data-letter="C"><b>C</b> อีกชื่อของ CEF</li>
+        <li data-letter="D"><b>D</b> วิธีเข้ารหัสแพ็กเก็ต</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 34</p>
+      <p class="mcq-q">แพ็กเก็ตประเภทใดที่ยังต้องใช้ Process Switching แม้จะมี CEF แล้ว?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> แพ็กเก็ตทุกตัวไม่มีข้อยกเว้น</li>
+        <li data-letter="B"><b>B</b> แพ็กเก็ตที่ส่ง/รับโดย Router เอง หรือมี IP Options หรือต้องรอข้อมูลเพิ่ม (เช่น ARP)</li>
+        <li data-letter="C"><b>C</b> แพ็กเก็ต HTTP เท่านั้น</li>
+        <li data-letter="D"><b>D</b> แพ็กเก็ต Broadcast เท่านั้น</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 35</p>
+      <p class="mcq-q">Fast Switching ทำงานอย่างไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> จำผลลัพธ์การตัดสินใจของแพ็กเก็ตแรกไว้ cache แล้วใช้ซ้ำกับแพ็กเก็ตถัดไปที่ปลายทางเดียวกัน</li>
+        <li data-letter="B"><b>B</b> ประมวลผลทุกแพ็กเก็ตด้วย CPU เหมือน Process Switching ทุกประการ</li>
+        <li data-letter="C"><b>C</b> เป็นชื่อเดิมของ TCAM</li>
+        <li data-letter="D"><b>D</b> ใช้เฉพาะกับ IPv6</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 36</p>
+      <p class="mcq-q">ปัจจุบัน Fast Switching ถูกแทนที่ด้วยอะไรเกือบทั้งหมด?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> Process Switching</li>
+        <li data-letter="B"><b>B</b> CEF</li>
+        <li data-letter="C"><b>C</b> STP</li>
+        <li data-letter="D"><b>D</b> VTP</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 37</p>
+      <p class="mcq-q">เรียงลำดับความเร็วจากช้าไปเร็วของสามวิธีส่งแพ็กเก็ต</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> Process Switching → Fast Switching → CEF</li>
+        <li data-letter="B"><b>B</b> CEF → Fast Switching → Process Switching</li>
+        <li data-letter="C"><b>C</b> Fast Switching → CEF → Process Switching</li>
+        <li data-letter="D"><b>D</b> ทั้งสามเร็วเท่ากัน</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 38</p>
+      <p class="mcq-q">Port Security ป้องกันการโจมตีประเภทใดเป็นหลัก?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> MAC Flooding / CAM Table Overflow</li>
+        <li data-letter="B"><b>B</b> SQL Injection</li>
+        <li data-letter="C"><b>C</b> VLAN Hopping ผ่าน DTP</li>
+        <li data-letter="D"><b>D</b> BGP Route Hijacking</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b> — ผู้โจมตีส่ง MAC ปลอมจำนวนมากจน CAM เต็ม ทำให้สวิตช์กลายเป็น Hub และ Flood ทุกเฟรม</div></details>
+    </div>
+
+    <div class="mcq" data-answer="C">
+      <p class="mcq-n">ข้อ 39</p>
+      <p class="mcq-q">Violation Mode ใดของ Port Security ที่ทิ้งเฟรมเงียบๆ โดยไม่บันทึก log และไม่นับจำนวนครั้ง?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> Shutdown</li>
+        <li data-letter="B"><b>B</b> Restrict</li>
+        <li data-letter="C"><b>C</b> Protect</li>
+        <li data-letter="D"><b>D</b> Sticky</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: C</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 40</p>
+      <p class="mcq-q">Violation Mode ใดที่ทิ้งเฟรมและบันทึก log พร้อมนับจำนวนครั้งที่ละเมิด?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> Protect</li>
+        <li data-letter="B"><b>B</b> Restrict</li>
+        <li data-letter="C"><b>C</b> Shutdown</li>
+        <li data-letter="D"><b>D</b> Sticky</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="C">
+      <p class="mcq-n">ข้อ 41</p>
+      <p class="mcq-q">Violation Mode ค่า Default ของ Port Security คือโหมดใด และทำอะไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> Protect — ทิ้งเฟรมเงียบๆ</li>
+        <li data-letter="B"><b>B</b> Restrict — บันทึก log</li>
+        <li data-letter="C"><b>C</b> Shutdown — ปิดพอร์ตเข้าสถานะ err-disabled</li>
+        <li data-letter="D"><b>D</b> Sticky — จดจำ MAC อัตโนมัติ</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: C</b> — Shutdown คือค่า Default และเข้มงวดที่สุดในสามโหมด</div></details>
+    </div>
+
+    <div class="mcq" data-answer="B">
+      <p class="mcq-n">ข้อ 42</p>
+      <p class="mcq-q">คำสั่ง <code>switchport port-security mac-address sticky</code> ทำหน้าที่อะไร?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> บล็อกทุก MAC Address</li>
+        <li data-letter="B"><b>B</b> เรียนรู้ MAC ที่เห็นบนพอร์ตแบบไดนามิก แล้วเขียนลง running-config ให้อัตโนมัติ</li>
+        <li data-letter="C"><b>C</b> ลบ MAC Address Table ทิ้ง</li>
+        <li data-letter="D"><b>D</b> เปลี่ยนพอร์ตเป็น Trunk</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: B</b></div></details>
+    </div>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 43</p>
+      <p class="mcq-q">Port Security เปิดใช้งานได้บนพอร์ตประเภทใดเป็นหลัก?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> Access Port</li>
+        <li data-letter="B"><b>B</b> SVI เท่านั้น</li>
+        <li data-letter="C"><b>C</b> Routed Port เท่านั้น</li>
+        <li data-letter="D"><b>D</b> Loopback Interface</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b> — ต้องตั้ง <code>switchport mode access</code> ก่อนเสมอ ถึงจะเปิด Port Security ได้</div></details>
+    </div>
+
+    <div class="mcq" data-answer="A">
+      <p class="mcq-n">ข้อ 44</p>
+      <p class="mcq-q">คำสั่งใดใช้ตรวจสอบ MAC Address ทั้งหมดที่ Port Security จดจำไว้ (static, dynamic, sticky)?</p>
+      <ol class="mcq-opts">
+        <li data-letter="A"><b>A</b> show port-security address</li>
+        <li data-letter="B"><b>B</b> show mac address-table static</li>
+        <li data-letter="C"><b>C</b> show ip arp</li>
+        <li data-letter="D"><b>D</b> show interfaces trunk</li>
+      </ol>
+      <details><summary>เฉลย</summary><div class="mcq-answer"><b>คำตอบ: A</b></div></details>
+    </div>
+  </section>
+
+  <section>
     <div class="bridge">
-      <b>อยากทวนก่อนทำอีกรอบ:</b> กลับไปอ่าน <a href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/ch1`}>Chapter 1: Packet Forwarding &amp; Inter-VLAN Routing</a>
+      <b>อยากทวนก่อนทำอีกรอบ:</b> กลับไปอ่าน <a href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/ch1`}>Chapter 1: Packet Forwarding &amp; Inter-VLAN Routing</a> หรือ <a href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/ch1-extra`}>หน้าเพิ่มเติม: CAM, Switching, Port Security</a>
     </div>
   </section>
 
