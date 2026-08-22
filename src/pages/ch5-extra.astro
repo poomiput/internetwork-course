@@ -1,0 +1,255 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+<Layout title="Chapter 5 เพิ่มเติม" description="ส่วนเสริมบทที่ 5 — Private VLANs: Primary/Isolated/Community, Promiscuous/Host Port, การตั้งค่าและ Protected Ports">
+
+  <header class="masthead">
+    <p class="eyebrow" style="color:var(--slate)">Internetwork · Chapter 5 เพิ่มเติม</p>
+    <h1>Private VLANs</h1>
+    <p class="deck">หน้านี้เติมหัวข้อที่ MidEx ระบุไว้ในขอบเขตบทที่ 5 แต่<b>ไม่มีในสไลด์ต้นฉบับ สรุปเพื่อน หรือแล็บเลยแม้แต่คำเดียว</b> — เขียนจากความรู้ทั่วไปทั้งหมด เผื่อออกสอบ</p>
+    <div class="credit-bar">
+      <span>Primary VLAN</span><span>Isolated</span><span>Community</span><span>Promiscuous Port</span>
+    </div>
+  </header>
+
+  <section>
+    <div class="legend-note">
+      <span class="badge-extra" style="margin-left:0">เสริม · ไม่มีในสไลด์</span> &nbsp; ทั้งหน้านี้เขียนจากความรู้ทั่วไป — ไม่ได้อ้างอิงสไลด์อาจารย์เพราะไม่มีเนื้อหาส่วนนี้อยู่เลย แนะนำให้เช็คกับเอกสาร/สไลด์เพิ่มเติมถ้าหาได้
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <svg class="mark" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+        <circle cx="13" cy="13" r="10" fill="none" stroke="var(--slate)" stroke-width="1.8"/>
+        <circle cx="8" cy="13" r="2.2" fill="var(--slate)"/><circle cx="13" cy="8" r="2.2" fill="var(--slate)"/><circle cx="18" cy="13" r="2.2" fill="var(--slate)"/>
+      </svg>
+      <h2>ปัญหาที่ Private VLAN แก้</h2>
+    </div>
+    <p class="sec-sub">VLAN ปกติแยก Broadcast Domain ได้ แต่ยังให้ทุกเครื่องใน VLAN เดียวกันคุยกันเองได้หมด — บางสถานการณ์ไม่ต้องการแบบนั้น</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>สถานการณ์ตัวอย่าง</h3>
+        <ul>
+          <li>ศูนย์ข้อมูลให้บริการ Hosting — ลูกค้าหลายรายอยู่ subnet เดียวกัน (ประหยัด IP) แต่ต้อง<b>คุยกันเองไม่ได้เด็ดขาด</b> มีแค่ทางออกอินเทอร์เน็ตร่วมกัน</li>
+          <li>ถ้าสร้าง VLAN แยกทีละลูกค้า จะเปลือง subnet และ VLAN ID มหาศาล — Private VLAN แก้ได้โดยใช้ VLAN เดียว แต่แบ่งย่อยด้วย "port isolation"</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>หลักการ</h3>
+        <ul>
+          <li>Private VLAN (PVLAN) แบ่ง VLAN เดิม (Primary) ออกเป็น VLAN ย่อย (Secondary) ที่ยังใช้ IP subnet เดียวกัน</li>
+          <li>ควบคุมสิทธิ์การคุยกันที่ระดับ<b>พอร์ต</b> ไม่ใช่ระดับ VLAN</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <svg class="mark" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+        <rect x="3" y="9" width="20" height="8" rx="3" fill="none" stroke="var(--slate)" stroke-width="1.8"/>
+        <line x1="9" y1="9" x2="9" y2="17" stroke="var(--slate)" stroke-width="1.6"/>
+        <line x1="17" y1="9" x2="17" y2="17" stroke="var(--slate)" stroke-width="1.6"/>
+      </svg>
+      <h2>โครงสร้าง: Primary VLAN + Secondary VLANs</h2>
+    </div>
+    <p class="sec-sub">Primary VLAN คือกรอบใหญ่ที่ยังคง IP subnet เดิม — Secondary VLAN คือตัวแบ่งย่อยที่ไม่มี IP subnet ของตัวเอง</p>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3>Primary VLAN</h3>
+        <ul><li>VLAN หลักที่ผูกกับ IP subnet จริง</li><li>ขนส่งทราฟฟิกจาก Promiscuous Port ลงไปยังทุก Secondary VLAN ที่ผูกไว้</li></ul>
+      </div>
+      <div class="card" style="border-left:4px solid var(--coral)">
+        <h3 style="color:var(--coral)">Isolated VLAN</h3>
+        <ul><li>Secondary VLAN ประเภทหนึ่ง</li><li>พอร์ตในนี้คุยได้กับ Promiscuous Port <b>เท่านั้น</b> คุยกันเองไม่ได้เลยแม้จะอยู่ Isolated VLAN เดียวกัน</li></ul>
+      </div>
+      <div class="card" style="border-left:4px solid var(--gold)">
+        <h3 style="color:var(--gold)">Community VLAN</h3>
+        <ul><li>Secondary VLAN อีกประเภท</li><li>พอร์ตในกลุ่ม Community เดียวกันคุยกันเองได้ และคุยกับ Promiscuous ได้ แต่คุยข้าม Community อื่นหรือ Isolated ไม่ได้</li></ul>
+      </div>
+    </div>
+
+    <div class="tablewrap" style="margin-top:20px">
+      <table>
+        <caption>ใครคุยกับใครได้บ้าง</caption>
+        <thead><tr><th scope="col">พอร์ตต้นทาง</th><th scope="col">คุยกับ Promiscuous</th><th scope="col">คุยกับพอร์ตประเภทเดียวกัน</th><th scope="col">คุยข้าม Secondary VLAN อื่น</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Promiscuous</th><td>—</td><td>✓ (คุยได้ทุกพอร์ตในทุก Secondary)</td><td>✓</td></tr>
+          <tr><th scope="row">Isolated</th><td>✓</td><td>✗ แม้ Isolated VLAN เดียวกัน</td><td>✗</td></tr>
+          <tr><th scope="row">Community</th><td>✓</td><td>✓ (เฉพาะ Community เดียวกัน)</td><td>✗</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="fixnote" style="background:var(--slate-soft);margin-top:16px">
+      <b style="color:var(--slate)">จุดที่ข้อสอบชอบถาม:</b> Isolated VLAN พิเศษตรงที่พอร์ตในกลุ่มเดียวกันก็ยังคุยกันเองไม่ได้ — ต่างจาก Community VLAN ที่คุยกันเองได้ในกลุ่ม เปรียบเหมือน "ห้องพักโรงแรม" (Isolated = แต่ละห้องแยกจากกันหมด คุยได้แค่กับ Lobby) เทียบกับ "ห้องประชุมแผนกเดียวกัน" (Community = คนแผนกเดียวกันคุยกันได้)
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <svg class="mark" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+        <path d="M13 3 L13 10 M13 10 L6 16 M13 10 L20 16" fill="none" stroke="var(--slate)" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="13" cy="3.5" r="2.4" fill="var(--slate)"/><circle cx="6" cy="17" r="2.4" fill="var(--slate)"/><circle cx="20" cy="17" r="2.4" fill="var(--slate)"/>
+      </svg>
+      <h2>ประเภทพอร์ต — Promiscuous vs Host Port</h2>
+    </div>
+    <p class="sec-sub">พอร์ตทุกพอร์ตใน PVLAN ต้องประกาศตัวเองเป็นหนึ่งในสองแบบนี้เสมอ</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Promiscuous Port</h3>
+        <ul>
+          <li>คุยได้กับ<b>ทุกพอร์ต</b>ใน Primary VLAN นั้น ไม่ว่าจะอยู่ Secondary VLAN ไหน</li>
+          <li>ปกติต่อกับ Router/Default Gateway หรืออุปกรณ์ที่ทุกคนต้องคุยด้วยร่วมกัน (เช่น Firewall)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Host Port</h3>
+        <ul>
+          <li>ผูกกับ Secondary VLAN ใดวลาน์หนึ่งเสมอ (Isolated หรือ Community)</li>
+          <li>สิทธิ์การคุยถูกจำกัดตามประเภท Secondary VLAN ที่ผูกไว้ (ดูตารางด้านบน)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <svg class="mark" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+        <rect x="3" y="3" width="20" height="20" rx="4" fill="none" stroke="var(--gold)" stroke-width="1.8"/>
+        <line x1="8" y1="9" x2="18" y2="9" stroke="var(--gold)" stroke-width="1.8"/>
+        <line x1="8" y1="14" x2="18" y2="14" stroke="var(--gold)" stroke-width="1.8"/>
+        <line x1="8" y1="19" x2="14" y2="19" stroke="var(--gold)" stroke-width="1.8"/>
+      </svg>
+      <h2>คำสั่งตั้งค่า</h2>
+    </div>
+    <p class="sec-sub">4 ขั้นตอนหลัก: สร้าง Secondary VLAN → ผูกกับ Primary → ตั้งพอร์ต Host → ตั้งพอร์ต Promiscuous</p>
+
+    <div class="filecard">
+      <div class="fc-head">
+        <span class="fc-dots"><span></span><span></span><span></span></span>
+        <span class="fc-name">ขั้นที่ 1-2 — สร้าง VLAN และผูกความสัมพันธ์</span>
+      </div>
+      <pre><code>vlan 100
+ private-vlan primary
+
+vlan 101
+ private-vlan isolated
+
+vlan 102
+ private-vlan community
+
+vlan 100
+ private-vlan association 101,102</code></pre>
+      <div class="notes">
+        <p style="margin:0;font-size:.86rem;color:var(--ink-2)">VLAN 100 คือ Primary ผูก IP subnet จริง · VLAN 101 เป็น Isolated · VLAN 102 เป็น Community · คำสั่ง <code>association</code> บอก VLAN 100 ว่ามี Secondary VLAN อะไรอยู่ข้างใต้บ้าง</p>
+      </div>
+    </div>
+
+    <div class="filecard" style="margin-top:20px">
+      <div class="fc-head">
+        <span class="fc-dots"><span></span><span></span><span></span></span>
+        <span class="fc-name">ขั้นที่ 3 — ตั้งพอร์ตฝั่ง Host (ต่อ PC/Server)</span>
+      </div>
+      <pre><code>interface GigabitEthernet1/0/10
+ switchport mode private-vlan host
+ switchport private-vlan host-association 100 101</code></pre>
+      <div class="notes">
+        <p style="margin:0;font-size:.86rem;color:var(--ink-2)">พอร์ตนี้ผูกกับ Primary VLAN 100 และ Secondary VLAN 101 (Isolated) — เครื่องที่ต่อพอร์ตนี้จะคุยได้แค่กับ Promiscuous Port เท่านั้น</p>
+      </div>
+    </div>
+
+    <div class="filecard" style="margin-top:20px">
+      <div class="fc-head">
+        <span class="fc-dots"><span></span><span></span><span></span></span>
+        <span class="fc-name">ขั้นที่ 4 — ตั้งพอร์ตฝั่ง Promiscuous (ต่อ Router/Gateway)</span>
+      </div>
+      <pre><code>interface GigabitEthernet1/0/1
+ switchport mode private-vlan promiscuous
+ switchport private-vlan mapping 100 101,102</code></pre>
+      <div class="notes">
+        <p style="margin:0;font-size:.86rem;color:var(--ink-2)">คำสั่ง <code>mapping</code> (ไม่ใช่ <code>host-association</code>) บอกว่า Promiscuous Port นี้มองเห็น Secondary VLAN ไหนบ้าง — ต้องระบุครบทุกตัวที่ต้องการให้ Gateway คุยด้วยได้</p>
+      </div>
+    </div>
+
+    <div class="exam" style="margin-top:20px">
+      <h4>คำสั่งตรวจสอบ <span class="tag">ออกสอบ</span></h4>
+      <p><code>show vlan private-vlan [type]</code> แสดงความสัมพันธ์ระหว่าง Primary/Secondary VLAN ทั้งหมด พร้อมพอร์ตที่ผูกกับแต่ละ VLAN — คอลัมน์ Ports จะแยกให้เห็นว่าพอร์ตไหนเป็น Host พอร์ตไหนเป็น Promiscuous</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <svg class="mark" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+        <path d="M4 13 L11 13 M15 13 L22 13" stroke="var(--coral)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M11 9 L15 13 L11 17" fill="none" stroke="var(--coral)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <h2>ข้ามหลายสวิตช์ + เทียบกับ Protected Port</h2>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>PVLAN ข้ามสวิตช์ต้อง Trunk</h3>
+        <ul>
+          <li>ถ้า PVLAN กระจายอยู่หลายสวิตช์ Trunk ระหว่างสวิตช์ต้อง<b>อนุญาตทั้ง Primary และ Secondary VLAN ทุกตัว</b>ให้ผ่านได้</li>
+          <li>สวิตช์รุ่นเก่าบางรุ่นต้องเปิด PVLAN Trunk แบบพิเศษ (Isolated Trunk / Promiscuous Trunk) — สวิตช์รุ่นใหม่ trunk ปกติมักรองรับได้เลย</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Protected Port — ทางเลือกที่ง่ายกว่า</h3>
+        <ul>
+          <li><code>switchport protected</code> ทำให้พอร์ตนั้นคุยกับพอร์ต protected อื่นบน<b>สวิตช์ตัวเดียวกัน</b>ไม่ได้เลย (คล้าย Isolated แต่ไม่มี Primary/Secondary VLAN concept)</li>
+          <li>ตั้งค่าง่ายกว่ามาก แต่<b>ใช้ได้แค่ในสวิตช์ตัวเดียว</b> ไม่ทำงานข้ามสวิตช์เหมือน PVLAN</li>
+          <li>ไม่มี VLAN ใหม่เกิดขึ้น เป็นแค่ flag บนพอร์ต</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="drill">
+      <p class="dr-label">แบบฝึกหัด — ทายว่าคุยกันได้ไหม</p>
+      <div class="match-row"><span>1. Isolated Port A ↔ Isolated Port B (VLAN 101 เดียวกัน)</span><span class="blank">?</span></div>
+      <div class="match-row"><span>2. Community Port A ↔ Community Port B (VLAN 102 เดียวกัน)</span><span class="blank">?</span></div>
+      <div class="match-row"><span>3. Isolated Port ↔ Promiscuous Port</span><span class="blank">?</span></div>
+      <div class="match-row"><span>4. Community VLAN 102 ↔ Community VLAN 103 (คนละ Community)</span><span class="blank">?</span></div>
+      <div class="match-row"><span>5. Protected Port บน Switch A ↔ Protected Port บน Switch B</span><span class="blank">?</span></div>
+      <details>
+        <summary>เฉลย</summary>
+        <div class="answer">
+          <p>1. <b>คุยไม่ได้</b> — Isolated คุยกันเองไม่ได้แม้อยู่ VLAN เดียวกัน · 2. <b>คุยได้</b> — Community เดียวกันคุยกันเองได้ · 3. <b>คุยได้</b> — ทุก Secondary คุยกับ Promiscuous ได้เสมอ · 4. <b>คุยไม่ได้</b> — ข้าม Community คุยกันไม่ได้ · 5. <b>คุยได้</b> — Protected Port มีผลแค่ในสวิตช์ตัวเดียวกันเท่านั้น ข้ามสวิตช์ไม่มีผล</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section>
+    <div class="tablewrap">
+      <table>
+        <caption>ศัพท์ที่ต้องรู้ — Private VLANs</caption>
+        <thead><tr><th scope="col">คำศัพท์</th><th scope="col">ความหมาย</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Primary VLAN</th><td>VLAN หลักที่ผูก IP subnet จริง ขนส่งทราฟฟิกจาก Promiscuous ลงสู่ Secondary VLAN</td></tr>
+          <tr><th scope="row">Isolated VLAN</th><td>Secondary VLAN ที่พอร์ตในกลุ่มคุยกันเองไม่ได้เลย คุยได้แค่กับ Promiscuous</td></tr>
+          <tr><th scope="row">Community VLAN</th><td>Secondary VLAN ที่พอร์ตในกลุ่มเดียวกันคุยกันเองได้ แต่ข้ามกลุ่มไม่ได้</td></tr>
+          <tr><th scope="row">Promiscuous Port</th><td>พอร์ตที่คุยได้กับทุกพอร์ตใน Primary VLAN มักต่อ Router/Gateway</td></tr>
+          <tr><th scope="row">Host Port</th><td>พอร์ตที่ผูกกับ Secondary VLAN หนึ่งเสมอ (Isolated หรือ Community)</td></tr>
+          <tr><th scope="row">Protected Port</th><td>ทางเลือกง่ายกว่า PVLAN แต่ทำงานได้แค่ในสวิตช์ตัวเดียว ไม่มี VLAN แยก</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="bridge" style="margin-top:20px">
+      <b>เชื่อมกลับ:</b> กลับไปอ่าน <a href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/ch5`}>Chapter 5: VLAN Trunks and EtherChannel</a>
+    </div>
+  </section>
+
+  <footer>
+    Internetwork Chapter 5 เพิ่มเติม · Private VLANs เขียนจากความรู้ทั่วไปทั้งหมด เนื่องจากไม่มีในสไลด์ต้นฉบับ สรุปเพื่อน หรือแล็บที่มีให้
+  </footer>
+
+</Layout>

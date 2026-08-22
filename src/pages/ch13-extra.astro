@@ -1,0 +1,186 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+<Layout title="Chapter 13 เพิ่มเติม" description="ส่วนเสริมบทที่ 13 — PIM Sparse-Dense Mode, Source-Specific Multicast (SSM), และ Multicast Source Discovery Protocol (MSDP)">
+
+  <header class="masthead">
+    <p class="eyebrow" style="color:var(--slate)">Internetwork · Chapter 13 เพิ่มเติม</p>
+    <h1>PIM Sparse-Dense, SSM &amp; MSDP</h1>
+    <p class="deck">หน้านี้เติม 3 หัวข้อที่ MidEx ระบุไว้ในขอบเขตบทที่ 13 แต่สไลด์ต้นฉบับครอบคลุมไม่ครบ — PIM Sparse-Dense มีแค่ชื่อในรายการโหมด, SSM มีแค่ชิ้นส่วนกระจัดกระจาย ไม่มีหัวข้ออธิบายตรงๆ และ MSDP ไม่ปรากฏเลยแม้แต่คำเดียว</p>
+    <div class="credit-bar">
+      <span>Sparse-Dense</span><span>SSM · 232.0.0.0/8</span><span>MSDP</span><span>Anycast RP</span>
+    </div>
+  </header>
+
+  <section>
+    <div class="legend-note">
+      <span class="badge-extra" style="margin-left:0">เสริม · ไม่มีในสไลด์</span> &nbsp; ทั้งหน้านี้เขียนจากความรู้ทั่วไป — สาม topic นี้เชื่อมกันเป็นเรื่องเดียว: ทำให้ Multicast ทำงานได้ทั้งในช่วงเปลี่ยนผ่าน (Sparse-Dense), ในกรณีรู้ Source ล่วงหน้าอยู่แล้ว (SSM), และข้ามหลายโดเมนที่มี RP คนละตัว (MSDP)
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <svg class="mark" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+        <circle cx="13" cy="13" r="10" fill="none" stroke="var(--slate)" stroke-width="1.8" stroke-dasharray="3 2"/>
+        <circle cx="13" cy="13" r="4" fill="var(--slate)"/>
+      </svg>
+      <h2>PIM Sparse-Dense Mode — ไม่ใช่โหมดที่ 3</h2>
+    </div>
+    <p class="sec-sub">ชื่อฟังดูเหมือนโหมดใหม่ แต่จริงๆ คือ "การตั้งค่าที่ให้แต่ละกลุ่มเลือกโหมดเอง" ไม่ใช่โหมดที่ตายตัว</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>หลักการ</h3>
+        <ul>
+          <li>ตั้งด้วยคำสั่ง <code>ip pim sparse-dense-mode</code> บน interface</li>
+          <li>สำหรับแต่ละ Multicast Group ที่ผ่าน interface นี้ — ถ้ามี RP รู้จัก (mapping) สำหรับกลุ่มนั้น ให้ทำงานแบบ <b>Sparse Mode</b></li>
+          <li>ถ้า<b>ไม่มี</b> RP รู้จักสำหรับกลุ่มนั้น ให้ย้อนกลับไปทำงานแบบ <b>Dense Mode</b> (flood แล้ว prune) แทน</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>ทำไมต้องมีโหมดนี้</h3>
+        <ul>
+          <li>แก้ปัญหา "ไข่กับไก่": Auto-RP เองก็ต้องใช้ Multicast (กลุ่ม 224.0.1.39/.40) เพื่อกระจายว่า RP อยู่ที่ไหน — <b>ก่อน</b>ที่ Router จะรู้จัก RP กลุ่มพวกนี้ต้องทำงานแบบ Dense (flood) ไปก่อน</li>
+          <li>เมื่อเรียนรู้ RP mapping สำเร็จแล้ว กลุ่มข้อมูลจริงถัดไปก็สลับไปทำงานแบบ Sparse ได้ตามปกติ</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tablewrap" style="margin-top:16px">
+      <table>
+        <caption>เทียบ 3 การตั้งค่า PIM บน Interface</caption>
+        <thead><tr><th scope="col">การตั้งค่า</th><th scope="col">พฤติกรรม</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">ip pim dense-mode</th><td>Flood ทุกกลุ่มไปทุกทิศทางก่อนเสมอ แล้วค่อย Prune ทีหลัง — สิ้นเปลือง แต่ไม่ต้องมี RP เลย</td></tr>
+          <tr><th scope="row">ip pim sparse-mode</th><td>ต้องมี RP รู้จักเสมอ ถ้าไม่มี RP กลุ่มนั้นจะใช้งานไม่ได้เลย</td></tr>
+          <tr><th scope="row">ip pim sparse-dense-mode</th><td>เลือกอัตโนมัติเป็นรายกลุ่ม (per-group) — มี RP ใช้ Sparse ไม่มี RP ใช้ Dense</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="fixnote" style="background:var(--slate-soft);margin-top:16px">
+      <b style="color:var(--slate)">สถานะปัจจุบัน:</b> Sparse-Dense เป็นเทคนิคยุคเปลี่ยนผ่านที่เกี่ยวข้องกับ Auto-RP เป็นหลัก — ดีไซน์สมัยใหม่ที่ใช้ Static RP หรือ BSR มักไม่จำเป็นต้องพึ่งโหมดนี้ แต่ยังคงเป็นหัวข้อสอบเพราะอธิบายกลไก fallback ของ PIM ได้ดี
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <svg class="mark" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+        <circle cx="6" cy="13" r="3" fill="var(--fwd)"/>
+        <line x1="9" y1="13" x2="20" y2="7" stroke="var(--fwd)" stroke-width="1.6"/>
+        <line x1="9" y1="13" x2="20" y2="13" stroke="var(--fwd)" stroke-width="1.6"/>
+        <line x1="9" y1="13" x2="20" y2="19" stroke="var(--fwd)" stroke-width="1.6"/>
+        <circle cx="20" cy="7" r="2" fill="none" stroke="var(--fwd)" stroke-width="1.4"/>
+        <circle cx="20" cy="13" r="2" fill="none" stroke="var(--fwd)" stroke-width="1.4"/>
+        <circle cx="20" cy="19" r="2" fill="none" stroke="var(--fwd)" stroke-width="1.4"/>
+      </svg>
+      <h2>SSM — ตัดขั้นตอน RP ทิ้งไปเลย</h2>
+    </div>
+    <p class="sec-sub">ถ้าผู้รับรู้ Source ล่วงหน้าอยู่แล้ว (เช่นดู Live Stream ที่รู้ IP ต้นทางแน่นอน) ไม่ต้องผ่าน RP หรือ Shared Tree เลย</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>หลักการ</h3>
+        <ul>
+          <li>ผู้รับระบุ<b>ทั้ง Group และ Source</b> ที่ต้องการโดยตรง — join แบบ <b>(S, G)</b> ตั้งแต่แรก</li>
+          <li>สร้าง Shortest-Path Tree (SPT) จาก Source ไปหาผู้รับทันที ไม่ต้องผ่าน RP/Shared Tree (*, G) เลยแม้แต่ขั้นตอนเดียว</li>
+          <li>เพราะไม่ต้องมี RP จึง<b>ไม่มีขั้นตอน PIM Register</b> และไม่มีปัญหาการค้นหา RP ให้ยุ่งยาก</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>ข้อกำหนด</h3>
+        <ul>
+          <li>ต้องใช้ <b>IGMPv3</b> (หรือ IGMPv3lite/URD) ทางฝั่งผู้รับ เพราะ IGMPv1/v2 ขอได้แค่ Group อย่างเดียว ระบุ Source ไม่ได้</li>
+          <li>ช่วง Address มาตรฐานคือ <code>232.0.0.0/8</code> ตั้งค่าเปลี่ยนได้ด้วย <code>ip pim ssm &#123;default | range &lt;acl&gt;&#125;</code></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="fixnote" style="background:var(--fwd-soft);margin-top:16px">
+      <b style="color:var(--fwd)">เหมาะกับงานแบบไหน:</b> แอปพลิเคชันที่มี Source ตายตัวและรู้ล่วงหน้าเสมอ เช่น IPTV, Live Broadcast — ไม่เหมาะกับสถานการณ์ที่ต้องการหลาย Source ส่งเข้ากลุ่มเดียวกันแบบไม่รู้ล่วงหน้า (ใช้ ASM แบบ RP ปกติแทน)
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <svg class="mark" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+        <rect x="2" y="9" width="7" height="7" rx="1.5" fill="none" stroke="var(--coral)" stroke-width="1.6"/>
+        <rect x="17" y="9" width="7" height="7" rx="1.5" fill="none" stroke="var(--coral)" stroke-width="1.6"/>
+        <line x1="9" y1="12.5" x2="17" y2="12.5" stroke="var(--coral)" stroke-width="1.6" stroke-dasharray="2 2"/>
+      </svg>
+      <h2>MSDP — เชื่อม RP ข้ามโดเมน</h2>
+    </div>
+    <p class="sec-sub">RP แต่ละตัวรู้จักแค่ Source ในโดเมนตัวเอง — MSDP คือกลไกที่ทำให้ RP คุยกันข้ามโดเมนได้</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>ปัญหาที่ MSDP แก้</h3>
+        <ul>
+          <li>PIM-SM ปกติ RP จะรู้จัก Source เฉพาะที่ลงทะเบียนผ่าน <b>PIM Register</b> ในโดเมนของตัวเองเท่านั้น</li>
+          <li>ถ้าองค์กร A กับองค์กร B ต่างมี PIM-SM Domain และ RP เป็นของตัวเอง — RP ของ B จะ<b>ไม่มีทางรู้จัก</b> Source ที่อยู่ในโดเมน A เลย แม้จะมีผู้รับใน B ต้องการดูก็ตาม</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>วิธีทำงาน</h3>
+        <ul>
+          <li>RP ของแต่ละโดเมน peer กันแบบ MSDP (มักวิ่งบน session เดียวกับ BGP peering ที่มีอยู่แล้ว)</li>
+          <li>เมื่อ RP หนึ่งรู้จัก Source active ใหม่ (จาก PIM Register) จะส่ง <b>Source Active (SA)</b> message กระจายไปยัง MSDP peer ทุกตัว</li>
+          <li>RP ปลายทางที่มีผู้รับสนใจกลุ่มนั้นอยู่ จะยิง PIM (S,G) Join ข้ามโดเมนตรงไปหา Source จริง สร้าง SPT ข้ามโดเมนได้</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="fixnote" style="background:var(--coral-soft);margin-top:16px">
+      <b style="color:var(--coral)">MSDP ไม่ขนส่งข้อมูล Multicast เอง:</b> MSDP เป็นแค่กลไก Control-Plane สำหรับ "บอกกันว่า Source ไหน Active อยู่ที่ไหน" เท่านั้น — Data Plane จริงยังคงใช้ PIM สร้าง Tree ข้ามโดเมนไปหา Source โดยตรงตามปกติ
+    </div>
+
+    <div class="exam" style="margin-top:20px">
+      <h4>Anycast RP — การใช้ MSDP อีกแบบที่ออกสอบบ่อย <span class="tag">ออกสอบ</span></h4>
+      <p>ตั้ง RP หลายตัว<b>ใน Domain เดียวกัน</b>ให้ใช้ IP Address เดียวกัน (Anycast) เพื่อ Redundancy และ Source เลือกลงทะเบียนกับ RP ที่ใกล้ที่สุดตาม Routing Metric — ปัญหาคือ Source อาจลงทะเบียนกับ RP คนละตัวจาก Receiver ที่ join ผ่าน RP อีกตัว ต้องใช้ <b>MSDP peer ระหว่าง RP เหล่านี้เอง</b>เพื่อ sync ว่าใครรู้จัก Source อะไรบ้าง แม้จะอยู่ Domain เดียวกันก็ตาม</p>
+      <p style="margin:0">คำสั่งพื้นฐาน: <code>ip msdp peer &lt;peer-ip&gt; connect-source &lt;interface&gt;</code></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="drill">
+      <p class="dr-label">แบบฝึกหัด — จับคู่</p>
+      <div class="match-row"><span>1. โหมดที่เลือก Sparse หรือ Dense อัตโนมัติเป็นรายกลุ่ม</span><span class="blank">?</span></div>
+      <div class="match-row"><span>2. ต้องใช้ IGMPv3 เพราะระบุ Source ตรงๆ ไม่ผ่าน RP เลย</span><span class="blank">?</span></div>
+      <div class="match-row"><span>3. ช่วง Address มาตรฐานของ SSM</span><span class="blank">?</span></div>
+      <div class="match-row"><span>4. Message ที่ RP ใช้ประกาศ Source Active ข้ามโดเมน</span><span class="blank">?</span></div>
+      <div class="match-row"><span>5. เทคนิคตั้ง RP หลายตัวให้ใช้ IP เดียวกันเพื่อ Redundancy</span><span class="blank">?</span></div>
+      <details>
+        <summary>เฉลย</summary>
+        <div class="answer">
+          <p>1. PIM Sparse-Dense Mode · 2. SSM (Source-Specific Multicast) · 3. 232.0.0.0/8 · 4. Source Active (SA) message ของ MSDP · 5. Anycast RP</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section>
+    <div class="tablewrap">
+      <table>
+        <caption>ศัพท์ที่ต้องรู้ — Sparse-Dense, SSM, MSDP</caption>
+        <thead><tr><th scope="col">คำศัพท์</th><th scope="col">ความหมาย</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">PIM Sparse-Dense Mode</th><td>การตั้งค่าที่เลือก Sparse หรือ Dense อัตโนมัติเป็นรายกลุ่ม ขึ้นกับว่ามี RP รู้จักหรือไม่</td></tr>
+          <tr><th scope="row">SSM</th><td>Source-Specific Multicast — ผู้รับระบุทั้ง Group และ Source สร้าง SPT ตรงโดยไม่ผ่าน RP</td></tr>
+          <tr><th scope="row">232.0.0.0/8</th><td>ช่วง Multicast Address มาตรฐานที่สงวนไว้สำหรับ SSM</td></tr>
+          <tr><th scope="row">MSDP</th><td>Multicast Source Discovery Protocol — เชื่อม RP ข้าม PIM-SM Domain ให้รู้จัก Source ของกันและกัน</td></tr>
+          <tr><th scope="row">Source Active (SA)</th><td>Message ที่ RP ใช้ประกาศว่า Source ใดกำลัง Active สำหรับกลุ่มใด ส่งผ่าน MSDP peer</td></tr>
+          <tr><th scope="row">Anycast RP</th><td>ตั้ง RP หลายตัวให้ใช้ IP เดียวกันเพื่อ Redundancy ต้องใช้ MSDP sync ข้อมูล Source ระหว่างกัน</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="bridge" style="margin-top:20px">
+      <b>เชื่อมกลับ:</b> กลับไปอ่าน <a href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/ch13`}>Chapter 13: Multicast</a>
+    </div>
+  </section>
+
+  <footer>
+    Internetwork Chapter 13 เพิ่มเติม · PIM Sparse-Dense, SSM และ MSDP เขียนจากความรู้ทั่วไปทั้งหมด เนื่องจากสไลด์ต้นฉบับครอบคลุมไม่ครบหรือไม่มีเลย
+  </footer>
+
+</Layout>

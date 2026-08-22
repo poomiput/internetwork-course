@@ -22,6 +22,7 @@ export const courses = [
           { n: 3, slug: "ch3", title: "Advanced STP Tuning", ready: true },
           { n: 4, slug: "ch4", title: "Multiple Spanning Tree", ready: true },
           { n: 5, slug: "ch5", title: "VLAN Trunks & EtherChannel", ready: true },
+          { n: "5+", slug: "ch5-extra", title: "เพิ่มเติม: Private VLANs", ready: true },
         ],
       },
       {
@@ -29,6 +30,7 @@ export const courses = [
         accent: "var(--coral)",
         chapters: [
           { n: 6, slug: "ch6", title: "IP Routing Essentials", ready: true },
+          { n: "6+", slug: "ch6-extra", title: "เพิ่มเติม: Route Filtering & Redistribution", ready: true },
           { n: 7, slug: "ch7", title: "EIGRP", ready: true },
           { n: "8−", slug: "pre8", title: "ปูพื้น OSPF", ready: true },
           { n: 8, slug: "ch8", title: "OSPF", ready: true },
@@ -42,7 +44,9 @@ export const courses = [
         chapters: [
           { n: 11, slug: "ch11", title: "BGP", ready: true },
           { n: 12, slug: "ch12", title: "Advanced BGP", ready: true },
+          { n: "12+", slug: "ch12-extra", title: "เพิ่มเติม: Route Reflector, Confederation, Multipath", ready: true },
           { n: 13, slug: "ch13", title: "Multicast", ready: true },
+          { n: "13+", slug: "ch13-extra", title: "เพิ่มเติม: Sparse-Dense, SSM, MSDP", ready: true },
           { n: 14, slug: "ch14", title: "QoS", ready: false },
         ],
       },

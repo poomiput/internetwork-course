@@ -1,0 +1,223 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+<Layout title="Chapter 12 เพิ่มเติม" description="ส่วนเสริมบทที่ 12 — BGP Route Reflectors, Confederations, และ BGP Multipath: แก้ปัญหา iBGP Full Mesh และการทำ Load Balancing">
+
+  <header class="masthead">
+    <p class="eyebrow" style="color:var(--slate)">Internetwork · Chapter 12 เพิ่มเติม</p>
+    <h1>Route Reflectors, Confederations &amp; Multipath</h1>
+    <p class="deck">หน้านี้เติม 3 หัวข้อที่ MidEx ระบุไว้ในขอบเขตบทที่ 12 แต่สไลด์ต้นฉบับครอบคลุมไม่ครบ — Route Reflector มีแค่พูดถึงผ่านๆ ในบริบท Best-Path Algorithm, Confederation สไลด์เขียนตรงๆ ว่า "beyond the scope of CCNP/CCIE Enterprise Core", และ Multipath ไม่ปรากฏเลยแม้แต่คำเดียว</p>
+    <div class="credit-bar">
+      <span>Route Reflector</span><span>Cluster-ID</span><span>Confederation</span><span>maximum-paths</span>
+    </div>
+  </header>
+
+  <section>
+    <div class="legend-note">
+      <span class="badge-extra" style="margin-left:0">เสริม · ไม่มีในสไลด์</span> &nbsp; ทั้งหน้านี้เขียนจากความรู้ทั่วไป — ทวนก่อนอ่าน: จากบทที่ 11 เรารู้แล้วว่า iBGP ต้อง Full Mesh เพราะกฎ Split-Horizon ห้ามส่งเส้นทางที่เรียนจาก iBGP ต่อให้ iBGP peer อื่น — สามหัวข้อนี้คือวิธีแก้ปัญหา Full Mesh ที่ขยายไม่ไหวเมื่อเครือข่ายใหญ่ขึ้น
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <svg class="mark" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+        <circle cx="13" cy="6" r="3" fill="var(--slate)"/>
+        <circle cx="6" cy="20" r="3" fill="none" stroke="var(--slate)" stroke-width="1.6"/>
+        <circle cx="20" cy="20" r="3" fill="none" stroke="var(--slate)" stroke-width="1.6"/>
+        <line x1="13" y1="9" x2="6" y2="17" stroke="var(--slate)" stroke-width="1.6"/>
+        <line x1="13" y1="9" x2="20" y2="17" stroke="var(--slate)" stroke-width="1.6"/>
+      </svg>
+      <h2>Route Reflector — โกงกฎ Split-Horizon อย่างมีระเบียบ</h2>
+    </div>
+    <p class="sec-sub">ตั้ง Router สักตัวให้มีสิทธิ์พิเศษ ส่งต่อเส้นทาง iBGP ให้ iBGP peer อื่นได้ แทนที่ทุกตัวต้อง Full Mesh</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>แนวคิด</h3>
+        <ul>
+          <li>เลือก Router หนึ่งตัว (หรือมากกว่า เพื่อ redundancy) เป็น <b>Route Reflector (RR)</b></li>
+          <li>Router อื่นที่ peer กับ RR เรียกว่า <b>Client</b> — Client แต่ละตัวแค่ peer กับ RR ตัวเดียว ไม่ต้อง Full Mesh กับ Client ตัวอื่นอีกต่อไป</li>
+          <li>RR ได้รับอนุญาตพิเศษให้ "สะท้อน (Reflect)" เส้นทางที่เรียนจาก Client หนึ่ง ไปยัง Client อื่นได้ — ทำลายกฎ Split-Horizon แบบมีการควบคุม</li>
+          <li>กลุ่มของ RR + Client ทั้งหมดเรียกว่า <b>Cluster</b></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>คำสั่งตั้งค่า</h3>
+        <pre style="margin:0;font-family:var(--mono);font-size:.82rem;background:var(--paper-2);padding:10px 12px;border-radius:8px;white-space:pre-wrap">router bgp 65001
+ neighbor 10.0.0.2 remote-as 65001
+ neighbor 10.0.0.2 route-reflector-client</pre>
+        <p style="margin:10px 0 0;font-size:.85rem;color:var(--ink-2)">ตั้งบน RR เท่านั้น — ระบุ Client แต่ละตัวทีละ neighbor ฝั่ง Client ไม่ต้องรู้ตัวว่าเป็น Client เลย ตั้งค่าปกติเหมือน iBGP ทั่วไป</p>
+      </div>
+    </div>
+
+    <div class="fixnote" style="background:var(--slate-soft);margin-top:16px">
+      <b style="color:var(--slate)">ประโยชน์:</b> Client N ตัวต้องการแค่ N session (peer กับ RR ตัวเดียว) แทนที่จะต้อง Full Mesh ที่ใช้ N(N-1)/2 session — เครือข่าย 50 Router จาก 1,225 session เหลือแค่ 50 session
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <svg class="mark" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+        <path d="M13 3 L23.5 21 L2.5 21 Z" fill="none" stroke="var(--gold)" stroke-width="1.9" stroke-linejoin="round"/>
+        <line x1="13" y1="10" x2="13" y2="15" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"/><circle cx="13" cy="18" r="1.2" fill="var(--gold)"/>
+      </svg>
+      <h2>Loop Prevention ใน Route Reflector</h2>
+    </div>
+    <p class="sec-sub">พอ RR แหกกฎ Split-Horizon แล้ว ต้องมีกลไกใหม่มาป้องกัน Loop แทน — สองแอตทริบิวต์นี้คือคำตอบ</p>
+
+    <div class="grid-2">
+      <div class="card" style="border-left:4px solid var(--coral)">
+        <h3 style="color:var(--coral)">ORIGINATOR_ID</h3>
+        <ul>
+          <li>RR ติด Router ID ของผู้ที่<b>เป็นเจ้าของเส้นทางตัวจริง</b> (ต้นทางแรกในโดเมน) ลงในแอตทริบิวต์นี้</li>
+          <li>ถ้า Router ตัวไหนเห็น ORIGINATOR_ID ตรงกับ Router ID ของตัวเอง จะ<b>ปฏิเสธเส้นทางนั้นทันที</b> เพราะรู้ว่าเป็นเส้นทางของตัวเองที่วนกลับมา</li>
+        </ul>
+      </div>
+      <div class="card" style="border-left:4px solid var(--coral)">
+        <h3 style="color:var(--coral)">CLUSTER_LIST</h3>
+        <ul>
+          <li>เก็บรายชื่อ Cluster-ID ทุกตัวที่เส้นทางนี้เคยผ่านมา — ทำงานคล้าย AS_PATH แต่เป็นระดับ Cluster</li>
+          <li>ถ้า RR เห็น Cluster-ID ของตัวเองอยู่ใน CLUSTER_LIST แล้ว จะปฏิเสธเส้นทางนั้นทันที ป้องกัน Loop ระหว่างหลาย Cluster</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam" style="margin-top:20px">
+      <h4>Cluster-ID ทำไมต้องตั้งเอง <span class="tag">ออกสอบ</span></h4>
+      <p>ปกติ Cluster-ID = Router ID ของ RR โดยอัตโนมัติ แต่ถ้ามี RR <b>สองตัวขึ้นไปดูแล Client กลุ่มเดียวกัน</b> (เพื่อ redundancy) ต้องตั้ง Cluster-ID ให้เหมือนกันด้วยคำสั่ง <code>bgp cluster-id &lt;id&gt;</code> ไม่งั้นแต่ละ RR จะมองว่าตัวเองเป็นคนละ Cluster ทำให้ CLUSTER_LIST ตรวจ Loop ผิดพลาดได้</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <svg class="mark" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+        <rect x="3" y="9" width="7" height="8" rx="2" fill="none" stroke="var(--slate)" stroke-width="1.8"/>
+        <rect x="16" y="9" width="7" height="8" rx="2" fill="none" stroke="var(--slate)" stroke-width="1.8"/>
+        <line x1="10" y1="13" x2="16" y2="13" stroke="var(--slate)" stroke-width="1.8"/>
+      </svg>
+      <h2>BGP Confederation — แบ่ง AS ใหญ่เป็น AS ย่อย</h2>
+    </div>
+    <p class="sec-sub">วิธีที่สองในการแก้ปัญหา Full Mesh — แทนที่จะเพิ่ม Router พิเศษ (RR) กลับแบ่ง AS ใหญ่ออกเป็น Sub-AS เล็กๆ แทน</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>แนวคิด</h3>
+        <ul>
+          <li>แบ่ง AS ใหญ่ (Public ASN) ออกเป็นหลาย <b>Sub-AS</b> โดยใช้เลข Private ASN ภายใน</li>
+          <li>แต่ละ Sub-AS ยังต้อง Full Mesh ภายในตัวเอง — แต่เพราะ Sub-AS เล็กลง จำนวน session ก็ลดลงมาก</li>
+          <li>ระหว่าง Sub-AS ใช้การเชื่อมต่อแบบพิเศษที่เรียกว่า <b>Confederation eBGP</b> — มีลักษณะคล้าย eBGP (ข้าม AS boundary) แต่จริงๆ ยังอยู่ใน AS ใหญ่เดียวกัน</li>
+          <li>เมื่อโฆษณาออกสู่โลกภายนอก Confederation จะ<b>ลบ Sub-AS Path ออก</b> ทำให้คนนอกมองเห็นเป็น AS เดียว (Public ASN) เท่านั้น</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>คำสั่งตั้งค่า</h3>
+        <pre style="margin:0;font-family:var(--mono);font-size:.82rem;background:var(--paper-2);padding:10px 12px;border-radius:8px;white-space:pre-wrap">router bgp 65010
+ bgp confederation identifier 500
+ bgp confederation peers 65020 65030
+ neighbor 10.0.0.5 remote-as 65020</pre>
+        <p style="margin:10px 0 0;font-size:.85rem;color:var(--ink-2)"><code>65010</code> คือ Sub-AS ของตัวเอง · <code>identifier 500</code> คือ Public ASN ที่โลกภายนอกเห็น · <code>confederation peers</code> ระบุ Sub-AS อื่นที่เป็นสมาชิก Confederation เดียวกัน</p>
+      </div>
+    </div>
+
+    <div class="tablewrap" style="margin-top:16px">
+      <table>
+        <caption>Route Reflector vs Confederation</caption>
+        <thead><tr><th scope="col">มิติ</th><th scope="col">Route Reflector</th><th scope="col">Confederation</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">ต้องเปลี่ยน AS Number ไหม</th><td>ไม่ต้อง — ใช้ AS เดิมทั้งหมด</td><td>ต้อง — แบ่งเป็น Sub-AS ใหม่</td></tr>
+          <tr><th scope="row">ความยุ่งยากตอน Deploy</th><td>ง่ายกว่า แค่ปรับ Router บางตัว</td><td>ยุ่งยากกว่า ต้อง Renumber</td></tr>
+          <tr><th scope="row">ควบคุม Policy ระหว่างกลุ่มได้ไหม</th><td>จำกัด — เส้นทางถูก "สะท้อน" ตรงๆ</td><td>ทำได้ดีกว่า — ขอบ Sub-AS มีพฤติกรรมคล้าย eBGP hop จริง ปรับ AS-Path/Policy ได้ที่รอยต่อ</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <svg class="mark" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+        <line x1="4" y1="13" x2="22" y2="13" stroke="var(--fwd)" stroke-width="2" stroke-linecap="round"/>
+        <line x1="4" y1="7" x2="22" y2="7" stroke="var(--fwd)" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 3"/>
+        <line x1="4" y1="19" x2="22" y2="19" stroke="var(--fwd)" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 3"/>
+      </svg>
+      <h2>BGP Multipath — ทำไม Default ไม่กระจายโหลด</h2>
+    </div>
+    <p class="sec-sub">BGP เลือกเส้นทางที่ดีที่สุดแค่เส้นเดียวติดตั้ง Routing Table เสมอ ต่างจาก IGP ที่ทำ ECMP ให้อัตโนมัติ</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>ทำไม BGP ไม่ Load Balance เอง</h3>
+        <ul>
+          <li>Best-Path Algorithm ของ BGP ถูกออกแบบมาให้ตัดสิน<b>ผู้ชนะหนึ่งเดียว</b>เสมอ (ผ่าน 13 ขั้นตอนจนสุดท้ายเหลือแค่ตัวเดียว)</li>
+          <li>ต้องเปิดใช้งานเองด้วยคำสั่ง <code>maximum-paths</code> ถึงจะยอมติดตั้งหลายเส้นทางพร้อมกัน</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>เงื่อนไขที่เส้นทางต้อง "เสมอกัน"</h3>
+        <ul>
+          <li>ต้องเสมอกันตั้งแต่ Weight, Local Preference, AS_Path <b>length</b> (ความยาวเท่ากัน ไม่ใช่เนื้อหาเดียวกัน), Origin, MED จนถึง AS ต้นทาง (สำหรับ eBGP)</li>
+          <li>ต่างกันได้แค่ Next-Hop เท่านั้น — ถ้าต่างกันตั้งแต่ก่อนหน้านั้น (เช่น AS_Path ยาวไม่เท่ากัน) จะไม่ถูกนับเป็น Multipath</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="filecard" style="margin-top:20px">
+      <div class="fc-head">
+        <span class="fc-dots"><span></span><span></span><span></span></span>
+        <span class="fc-name">คำสั่งเปิดใช้งาน</span>
+      </div>
+      <pre><code>router bgp 65001
+ maximum-paths 4
+ maximum-paths ibgp 4</code></pre>
+      <div class="notes">
+        <p style="margin:0;font-size:.86rem;color:var(--ink-2)"><code>maximum-paths &lt;n&gt;</code> ใช้กับเส้นทางที่เรียนจาก <b>eBGP</b> · <code>maximum-paths ibgp &lt;n&gt;</code> ใช้กับเส้นทางที่เรียนจาก <b>iBGP</b> แยกคำสั่งกันชัดเจน ต้องตั้งแยกถ้าต้องการทั้งสองแบบ</p>
+      </div>
+    </div>
+
+    <div class="fixnote" style="background:var(--fwd-soft);margin-top:16px">
+      <b style="color:var(--fwd)">ต่างจาก ECMP ของ IGP ยังไง:</b> OSPF/EIGRP เปิด Equal-Cost Multipath ให้อัตโนมัติทันทีที่ metric เท่ากัน แต่ BGP ต้องเปิดเองเสมอ (off by default) — เพราะ BGP ถูกออกแบบมาเน้น Policy-based routing มากกว่า Load-balancing โดยธรรมชาติ
+    </div>
+  </section>
+
+  <section>
+    <div class="drill">
+      <p class="dr-label">แบบฝึกหัด — จับคู่</p>
+      <div class="match-row"><span>1. เส้นทางของตัวเองวนกลับมา RR เห็น Router ID ตัวเองใน field นี้</span><span class="blank">?</span></div>
+      <div class="match-row"><span>2. ป้องกัน Loop ระหว่างหลาย Cluster</span><span class="blank">?</span></div>
+      <div class="match-row"><span>3. ต้องตั้งให้เหมือนกันถ้ามี RR สองตัวดูแล Client กลุ่มเดียวกัน</span><span class="blank">?</span></div>
+      <div class="match-row"><span>4. คำสั่งเปิด Load Balancing เส้นทางที่เรียนจาก eBGP</span><span class="blank">?</span></div>
+      <div class="match-row"><span>5. สิ่งที่ Confederation ลบออกก่อนโฆษณาสู่ภายนอก</span><span class="blank">?</span></div>
+      <details>
+        <summary>เฉลย</summary>
+        <div class="answer">
+          <p>1. ORIGINATOR_ID · 2. CLUSTER_LIST · 3. Cluster-ID (<code>bgp cluster-id</code>) · 4. <code>maximum-paths</code> · 5. Sub-AS Path (AS_CONFED_SEQUENCE)</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section>
+    <div class="tablewrap">
+      <table>
+        <caption>ศัพท์ที่ต้องรู้ — RR, Confederation, Multipath</caption>
+        <thead><tr><th scope="col">คำศัพท์</th><th scope="col">ความหมาย</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Route Reflector (RR)</th><td>Router ที่ได้รับอนุญาตพิเศษให้สะท้อนเส้นทาง iBGP ไปยัง iBGP peer อื่นได้</td></tr>
+          <tr><th scope="row">Client</th><td>Router ที่ peer กับ RR แค่ตัวเดียว ไม่ต้อง Full Mesh กับตัวอื่น</td></tr>
+          <tr><th scope="row">Cluster</th><td>กลุ่มของ RR + Client ทั้งหมดที่ RR ดูแล</td></tr>
+          <tr><th scope="row">ORIGINATOR_ID / CLUSTER_LIST</th><td>สองแอตทริบิวต์ที่ RR ใช้ป้องกัน Routing Loop แทนกฎ Split-Horizon ที่ถูกแหก</td></tr>
+          <tr><th scope="row">Confederation</th><td>แบ่ง AS ใหญ่เป็น Sub-AS ย่อย เชื่อมกันด้วย Confederation eBGP ภายใน</td></tr>
+          <tr><th scope="row">maximum-paths</th><td>คำสั่งเปิดใช้งาน BGP Multipath สำหรับติดตั้งหลายเส้นทางพร้อมกัน (ปิดเป็น default)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="bridge" style="margin-top:20px">
+      <b>เชื่อมกลับ:</b> กลับไปอ่าน <a href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/ch12`}>Chapter 12: Advanced BGP</a> หรือทวนพื้นฐานที่ <a href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/ch11`}>Chapter 11: BGP</a>
+    </div>
+  </section>
+
+  <footer>
+    Internetwork Chapter 12 เพิ่มเติม · Route Reflector, Confederation และ Multipath เขียนจากความรู้ทั่วไปทั้งหมด เนื่องจากสไลด์ต้นฉบับครอบคลุมไม่ครบหรือระบุว่าอยู่นอกขอบเขต CCNP/CCIE Enterprise Core
+  </footer>
+
+</Layout>

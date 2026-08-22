@@ -1,0 +1,212 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+<Layout title="Chapter 6 เพิ่มเติม" description="ส่วนเสริมบทที่ 6 — Route Filtering และ Redistribution: Seed Metric, distribute-list, prefix-list, route-map, Route Tagging กันลูป">
+
+  <header class="masthead">
+    <p class="eyebrow" style="color:var(--slate)">Internetwork · Chapter 6 เพิ่มเติม</p>
+    <h1>Route Filtering &amp; Redistribution</h1>
+    <p class="deck">หน้านี้เติมหัวข้อที่ MidEx ระบุไว้ในขอบเขตบทที่ 6 แต่<b>ไม่มีในสไลด์ต้นฉบับ Chapter 6 เลย</b> (สไลด์ครอบคลุมแค่ Routing Protocol Overview, Path Selection, Static Routing, VRF) — เขียนจากความรู้ทั่วไปทั้งหมด เผื่อออกสอบ</p>
+    <div class="credit-bar">
+      <span>Redistribution</span><span>Seed Metric</span><span>distribute-list</span><span>Route Tag</span>
+    </div>
+  </header>
+
+  <section>
+    <div class="legend-note">
+      <span class="badge-extra" style="margin-left:0">เสริม · ไม่มีในสไลด์</span> &nbsp; ทั้งหน้านี้เขียนจากความรู้ทั่วไป — หัวข้อนี้มักปรากฏพร้อมกับเนื้อหา OSPF/EIGRP ขั้นสูงในบทถัดๆ ไปของหลายคอร์ส แต่คอร์สนี้ไม่มีสอนแยกไว้ที่ไหนเลย
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <svg class="mark" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+        <circle cx="7" cy="13" r="4" fill="none" stroke="var(--slate)" stroke-width="1.8"/>
+        <circle cx="19" cy="13" r="4" fill="none" stroke="var(--slate)" stroke-width="1.8"/>
+        <line x1="11" y1="13" x2="15" y2="13" stroke="var(--slate)" stroke-width="1.8"/>
+      </svg>
+      <h2>Redistribution คืออะไร ทำไมต้องมี</h2>
+    </div>
+    <p class="sec-sub">เอาเส้นทางที่รู้จักจากแหล่งหนึ่ง ไปฉีดเข้าอีกแหล่งหนึ่ง ที่คุยกันคนละภาษา</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>สถานการณ์ที่ต้องใช้</h3>
+        <ul>
+          <li>เครือข่ายมีสองโปรโตคอลอยู่คนละส่วน เช่น <b>EIGRP</b> ในองค์กรเดิม กับ <b>OSPF</b> ในองค์กรที่เพิ่งควบรวมกิจการมา</li>
+          <li>ต้องการเชื่อม Static Route หรือ Connected Route เข้าสู่ Dynamic Routing Protocol เพื่อกระจายให้ Router อื่นรู้จัก</li>
+          <li>ช่วงเปลี่ยนผ่าน (Migration) จากโปรโตคอลเก่าไปโปรโตคอลใหม่ ต้องรันคู่ขนานกันชั่วคราว</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>หลักการพื้นฐาน</h3>
+        <ul>
+          <li>Router ที่เชื่อมสองโปรโตคอล (ทำหน้าที่ <b>Redistribution Point</b>) ต้องรัน<b>ทั้งสองโปรโตคอล</b>พร้อมกัน</li>
+          <li>คำสั่งพื้นฐาน: <code>redistribute &lt;source-protocol&gt; [process-id] metric &lt;value&gt;</code> ใต้โปรโตคอลปลายทางที่ต้องการฉีดเข้าไป</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <svg class="mark" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+        <path d="M13 3 L23.5 21 L2.5 21 Z" fill="none" stroke="var(--gold)" stroke-width="1.9" stroke-linejoin="round"/>
+        <line x1="13" y1="10" x2="13" y2="15" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"/><circle cx="13" cy="18" r="1.2" fill="var(--gold)"/>
+      </svg>
+      <h2>Seed Metric — ทำไมต้องกำหนดเอง</h2>
+    </div>
+    <p class="sec-sub">โปรโตคอลแต่ละตัวคำนวณ metric คนละหน่วย เส้นทางที่มาจากนอกโปรโตคอลจึงต้อง "ตั้งค่าเริ่มต้น" ให้เอง</p>
+
+    <div class="tablewrap">
+      <table>
+        <caption>Seed Metric เริ่มต้นของแต่ละโปรโตคอล เมื่อไม่ระบุเอง</caption>
+        <thead><tr><th scope="col">โปรโตคอลปลายทาง</th><th scope="col">พฤติกรรม Default</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">OSPF</th><td>Metric เริ่มต้น = <b>20</b> (ชนิด E2) ยกเว้น redistribute จาก BGP ที่ default = 1</td></tr>
+          <tr><th scope="row">EIGRP</th><td><b>ปฏิเสธ</b>เส้นทางถ้าไม่ระบุ metric เอง ต้องใส่ 5 ค่าครบ (bandwidth, delay, reliability, load, MTU) หรือใช้ <code>default-metric</code></td></tr>
+          <tr><th scope="row">RIP</th><td>Metric เริ่มต้น = <b>infinity (unreachable)</b> ถ้าไม่ระบุ แปลว่าเส้นทางจะไม่ถูกโฆษณาเลยจนกว่าจะตั้งค่า</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="fixnote" style="background:var(--gold-soft);margin-top:16px">
+      <b style="color:var(--gold)">กับดักที่ออกสอบบ่อย:</b> ลืมตั้ง Seed Metric ตอน redistribute เข้า EIGRP หรือ RIP มักทำให้เส้นทางไม่ถูกโฆษณาออกไปเลย ทั้งที่คำสั่ง <code>redistribute</code> รันสำเร็จไม่มี error ใดๆ — ต้องเช็คด้วย <code>show ip route</code> ที่ปลายทางเพื่อยืนยันว่าเส้นทางไปถึงจริง
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <svg class="mark" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+        <path d="M4 10 L18 10" fill="none" stroke="var(--coral)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M14 6 L18 10 L14 14" fill="none" stroke="var(--coral)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M22 16 L8 16" fill="none" stroke="var(--coral)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M12 12 L8 16 L12 20" fill="none" stroke="var(--coral)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <h2>Mutual Redistribution — จุดเสี่ยง Routing Loop</h2>
+    </div>
+    <p class="sec-sub">Redistribute ทางเดียวปลอดภัย แต่พอมี Redistribution Point มากกว่า 1 จุดและ Redistribute สวนกลับ (two-way) ความเสี่ยง Loop จะเกิดทันที</p>
+
+    <div class="attack-flow">
+      <div class="af-step af-attack">
+        <span class="af-label">Attack</span>
+        <h4>Router A และ Router B ทำ Mutual Redistribution พร้อมกัน</h4>
+        <p>ทั้งสองตัวเชื่อม OSPF กับ EIGRP และ redistribute สองทางพร้อมกันทั้งคู่ (OSPF→EIGRP และ EIGRP→OSPF)</p>
+      </div>
+      <div class="af-step af-risk">
+        <span class="af-label">Risk</span>
+        <h4>เส้นทางวนกลับเข้าโปรโตคอลเดิม</h4>
+        <p>เส้นทางที่มาจาก OSPF ถูก Router A ฉีดเข้า EIGRP แล้ววิ่งไปโผล่ที่ Router B ซึ่ง redistribute กลับเข้า OSPF อีกรอบ — Router ในโดเมน OSPF อาจเห็นเส้นทางเดิมสองชุดจากสองทิศทาง เลือกเส้นทางผิด หรือเกิด Suboptimal Routing / Loop</p>
+      </div>
+      <div class="af-step af-fix">
+        <span class="af-label">Fix</span>
+        <h4>Route Tagging + Route Filtering</h4>
+        <p>ติด Tag ให้เส้นทางตอน redistribute ออกจากโปรโตคอลต้นทาง แล้วตั้ง Filter ปฏิเสธเส้นทางที่มี Tag นั้นตอน redistribute กลับเข้า ป้องกันไม่ให้เส้นทางวนกลับเข้าโปรโตคอลเดิม</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <svg class="mark" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+        <rect x="3" y="4" width="7" height="7" rx="1.5" fill="none" stroke="var(--slate)" stroke-width="1.8"/>
+        <rect x="15" y="4" width="7" height="7" rx="1.5" fill="none" stroke="var(--slate)" stroke-width="1.8"/>
+        <rect x="9" y="15" width="7" height="7" rx="1.5" fill="none" stroke="var(--slate)" stroke-width="1.8"/>
+      </svg>
+      <h2>3 วิธี Route Filtering</h2>
+    </div>
+    <p class="sec-sub">ตัวช่วยหลักที่ใช้กันลูปและควบคุมว่าเส้นทางไหนควรถูกโฆษณา/ติดตั้งบ้าง</p>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3>1. distribute-list</h3>
+        <ul>
+          <li>ใช้ ACL หรือ Prefix-list กรองเส้นทาง <code>in</code> (ก่อนติดตั้งใน Routing Table) หรือ <code>out</code> (ก่อนโฆษณาออก)</li>
+          <li>ใน Link-State Protocol (OSPF) — <code>in</code> กรองแค่ RIB ท้องถิ่น ไม่ได้หยุด LSA flooding เลย</li>
+          <li>ใน Distance-Vector (EIGRP) — <code>out</code> หยุดการโฆษณาจริง เพราะไม่มี Link-State Database ที่ต้องเหมือนกันทุกตัว</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>2. prefix-list</h3>
+        <ul>
+          <li>กรอง IP prefix ได้ละเอียดกว่า ACL ด้วย keyword <code>ge</code> (greater-equal) และ <code>le</code> (less-equal) สำหรับระบุช่วงความยาว subnet mask</li>
+          <li>เร็วกว่า ACL เพราะออกแบบมาสำหรับงาน routing โดยเฉพาะ (ใช้โครงสร้างข้อมูลที่ค้นหาได้เร็วกว่า)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>3. route-map</h3>
+        <ul>
+          <li>ทำได้ทั้งกรอง (<code>match</code>) และแก้ไข attribute (<code>set</code>) เช่น เปลี่ยน metric, ติด tag ระหว่าง redistribute</li>
+          <li>ยืดหยุ่นที่สุดในสาม แบบ — ใช้คู่กับคำสั่ง <code>redistribute ... route-map &lt;name&gt;</code> ได้โดยตรง</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam" style="margin-top:20px">
+      <h4>Route Tagging กันลูปยังไง <span class="tag">ออกสอบ</span></h4>
+      <p>ใช้ <code>route-map</code> ที่มี <code>set tag &lt;value&gt;</code> ติดกับคำสั่ง <code>redistribute</code> ตอนฉีดเส้นทางออกจากโปรโตคอลต้นทาง แล้วสร้าง <code>route-map</code> อีกตัวที่มี <code>match tag &lt;value&gt;</code> พร้อม <code>deny</code> ติดกับคำสั่ง <code>redistribute</code> ฝั่งตรงข้าม (ตอนจะ redistribute กลับเข้าโปรโตคอลเดิม) — เส้นทางที่เคยผ่านออกไปแล้วจะถูกบล็อกไม่ให้วนกลับเข้ามาอีก</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Administrative Distance หลัง Redistribute</h3>
+        <ul>
+          <li>เส้นทางที่ถูก redistribute เข้าไปยังโปรโตคอลใหม่ จะได้ <b>AD ของโปรโตคอลปลายทาง</b> ไม่ใช่ AD ของโปรโตคอลต้นทางเดิม</li>
+          <li>ตัวอย่าง: เส้นทางจาก EIGRP (AD 90) ที่ถูก redistribute เข้า OSPF จะกลายเป็น AD 110 ทันทีในสายตาของ Router ฝั่ง OSPF</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Passive-Interface — ตัวช่วยเสริม</h3>
+        <ul>
+          <li>ไม่ใช่ Route Filtering โดยตรง แต่ช่วยจำกัดว่า Routing Update จะออกทางไหนได้บ้าง</li>
+          <li>ปิดการส่ง (และรับ) Update ทางอินเทอร์เฟซนั้น แต่เครือข่ายของอินเทอร์เฟซยังถูกโฆษณาผ่านทางอื่นตามปกติ</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="drill">
+      <p class="dr-label">แบบฝึกหัด — เติมคำ</p>
+      <div class="match-row"><span>1. คำสั่งฉีดเส้นทางจากโปรโตคอลหนึ่งเข้าอีกโปรโตคอล</span><span class="blank">?</span></div>
+      <div class="match-row"><span>2. ค่าเริ่มต้นที่ต้องกำหนดเองเมื่อ redistribute เข้าโปรโตคอลใหม่</span><span class="blank">?</span></div>
+      <div class="match-row"><span>3. โปรโตคอลที่ปฏิเสธเส้นทางถ้าไม่ระบุ metric ครบ 5 ค่า</span><span class="blank">?</span></div>
+      <div class="match-row"><span>4. เทคนิคติดป้ายเส้นทางเพื่อกันไม่ให้วนกลับเข้าโปรโตคอลเดิม</span><span class="blank">?</span></div>
+      <div class="match-row"><span>5. เครื่องมือกรองที่ทำได้ทั้ง match และ set attribute</span><span class="blank">?</span></div>
+      <details>
+        <summary>เฉลย</summary>
+        <div class="answer">
+          <p>1. <code>redistribute</code> · 2. Seed Metric · 3. EIGRP · 4. Route Tagging (route-map + set tag / match tag) · 5. route-map</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section>
+    <div class="tablewrap">
+      <table>
+        <caption>ศัพท์ที่ต้องรู้ — Route Filtering &amp; Redistribution</caption>
+        <thead><tr><th scope="col">คำศัพท์</th><th scope="col">ความหมาย</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Redistribution</th><td>ฉีดเส้นทางจากแหล่งหนึ่ง (โปรโตคอล/static/connected) เข้าสู่โปรโตคอลอื่น</td></tr>
+          <tr><th scope="row">Seed Metric</th><td>ค่า metric เริ่มต้นที่ต้องกำหนดให้เส้นทางที่ถูก redistribute เข้ามา</td></tr>
+          <tr><th scope="row">Mutual Redistribution</th><td>Redistribute สองทางระหว่างสองโปรโตคอล เสี่ยง Routing Loop ถ้าไม่กรอง</td></tr>
+          <tr><th scope="row">Route Tagging</th><td>ติดค่า tag ให้เส้นทางตอน redistribute เพื่อกรองไม่ให้วนกลับภายหลัง</td></tr>
+          <tr><th scope="row">distribute-list</th><td>กรองเส้นทางด้วย ACL/prefix-list ทิศทาง in หรือ out</td></tr>
+          <tr><th scope="row">route-map</th><td>กรอง (match) และแก้ไข attribute (set) เส้นทางได้ในคำสั่งเดียว</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="bridge" style="margin-top:20px">
+      <b>เชื่อมกลับ:</b> กลับไปอ่าน <a href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/ch6`}>Chapter 6: IP Routing Essentials</a>
+    </div>
+  </section>
+
+  <footer>
+    Internetwork Chapter 6 เพิ่มเติม · Route Filtering และ Redistribution เขียนจากความรู้ทั่วไปทั้งหมด เนื่องจากไม่มีในสไลด์ต้นฉบับ Chapter 6
+  </footer>
+
+</Layout>
