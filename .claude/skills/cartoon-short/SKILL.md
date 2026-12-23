@@ -37,6 +37,7 @@ Always original characters, stories, music and mini-games. Never draw or retell 
 - `title`: shown during shot 1. `sets`: any of `street bedroom bathroom living kitchen classroom field beach`.
 - `shots`: `[name, pre_seconds, speaker, text, post_seconds, {rate,pitch}?]`. Empty text = silent shot of pre+post seconds.
 - Speakers: `n` narrator, `m` the narrator character speaking on screen, `b` Bom, `d` high voice. Override in `voices`.
+- `share` (required, the user wants it on every clip): `แชร์ไปให้เพื่อนที่...` finished to fit the joke, `\n` to break the line. It pops up at the top 0.5 s after the last line, so give the last shot a `post` of 3 s or more and keep the top fifth of that frame clear.
 - `quiet`: shots without the beat. `sfx`: `[type, shot, offset or "v+x" (x s after the voice), duration?]`. Types: bonk slide moo ring squawk crow tick run game splash rain wind sad zap outro.
 
 ## story.js
@@ -58,6 +59,7 @@ Run `ENGINE=eleven make.sh ...`. The key comes from the environment's saved netw
 - Per-shot options: `"el": "[deadpan]"` acting tags, `"elv": "<voice id>"` a different voice for one line. Story-wide: `eleven_voices`.
 - Keep tags light: "trembling" made a line unintelligible. Check every line by transcribing it back with `/v1/speech-to-text` (`scribe_v2`, `th`).
 - Lines run longer than with edge-tts, so time long gags from `c.after`, not `c.u`, and use "v+x" sfx offsets.
+- `LAST=1 make.sh ...` re-renders only the last shot, when nothing before it changed.
 - Unchanged lines are reused from the work folder and cost nothing. The free plan is not for commercial use.
 
 ## Known traps
