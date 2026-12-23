@@ -38,7 +38,11 @@ def sizzle(t,d=2,a=.16):
     for i in range(int(d*9)):y=X(.03);put(t+rg.uniform(0,d-.05),.1*np.exp(-150*y)*rg.uniform(-1,1,len(y)))
 def oink(t,d=.4,a=.2):
     for i in range(2):x=X(.17);p=np.cumsum(240+260*x/.17+50*sn(30*x))/R;put(t+i*.24,a*np.sin(np.pi*x/.17)**.5*(np.sign(sn(p))*.35+.5*rg.uniform(-1,1,len(x))*(sn(32*x)>0)))
-F=dict(sizzle=sizzle,oink=oink,bonk=bonk,slide=slide,moo=moo,ring=ring,squawk=squawk,tick=tick,run=run,game=game,splash=splash,sad=sad,outro=outro,rain=lambda t,d=2:noise(t,d,.07,2),wind=lambda t,d=2:noise(t,d,.05,60),crow=lambda t,d=0:squawk(t,0,620,.14),zap=lambda t,d=0:slide(t,.3,900,160))
+def siren(t,d=1.6,a=.11):
+    x=X(d);p=np.cumsum(820+330*np.sin(2*np.pi*1.7*x))/R;put(t,a*np.minimum(1,np.minimum(x,d-x)*20)*(sn(p)+.4*sn(2*p)+.2*sn(3*p)))
+def engine(t,d=2,a=.05):
+    x=X(d);p=np.cumsum(62+6*np.sin(2*np.pi*.6*x))/R;put(t,a*np.minimum(1,np.minimum(x,d-x)*8)*(np.sign(sn(p))*.5+sn(2*p)+.5*rg.uniform(-1,1,len(x))*(sn(p)>.6)))
+F=dict(siren=siren,engine=engine,sizzle=sizzle,oink=oink,bonk=bonk,slide=slide,moo=moo,ring=ring,squawk=squawk,tick=tick,run=run,game=game,splash=splash,sad=sad,outro=outro,rain=lambda t,d=2:noise(t,d,.07,2),wind=lambda t,d=2:noise(t,d,.05,60),crow=lambda t,d=0:squawk(t,0,620,.14),zap=lambda t,d=0:slide(t,.3,900,160))
 def quiet(t):return any(Q[n]['t']-.1<t<Q[n]['t']+Q[n]['L'] for n in st.get('quiet',[]))
 seq=st.get('tune') or [60,67,64,67,57,64,60,64,53,60,57,60,55,62,59,62];t=0;k=0
 while t<J['T']-.6:

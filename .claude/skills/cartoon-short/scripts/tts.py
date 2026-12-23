@@ -7,8 +7,8 @@ if os.path.exists(ca):
     import certifi;certifi.where=lambda:ca   # trust the sandbox proxy CA; verification stays on
 import edge_tts
 st=json.load(open(sys.argv[1]));out=sys.argv[2];os.makedirs(out+'/a',exist_ok=True)
-V={'n':['th-TH-NiwatNeural','+0%','-4Hz'],'m':['th-TH-NiwatNeural','+6%','+4Hz'],'b':['th-TH-NiwatNeural','+2%','+32Hz'],'d':['th-TH-PremwadeeNeural','+0%','+45Hz'],**st.get('voices',{})}
-EL={'n':'TX3LPaxmHKxFdv7VOQHJ','m':'TX3LPaxmHKxFdv7VOQHJ','b':'N2lVS1w4EtoT3dr4eOWO','d':'FGY2WhTYpPnrIDTdsKH5',**st.get('eleven_voices',{})}
+V={'n':['th-TH-NiwatNeural','+0%','-4Hz'],'m':['th-TH-NiwatNeural','+6%','+4Hz'],'b':['th-TH-NiwatNeural','+2%','+32Hz'],'d':['th-TH-PremwadeeNeural','+0%','+45Hz'],'g':['th-TH-PremwadeeNeural','+0%','+10Hz'],**st.get('voices',{})}
+EL={'n':'TX3LPaxmHKxFdv7VOQHJ','m':'TX3LPaxmHKxFdv7VOQHJ','b':'N2lVS1w4EtoT3dr4eOWO','d':'FGY2WhTYpPnrIDTdsKH5','g':'cgSgspJ2msm6clMCkdW9',**st.get('eleven_voices',{})}
 MODEL=os.environ.get('ELEVEN_MODEL','eleven_v4')
 def eleven(q):
     n,_,w,s=q[:4];o=q[5] if len(q)>5 else {}
