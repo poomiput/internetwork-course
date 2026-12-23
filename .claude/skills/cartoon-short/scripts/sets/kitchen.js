@@ -1,0 +1,6 @@
+// kitchen
+const kt=scene('#e9d9c6','#ffe3bd',4,7,6);B(kt,14,.2,12,'#c98d62',0,-.1,0);B(kt,14,6,.2,'#f3c99b',0,3,-2.6);for(let i=-7;i<8;i++)for(let j=0;j<3;j++)B(kt,.56,.56,.05,(i+j)%2?'#fbf4e6':'#7fc0b7',i*.6,1.4+j*.6,-2.48,.02);
+B(kt,9,.12,1,'#8a5a37',0,.98,.75);B(kt,9,.95,.9,'#4f8f8a',0,.46,.72);for(let i=-3;i<4;i++){B(kt,1.1,.72,.06,'#5fa39d',i*1.25,.48,1.18);C(kt,.04,.04,.1,'#f1d9a0',i*1.25+.4,.7,1.24).rotation.x=1.57}
+B(kt,1.3,.1,.8,'#2f333c',-.75,1.08,.75);const pan=G(kt,-.75,1.17,.78);C(pan,.42,.36,.12,'#23252b',0,0,0,32);const hdl=C(pan,.045,.045,.7,'#8a4a2f',-.7,.05,.05);hdl.rotation.z=1.57;const egg=S(pan,.32,'#17130f',0,.07,0);egg.scale.set(1.05,.2,.85);const yk=S(pan,.13,'#3b2212',.03,.13,.02);yk.scale.y=.6;
+B(kt,5,.1,.5,'#8a5a37',.3,3.75,-2.3);[['#d95d6a',-1.4],['#f1c453',-.8],['#5a7fc0',1.2],['#7cbc62',1.8]].forEach(([c,x])=>{C(kt,.16,.18,.5,c,x,4.05,-2.3);C(kt,.17,.17,.08,'#fff',x,4.33,-2.3)});B(kt,.5,.7,.35,'#e9e4d8',1.3,1.4,.6,.1);C(kt,.11,.14,.55,'#d5423f',1.85,1.3,.75);
+const sm=[];for(let i=0;i<16;i++){const m=add(kt,new T.IcosahedronGeometry(.2,2),new T.MeshStandardMaterial({color:'#4b474c',transparent:true,opacity:.5,roughness:1}));m.castShadow=false;sm.push(m)}

@@ -1,0 +1,52 @@
+"""usage: mix.py story.json outdir -> outdir/mix.wav. Music + effects are synthesized; "quiet" shots have no beat; "sfx": [type, shot, offset|"v+x", dur?]"""
+import json,sys,wave,numpy as np
+st=json.load(open(sys.argv[1]));O=sys.argv[2];J=json.load(open(O+'/tl.json'));rg=np.random.default_rng(3);R=44100;N=int(J['T']*R);b=np.zeros(N);Q={q['n']:q for q in J['S']}
+X=lambda d:np.arange(int(d*R))/R
+sn=lambda p:np.sin(2*np.pi*p)
+def put(t,x):
+    s=int(max(0,t)*R);x=x[:max(0,N-s)];b[s:s+len(x)]+=x
+def pl(t,m,a,D=.5,k=8):
+    x=X(D);f=440*2**((m-69)/12);put(t,a*np.minimum(1,x*400)*np.exp(-k*x)*(sn(f*x)+.35*sn(2*f*x)+.12*sn(3*f*x)))
+def noise(t,d,a,c):
+    n=np.convolve(rg.uniform(-1,1,int(d*R)),np.ones(c)/c,'same')*np.sqrt(c);x=X(d)[:len(n)];put(t,a*n*np.minimum(1,np.minimum(x,d-x)*8))
+def bonk(t,d=0,a=.4):
+    x=X(.5);put(t,a*np.exp(-10*x)*(sn(170*x-90*x*x)+.4*rg.uniform(-1,1,len(x))*np.exp(-40*x)))
+def slide(t,d=.35,f0=900,f1=180,a=.14):
+    x=X(d);put(t,a*np.sin(np.pi*x/d)**.5*sn(f0*x+(f1-f0)*x*x/2/d))
+def moo(t,d=1.3,a=.3):
+    x=X(d);p=np.cumsum(115+25*np.sin(np.pi*x/d))/R;put(t,a*np.sin(np.pi*x/d)**.6*sum(sn(h*p)*g for h,g in((1,.6),(2,1),(3,.8),(4,.5),(5,.35))))
+def ring(t,d=0):
+    for i in range(2):x=X(.13);put(t+i*.17,.09*np.sin(np.pi*x/.13)*(sn(880*x)+sn(1320*x)))
+def squawk(t,d=0,f=900,a=.12):
+    for i in range(2):x=X(.16);p=np.cumsum(f-300*x/.16+60*sn(38*x))/R;put(t+i*.22,a*np.sin(np.pi*x/.16)*np.sign(sn(p))*.5)
+def tick(t,d=2):
+    for i in range(int(d/.5)):x=X(.04);put(t+i*.5,.22*np.exp(-120*x)*sn((1900 if i%2 else 1500)*x))
+def run(t,d=1.3):
+    for i in range(int(d/.15)):x=X(.09);put(t+i*.15,.22*np.exp(-45*x)*(sn(110*x)+.5*rg.uniform(-1,1,len(x))))
+def game(t,d=4):
+    for i in range(int(d/.13)):x=X(.1);f=440*2**([0,3,7,12,7,3,10,5][i%8]/12);put(t+i*.13,.035*np.exp(-14*x)*np.sign(sn(f*x)))
+def splash(t,d=2):
+    noise(t,d,.03,6)
+    for i in range(int(d/.24)):x=X(.09);put(t+i*.24+rg.uniform(0,.1),.09*np.exp(-28*x)*sn(500*x+4500*x*x))
+def sad(t,d=6):
+    for i,m in enumerate([57,64,69,72,71,69,64,60,53,60,65,69,67,65,60,57,55,62,67,71]*2):
+        if i*.42<d:pl(t+i*.42,m,.16,2,2.2);i%4==0 and pl(t+i*.42,m-12,.2,2.4,1.6)
+def outro(t,d=0):
+    for i,m in enumerate((67,64,60,48)):pl(t+i*.16,m,.18,.9,5)
+F=dict(bonk=bonk,slide=slide,moo=moo,ring=ring,squawk=squawk,tick=tick,run=run,game=game,splash=splash,sad=sad,outro=outro,rain=lambda t,d=2:noise(t,d,.07,2),wind=lambda t,d=2:noise(t,d,.05,60),crow=lambda t,d=0:squawk(t,0,620,.14),zap=lambda t,d=0:slide(t,.3,900,160))
+def quiet(t):return any(Q[n]['t']-.1<t<Q[n]['t']+Q[n]['L'] for n in st.get('quiet',[]))
+seq=st.get('tune') or [60,67,64,67,57,64,60,64,53,60,57,60,55,62,59,62];t=0;k=0
+while t<J['T']-.6:
+    if not quiet(t):
+        pl(t,seq[k%16]+(12 if k%2 else 0),.075)
+        if k%4==0:pl(t,seq[k%16]-12,.13,.8,5)
+        if k%8 in(0,3,6):pl(t,seq[(k//4*4)%16]+[24,19,16][k%3],.04,.4)
+    t+=.21;k+=1
+for e in st.get('sfx',[]):
+    q=Q[e[1]];o=e[2];t=q['t']+(q['a']+q['d']+float(o[2:]) if isinstance(o,str) else o);F[e[0]](t,*e[3:4])
+v=np.zeros(N)
+for q in J['S']:
+    if q['s']:
+        w=wave.open(f"{O}/a/{q['n']}.wav");x=np.frombuffer(w.readframes(w.getnframes()),np.int16)/32768;s=int((q['t']+q['a'])*R);x=x[:N-s];v[s:s+len(x)]+=x/np.abs(x).max()*.85
+e=np.convolve((np.abs(v)>.02).astype(float),np.ones(8000)/8000,'same');o=np.tanh((b*(1-.45*np.minimum(1,e*1.5))+v)*1.05)*.92
+w=wave.open(O+'/mix.wav','wb');w.setparams((1,2,R,0,'NONE',''));w.writeframes((o*32000).astype(np.int16).tobytes());print('mix ok')

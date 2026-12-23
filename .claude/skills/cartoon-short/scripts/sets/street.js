@@ -1,0 +1,11 @@
+// ---- bus stop
+const st=scene('#a9d8ec','#fff0cf',4,8,6);st.fog=new T.Fog('#bfe0ea',9,30);B(st,40,.2,7,'#c9beb0',0,-.1,1);B(st,40,.1,8,'#5b5f6c',0,-.13,8);B(st,40,.22,.3,'#f0c64c',0,0,4.2);for(let i=-9;i<10;i++)B(st,.03,.02,6,'#a99d90',i*1.5,.005,.9,.005);
+for(let i=-3;i<4;i++){const h=4+((i*7+30)%4),c=['#e79a7c','#f0cf8c','#93bfae','#c79ac0'][(i+8)%4],x=i*3.4;B(st,3.2,h,2,c,x,h/2,-4.5);B(st,3.3,.2,2.2,'#fff4e0',x,h,-4.5);for(let a=0;a<3;a++)for(let b=1;b<h-1;b+=1.15){B(st,.62,.72,.08,'#fff4e0',x-1+a,b+.7,-3.5);B(st,.5,.6,.08,'#5c93ad',x-1+a,b+.7,-3.46);B(st,.7,.07,.2,'#fff4e0',x-1+a,b+.3,-3.42)}const aw=B(st,2.9,.1,.9,i%2?'#d9545a':'#3c8d86',x,1.25,-3.1);aw.rotation.x=.35}
+B(st,3.6,.14,1.7,'#2f7f8c',-.4,3.35,-.9);[-2,1.2].forEach(x=>C(st,.06,.06,3.4,'#e8e8e8',x,1.7,-1.5));B(st,3.2,1.9,.05,new T.MeshStandardMaterial({color:'#b9e6ea',transparent:true,opacity:.35,roughness:.1}),-.4,2,-1.6);[0,1,2].forEach(i=>B(st,2.6,.07,.17,'#b67b45',-.4,.72,-1.2+i*.2));[-1.4,.6].forEach(x=>B(st,.1,.7,.5,'#666',x,.35,-1));
+C(st,.05,.05,3,'#ddd',2.2,1.5,-.5);C(st,.42,.42,.06,'#e4b53a',2.2,2.9,-.45,32).rotation.x=1.57;B(st,.45,.25,.05,'#30527e',2.2,2.93,-.4);[-4.2,4.2].forEach(x=>{C(st,.13,.18,2,'#8c6242',x,1,-1.7);for(let i=0;i<9;i++)S(st,.55+.1*Math.sin(i*5),i%2?'#5da35a':'#7cbc62',x+Math.cos(i*2.4)*.55,2.3+(i%4)*.3,-1.7+Math.sin(i*2.4)*.5)});
+
+// glass door + rain on street
+const dr=G(st,.0,0,2.85);const gm=new T.MeshStandardMaterial({color:'#cfeff5',transparent:true,opacity:.07,roughness:.05});const gl=B(dr,2.5,3.5,.05,gm,0,1.8,0);gl.castShadow=false;[-1.32,1.32].forEach(x=>B(dr,.16,3.8,.18,'#4a5568',x,1.9,0));B(dr,2.8,.18,.18,'#4a5568',0,3.65,0);B(dr,2.8,.12,.18,'#4a5568',0,.06,0);C(dr,.04,.04,.9,'#d9dde2',.98,1.4,.12);
+add(dr,new T.PlaneGeometry(.7,.3),txt(280,120,g=>{g.fillStyle='#d9434f';g.fillRect(0,0,280,120);g.fillStyle='#fff';g.font='700 72px Loma';g.textAlign='center';g.fillText('ผลัก',140,84)}),.72,2.5,.04);
+[-.75,-.45].forEach(x=>{const b=B(dr,.05,.6,.01,new T.MeshStandardMaterial({color:'#fff',transparent:true,opacity:.35}),x,2.9,.03,.004);b.rotation.z=-.5;b.castShadow=false});
+const rn=new T.InstancedMesh(new T.BoxGeometry(.014,.34,.014),new T.MeshStandardMaterial({color:'#dff3ff',transparent:true,opacity:.65}),260);rn.frustumCulled=false;st.add(rn);const o3=new T.Object3D();
