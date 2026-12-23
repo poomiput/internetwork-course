@@ -1,6 +1,6 @@
 """Voices + timeline. usage: tts.py story.json outdir
 story.json: {"title":..,"shots":[[name, pre_s, speaker, text, post_s, {opts}?], ...],"voices":{speaker:[voice,rate,pitch]}}
-ENGINE=eleven uses ElevenLabs (key injected by the environment, or ELEVENLABS_API_KEY); per-shot opts "el": acting tags, "elv": voice id."""
+ENGINE=eleven uses ElevenLabs (key injected by the environment, or ELEVENLABS_API_KEY); per-shot opts "el": acting tags, "elv": voice id, "say": spoken text when it must differ from the subtitle."""
 import asyncio,json,os,subprocess,sys,hashlib,time,urllib.request,urllib.error
 ca=os.environ.get('SSL_CERT_FILE') or '/root/.ccr/ca-bundle.crt'
 if os.path.exists(ca):
@@ -13,7 +13,7 @@ MODEL=os.environ.get('ELEVEN_MODEL','eleven_v4')
 def eleven(q):
     n,_,w,s=q[:4];o=q[5] if len(q)>5 else {}
     if not s:return
-    v=o.get('elv',EL[w]);text=(o.get('el','')+' '+s).strip();key=hashlib.md5(f'{MODEL}{v}{text}'.encode()).hexdigest();f=f'{out}/a/{n}.mp3'
+    v=o.get('elv',EL[w]);text=(o.get('el','')+' '+o.get('say',s)).strip();key=hashlib.md5(f'{MODEL}{v}{text}'.encode()).hexdigest();f=f'{out}/a/{n}.mp3'
     if os.path.exists(f) and os.path.exists(f+'.key') and open(f+'.key').read()==key:return
     h={'content-type':'application/json'}
     if os.environ.get('ELEVENLABS_API_KEY'):h['xi-api-key']=os.environ['ELEVENLABS_API_KEY']

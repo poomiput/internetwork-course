@@ -34,7 +34,7 @@ Always original characters, stories, music and mini-games. Never draw or retell 
 
 ## story.json
 
-- `title`: shown during shot 1. `sets`: any of `street bedroom bathroom living kitchen classroom field beach`.
+- `title`: shown during shot 1. `sets`: any of `street bedroom bathroom living kitchen classroom field beach foodstall neighbors`.
 - `shots`: `[name, pre_seconds, speaker, text, post_seconds, {rate,pitch}?]`. Empty text = silent shot of pre+post seconds.
 - Speakers: `n` narrator, `m` the narrator character speaking on screen, `b` Bom, `d` high voice. Override in `voices`.
 - `share` (required, the user wants it on every clip): `แชร์ไปให้เพื่อนที่...` finished to fit the joke, `\n` to break the line. It pops up at the top 0.5 s after the last line, so give the last shot a `post` of 3 s or more and keep the top fifth of that frame clear.
@@ -48,9 +48,10 @@ Must define `STORY`: one function per shot name, each returning its scene, plus 
 - Actors: `n` (teal hoodie, headband), `b` = Bom (yellow spikes, orange shirt). Parts: `r` root, `hip`, `hd`, `L/R.{a,e,h}` arm, elbow, hand, `ll/lr` legs.
 - Arms: `J(p, L, R)`, each `[shoulderX, shoulderZ, elbowX, elbowZ]`. Presets `REST CROSS HIPS SHRUG PHONE`; blend with `mixP(A,B,k)`. Negative X raises forward; left Z is negative going outward, right Z positive.
 - Helpers: `walk(p,t)`, `sit(p)`, `lie(p)`, `wind(t,amount,lean)`, `shirtless(on)`, `sun(scene,color,intensity,env)`, `ez(x)` smooth 0-1, `H(i)` stable random.
+- `neighbors`: extra people `aunt`, `gramps`, `rider` (posed like `n`/`b`) and `bike`. Call `npcReset(c.t)` in `reset`, then `npcs(scene, aunt, ...)` in the shot. Props `ladle`, `cane`. They speak as `d` with their own `elv`.
 - Face: `p.f.set({m:'open|flat|smirk|frown|wob', o:0-1, lid:0-1, lx, ly, br, ang, bag, soot, sp:'x|tear'})`. For talking use `m:c.sp?'open':'smirk', o:c.op`.
 - Camera: `A(x,y,z, lookX,lookY,lookZ, fov)`; also sets focus. Portrait is narrow: visible width is about 0.37 x distance. Head centre is y 2.45, so one face needs z about 5.5, two people about 9.
-- Scenes: `st` street, `rm` bedroom, `ba` bathroom, `lv` living room, `kt` kitchen, `cl` classroom, `fd` field, `bc` beach (`swr` swim ring, `waves`). Props: `dr` glass door, `rn` rain, `bf` buffalo, `sg` sign, `um` umbrella, `hat` chef hat, `ph`/`pb` phones. Hide `dr` and `rn` in `reset` when using the street.
+- Scenes: `st` street, `rm` bedroom, `ba` bathroom, `lv` living room, `kt` kitchen, `cl` classroom, `fd` field, `bc` beach (`swr` swim ring, `waves`), `fs` curry stall (`stallSteam(t)`). Props: `dr` glass door, `rn` rain, `bf` buffalo, `sg` sign, `um` umbrella, `hat` chef hat, `ph`/`pb` phones. Hide `dr` and `rn` in `reset` when using the street.
 
 ## Better voices (ElevenLabs)
 
@@ -60,6 +61,7 @@ Run `ENGINE=eleven make.sh ...`. The key comes from the environment's saved netw
 - Keep tags light: "trembling" made a line unintelligible. Check every line by transcribing it back with `/v1/speech-to-text` (`scribe_v2`, `th`).
 - Lines run longer than with edge-tts, so time long gags from `c.after`, not `c.u`, and use "v+x" sfx offsets.
 - `LAST=1 make.sh ...` re-renders only the last shot, when nothing before it changed.
+- Mispronounced word: rewrite it ("อนันต์" never came out right), or give the spoken form in `"say"`. Send requests one at a time; parallel ones hit a 429 limit.
 - Unchanged lines are reused from the work folder and cost nothing. The free plan is not for commercial use.
 
 ## Known traps
