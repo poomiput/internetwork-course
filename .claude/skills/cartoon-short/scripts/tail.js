@@ -6,6 +6,7 @@ const sun=(s,c,i,env=.42)=>{const l=sunOf(s);if(!SUN0.has(s))SUN0.set(s,[l.color
 const shirt=[];b.r.traverse(m=>{if(m.isMesh&&(m.material===mat('#ef6f3c')||m.material===mat('#ffe9a8')||m.material===mat('#d63f5e')))shirt.push([m,m.material])});
 const shirtless=on=>shirt.forEach(([m,o])=>{if(o===mat('#ef6f3c'))m.material=on?mat('#c98a5c'):o;else m.visible=!on});
 const sit=(p,y=.95)=>{p.hip.position.y=y;p.ll.rotation.x=p.lr.rotation.x=-1.45};
+const legs=new Map();const bend=(p,on)=>[p.ll,p.lr].forEach(l=>l.children.forEach((m,i)=>{if(!legs.has(m))legs.set(m,[m.position.clone(),m.rotation.x]);const[q,r]=legs.get(m);m.position.copy(q);m.rotation.x=r;if(on&&i){m.position.set(q.x,-.44-q.z,q.y+.45);m.rotation.x=1.57}}));
 const lie=(p,z=.72)=>{p.r.position.set(-1.35,.92,-1.35);p.hip.position.set(0,0,0);p.hip.rotation.set(0,.25,z);p.hd.rotation.set(0,.05,-.42*z/.72);p.ll.visible=p.lr.visible=false};
 //STORY//
 window.render=t=>{let i=0;while(i<Q.length-1&&t>=Q[i+1].t)i++;const q=Q[i],u=t-q.t,v=u-q.a,sp=v>0&&v<q.d,op=sp?Math.round(Math.abs(Math.sin(v*13)*Math.sin(v*5+1))*6)/6:0;

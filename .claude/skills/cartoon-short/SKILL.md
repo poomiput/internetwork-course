@@ -35,12 +35,12 @@ Always original characters, stories, music and mini-games. Never draw or retell 
 
 ## story.json
 
-- `title`: shown during shot 1. `sets`: any of `street bedroom bathroom living kitchen classroom field beach foodstall neighbors mookata clinic ride` (`ride` needs `neighbors` before it).
+- `title`: shown during shot 1. `sets`: any of `street bedroom bathroom living kitchen classroom field beach foodstall neighbors mookata clinic ride exam` (`ride` needs `neighbors` before it; `exam` needs `neighbors` and `classroom`).
 - `shots`: `[name, pre_seconds, speaker, text, post_seconds, {rate,pitch}?]`. Empty text = silent shot of pre+post seconds.
 - Speakers: `n` narrator, `m` the narrator character speaking on screen, `b` Bom, `d` high voice, `g` Bom's girlfriend Mint. Override in `voices`.
 - `share` (required, the user wants it on every clip): `แชร์ไปให้เพื่อนที่...` finished to fit the joke, `\n` to break the line. It pops up at the top 0.5 s after the last line, so give the last shot a `post` of 3 s or more and keep the top fifth of that frame clear.
 - Optional: `share_at` (seconds into the last shot; use it to land one more gag after the line appears) and `note` (small text at the bottom of the last shot). `share` may also start `ส่งคลิปนี้ไปให้เพื่อน`.
-- `quiet`: shots without the beat. `sfx`: `[type, shot, offset or "v+x" (x s after the voice), duration?]`. Types: bonk slide moo ring squawk crow tick run game splash rain wind sad zap sizzle oink siren engine outro.
+- `quiet`: shots without the beat. `sfx`: `[type, shot, offset or "v+x" (x s after the voice), duration?]`. Types: bonk slide moo ring squawk crow tick run game splash rain wind sad zap sizzle oink siren engine thud tink snore scribble tada outro.
 
 ## story.js
 
@@ -49,11 +49,11 @@ Must define `STORY`: one function per shot name, each returning its scene, plus 
 - `c`: `t` global time, `u` time in shot, `v` time since voice started, `d` voice length, `after` time since it ended, `k` 0-1 progress, `sp` speaking 0/1, `op` mouth opening, `bk` blink.
 - Actors: `n` (teal hoodie, headband), `b` = Bom (yellow spikes, orange shirt). Parts: `r` root, `hip`, `hd`, `L/R.{a,e,h}` arm, elbow, hand, `ll/lr` legs.
 - Arms: `J(p, L, R)`, each `[shoulderX, shoulderZ, elbowX, elbowZ]`. Presets `REST CROSS HIPS SHRUG PHONE`; blend with `mixP(A,B,k)`. Negative X raises forward; left Z is negative going outward, right Z positive.
-- Helpers: `walk(p,t)`, `sit(p)`, `lie(p)`, `wind(t,amount,lean)`, `shirtless(on)`, `sun(scene,color,intensity,env)`, `ez(x)` smooth 0-1, `H(i)` stable random.
+- Helpers: `walk(p,t)`, `sit(p)`, `bend(p,on)` (knees bent, for chairs and kneeling; call with false in `reset`), `lie(p)`, `wind(t,amount,lean)`, `shirtless(on)`, `sun(scene,color,intensity,env)`, `ez(x)` smooth 0-1, `H(i)` stable random.
 - `neighbors`: extra people `aunt`, `gramps`, `rider` (posed like `n`/`b`) and `bike`. Call `npcReset(c.t)` in `reset`, then `npcs(scene, aunt, ...)` in the shot. Props `ladle`, `cane`. They speak as `d` with their own `elv`.
 - Face: `p.f.set({m:'open|flat|smirk|frown|wob', o:0-1, lid:0-1, lx, ly, br, ang, bag, soot, sp:'x|tear'})`. For talking use `m:c.sp?'open':'smirk', o:c.op`.
 - Camera: `A(x,y,z, lookX,lookY,lookZ, fov)`; also sets focus. Portrait is narrow: visible width is about 0.37 x distance. Head centre is y 2.45, so one face needs z about 5.5, two people about 9.
-- Scenes: `st` street, `rm` bedroom, `ba` bathroom, `lv` living room, `kt` kitchen, `cl` classroom, `fd` field, `bc` beach (`swr` swim ring, `waves`), `fs` curry stall (`stallSteam(t)`), `mk` night mookata (`pork(parent,raw)`, `panSmoke(t,k)`), `cn` clinic with `doctor`, `hw` food street (`town(distance,night)` scrolls it; `mint`, `food[0-3]`, `tbl`; call `mintReset(c.t)` in `reset`; `bend(p,on)` bends knees when sitting; see `ride()` in `stories/kinraidee.js` for two people on the bike). Props: `dr` glass door, `rn` rain, `bf` buffalo, `sg` sign, `um` umbrella, `hat` chef hat, `ph`/`pb` phones. Hide `dr` and `rn` in `reset` when using the street.
+- Scenes: `st` street, `rm` bedroom, `ba` bathroom, `lv` living room, `kt` kitchen, `cl` classroom, `fd` field, `bc` beach (`swr` swim ring, `waves`), `fs` curry stall (`stallSteam(t)`), `mk` night mookata (`pork(parent,raw)`, `panSmoke(t,k)`), `cn` clinic with `doctor`, `hw` food street (`town(distance,night)` scrolls it; `mint`, `food[0-3]`, `tbl`; call `mintReset(c.t)` in `reset`; see `ride()` in `stories/kinraidee.js` for two people on the bike), `hl` hall outside the exam room and exam desks in `cl` (`atDesk(p,x)`; teacher `kru` with `kruReset(t)` and `kruIn(scene,x,z)`; textbooks `pile`; `hold(p,sheet)` with `score('98',1,name)`; `confetti(t)`). Props: `dr` glass door, `rn` rain, `bf` buffalo, `sg` sign, `um` umbrella, `hat` chef hat, `ph`/`pb` phones. Hide `dr` and `rn` in `reset` when using the street.
 
 ## Better voices (ElevenLabs)
 

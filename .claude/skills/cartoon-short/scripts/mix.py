@@ -42,7 +42,19 @@ def siren(t,d=1.6,a=.11):
     x=X(d);p=np.cumsum(820+330*np.sin(2*np.pi*1.7*x))/R;put(t,a*np.minimum(1,np.minimum(x,d-x)*20)*(sn(p)+.4*sn(2*p)+.2*sn(3*p)))
 def engine(t,d=2,a=.05):
     x=X(d);p=np.cumsum(62+6*np.sin(2*np.pi*.6*x))/R;put(t,a*np.minimum(1,np.minimum(x,d-x)*8)*(np.sign(sn(p))*.5+sn(2*p)+.5*rg.uniform(-1,1,len(x))*(sn(p)>.6)))
-F=dict(siren=siren,engine=engine,sizzle=sizzle,oink=oink,bonk=bonk,slide=slide,moo=moo,ring=ring,squawk=squawk,tick=tick,run=run,game=game,splash=splash,sad=sad,outro=outro,rain=lambda t,d=2:noise(t,d,.07,2),wind=lambda t,d=2:noise(t,d,.05,60),crow=lambda t,d=0:squawk(t,0,620,.14),zap=lambda t,d=0:slide(t,.3,900,160))
+def thud(t,d=0,a=.55):
+    x=X(.4);put(t,a*(np.exp(-13*x)*sn(98*x-55*x*x)+.6*rg.uniform(-1,1,len(x))*np.exp(-55*x)))
+def tink(t,d=0,a=.16):
+    for i in(0,.13,.21,.26):x=X(.12);put(t+i,a*(1-i*2.5)*np.exp(-45*x)*(sn(2300*x)+.5*sn(3700*x)))
+def snore(t,d=1.6,a=.3):
+    x=X(d);n=np.convolve(rg.uniform(-1,1,len(x)),np.ones(30)/30,'same')*5.5;m=.5+.5*np.sign(sn(27*x));h=x<d*.55;e=np.where(h,np.sin(np.pi*x/(d*.55)),.35*np.sin(np.pi*np.clip((x-d*.55)/(d*.45),0,1)));put(t,a*np.abs(e)*n*np.where(h,.35+.65*m,.6))
+def scribble(t,d=1.5,a=.1):
+    for i in range(int(d/.075)):x=X(.06);put(t+i*.075,a*(.7+.5*(i%2))*np.sin(np.pi*x/.06)*np.diff(rg.uniform(-1,1,len(x)+1)))
+def tada(t,d=0,a=.15):
+    for o,c,D in((0,(60,64,67),.3),(.14,(60,64,67),.3),(.28,(65,69,72,77),1.3)):
+        for m in c:pl(t+o,m,a,D,2.4)
+    noise(t+.28,.5,.05,2)
+F=dict(thud=thud,tink=tink,snore=snore,scribble=scribble,tada=tada,siren=siren,engine=engine,sizzle=sizzle,oink=oink,bonk=bonk,slide=slide,moo=moo,ring=ring,squawk=squawk,tick=tick,run=run,game=game,splash=splash,sad=sad,outro=outro,rain=lambda t,d=2:noise(t,d,.07,2),wind=lambda t,d=2:noise(t,d,.05,60),crow=lambda t,d=0:squawk(t,0,620,.14),zap=lambda t,d=0:slide(t,.3,900,160))
 def quiet(t):return any(Q[n]['t']-.1<t<Q[n]['t']+Q[n]['L'] for n in st.get('quiet',[]))
 seq=st.get('tune') or [60,67,64,67,57,64,60,64,53,60,57,60,55,62,59,62];t=0;k=0
 while t<J['T']-.6:
