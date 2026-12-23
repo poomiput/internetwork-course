@@ -1,6 +1,6 @@
 """Voices + timeline. usage: tts.py story.json outdir
 story.json: {"title":..,"shots":[[name, pre_s, speaker, text, post_s, {opts}?], ...],"voices":{speaker:[voice,rate,pitch]}}
-ENGINE=eleven uses ElevenLabs (key injected by the environment, or ELEVENLABS_API_KEY); per-shot opts "el": acting tags, "elv": voice id, "say": spoken text when it must differ from the subtitle."""
+ENGINE=eleven uses ElevenLabs (key injected by the environment, or ELEVENLABS_API_KEY); per-shot opts "el": acting tags, "elv": voice id, "also": [more voice ids saying the line at the same time], "fx": "phone", "say": spoken text when it must differ from the subtitle."""
 import asyncio,json,os,subprocess,sys,hashlib,time,urllib.request,urllib.error
 ca=os.environ.get('SSL_CERT_FILE') or '/root/.ccr/ca-bundle.crt'
 if os.path.exists(ca):
@@ -13,7 +13,12 @@ MODEL=os.environ.get('ELEVEN_MODEL','eleven_v4')
 def eleven(q):
     n,_,w,s=q[:4];o=q[5] if len(q)>5 else {}
     if not s:return
-    v=o.get('elv',EL[w]);text=(o.get('el','')+' '+o.get('say',s)).strip();key=hashlib.md5(f'{MODEL}{v}{text}'.encode()).hexdigest();f=f'{out}/a/{n}.mp3'
+    vs=[o.get('elv',EL[w])]+o.get('also',[]);text=(o.get('el','')+' '+o.get('say',s)).strip();f=f'{out}/a/{n}.mp3'
+    if len(vs)==1:return fetch(vs[0],text,f,n)
+    fs=[f'{out}/a/{n}+{i}.mp3' for i in range(len(vs))];[fetch(v,text,g,n) for v,g in zip(vs,fs)];cut='silenceremove=1:0:-45dB,loudnorm=I=-18'
+    subprocess.run(['ffmpeg','-v','error','-y',*sum((['-i',g] for g in fs),[]),'-filter_complex',''.join(f'[{i}]{cut}[v{i}];' for i in range(len(fs)))+''.join(f'[v{i}]' for i in range(len(fs)))+f'amix=inputs={len(fs)}:normalize=0','-ar','44100',f],check=True)
+def fetch(v,text,f,n):
+    key=hashlib.md5(f'{MODEL}{v}{text}'.encode()).hexdigest()
     if os.path.exists(f) and os.path.exists(f+'.key') and open(f+'.key').read()==key:return
     h={'content-type':'application/json'}
     if os.environ.get('ELEVENLABS_API_KEY'):h['xi-api-key']=os.environ['ELEVENLABS_API_KEY']
@@ -48,7 +53,7 @@ t=0;o=[]
 for q in st['shots']:
     n,a,w,s,b=q[:5];d=0
     if s:
-        subprocess.run(['ffmpeg','-v','error','-y','-i',f'{out}/a/{n}.mp3','-af','silenceremove=1:0:-45dB,areverse,silenceremove=1:0:-45dB,areverse','-ar','44100','-ac','1',f'{out}/a/{n}.wav'],check=True);d=(os.path.getsize(f'{out}/a/{n}.wav')-78)/88200
+        subprocess.run(['ffmpeg','-v','error','-y','-i',f'{out}/a/{n}.mp3','-af','silenceremove=1:0:-45dB,areverse,silenceremove=1:0:-45dB,areverse'+(',highpass=f=450,lowpass=f=3000' if len(q)>5 and q[5].get('fx')=='phone' else ''),'-ar','44100','-ac','1',f'{out}/a/{n}.wav'],check=True);d=(os.path.getsize(f'{out}/a/{n}.wav')-78)/88200
     o.append(dict(n=n,t=round(t,3),a=a,d=round(d,3),w=w,s=s,L=round(a+d+b,3)));t+=a+d+b
 json.dump(dict(S=o,T=round(t,3)),open(out+'/tl.json','w'),ensure_ascii=False)
 print(round(t,1),'s',[(x['n'],round(x['t'],1),x['d']) for x in o])

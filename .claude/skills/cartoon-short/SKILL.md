@@ -35,12 +35,12 @@ Always original characters, stories, music and mini-games. Never draw or retell 
 
 ## story.json
 
-- `title`: shown during shot 1. `sets`: any of `street bedroom bathroom living kitchen classroom field beach foodstall neighbors mookata clinic ride exam` (`ride` needs `neighbors` before it; `exam` needs `neighbors` and `classroom`).
+- `title`: shown during shot 1. `sets`: any of `street bedroom bathroom living kitchen classroom field beach foodstall neighbors mookata clinic ride exam ui trip` (`ride` needs `neighbors` before it; `exam` needs `neighbors` and `classroom`; `trip` needs `ui neighbors beach ride` before it).
 - `shots`: `[name, pre_seconds, speaker, text, post_seconds, {rate,pitch}?]`. Empty text = silent shot of pre+post seconds.
 - Speakers: `n` narrator, `m` the narrator character speaking on screen, `b` Bom, `d` high voice, `g` Bom's girlfriend Mint. Override in `voices`.
 - `share` (required, the user wants it on every clip): `แชร์ไปให้เพื่อนที่...` finished to fit the joke, `\n` to break the line. It pops up at the top 0.5 s after the last line, so give the last shot a `post` of 3 s or more and keep the top fifth of that frame clear.
 - Optional: `share_at` (seconds into the last shot; use it to land one more gag after the line appears) and `note` (small text at the bottom of the last shot). `share` may also start `ส่งคลิปนี้ไปให้เพื่อน`.
-- `quiet`: shots without the beat. `sfx`: `[type, shot, offset or "v+x" (x s after the voice), duration?]`. Types: bonk slide moo ring squawk crow tick run game splash rain wind sad zap sizzle oink siren engine thud tink snore scribble tada outro.
+- `quiet`: shots without the beat. `sfx`: `[type, shot, offset or "v+x" (x s after the voice), duration?]`. Types: bonk slide moo ring squawk crow tick run game splash rain wind sad zap sizzle oink siren engine thud tink snore scribble tada sea bark pop shutter outro.
 
 ## story.js
 
@@ -55,11 +55,22 @@ Must define `STORY`: one function per shot name, each returning its scene, plus 
 - Camera: `A(x,y,z, lookX,lookY,lookZ, fov)`; also sets focus. Portrait is narrow: visible width is about 0.37 x distance. Head centre is y 2.45, so one face needs z about 5.5, two people about 9.
 - Scenes: `st` street, `rm` bedroom, `ba` bathroom, `lv` living room, `kt` kitchen, `cl` classroom, `fd` field, `bc` beach (`swr` swim ring, `waves`), `fs` curry stall (`stallSteam(t)`), `mk` night mookata (`pork(parent,raw)`, `panSmoke(t,k)`), `cn` clinic with `doctor`, `hw` food street (`town(distance,night)` scrolls it; `mint`, `food[0-3]`, `tbl`; call `mintReset(c.t)` in `reset`; see `ride()` in `stories/kinraidee.js` for two people on the bike), `hl` hall outside the exam room and exam desks in `cl` (`atDesk(p,x)`; teacher `kru` with `kruReset(t)` and `kruIn(scene,x,z)`; textbooks `pile`; `hold(p,sheet)` with `score('98',1,name)`; `confetti(t)`). Props: `dr` glass door, `rn` rain, `bf` buffalo, `sg` sign, `um` umbrella, `hat` chef hat, `ph`/`pb` phones. Hide `dr` and `rn` in `reset` when using the street.
 
+- `ui` (overlays, call `uiReset()` in `reset`): `speed(t,color)` impact lines, `word(text,k,top,rot,color,size)`, `tag(name,role,color,k)` character label, `chat({title,msgs,typing,read,top,k})`, `frame(name,caption)` photo post, `hud(out,pop)` who is still in, `circle(obj,k,r)` red ring around an object, `flash`.
+- `trip`: quiet friend `ton` with a phone (`tonReset`, `tonPhone`), dog ears `dogOn(person, seconds since pop)`, shirts on sticks `stk.{n,m,t,b}` with `sticks([...],t)`, `van` and `bags` in `hw`.
+
+## Making people watch to the end and send it
+
+- Open on a picture that does not add up, explain it later, and end on the same picture so the clip loops.
+- Put a visible countdown or rule on screen ("เหลือ 3 คน") so viewers wait for the result.
+- Give each character one habit that people recognise in their own friends; label it.
+- Hide one thing in plain sight from the first shot and reveal it at the very end, so people replay to check (`stories/ma.js`: Ton is in the background of nearly every scene).
+- Sending the clip should itself be the joke ("you are the dog").
+
 ## Better voices (ElevenLabs)
 
 Run `ENGINE=eleven make.sh ...`. The key comes from the environment's saved network secret for `api.elevenlabs.io` (header `xi-api-key`) or `ELEVENLABS_API_KEY`; never ask for it in chat. Default model `eleven_v4` speaks Thai (override with `ELEVEN_MODEL`).
 
-- Per-shot options: `"el": "[deadpan]"` acting tags, `"elv": "<voice id>"` a different voice for one line. Story-wide: `eleven_voices`.
+- Per-shot options: `"el": "[deadpan]"` acting tags, `"elv": "<voice id>"` a different voice for one line, `"also": ["<voice id>"]` more people saying it together, `"fx": "phone"` phone sound. Story-wide: `eleven_voices`.
 - Keep tags light: "trembling" made a line unintelligible. Check every line by transcribing it back with `/v1/speech-to-text` (`scribe_v2`, `th`).
 - Lines run longer than with edge-tts, so time long gags from `c.after`, not `c.u`, and use "v+x" sfx offsets.
 - `LAST=1 make.sh ...` re-renders only the last shot, when nothing before it changed.

@@ -54,7 +54,16 @@ def tada(t,d=0,a=.15):
     for o,c,D in((0,(60,64,67),.3),(.14,(60,64,67),.3),(.28,(65,69,72,77),1.3)):
         for m in c:pl(t+o,m,a,D,2.4)
     noise(t+.28,.5,.05,2)
-F=dict(thud=thud,tink=tink,snore=snore,scribble=scribble,tada=tada,siren=siren,engine=engine,sizzle=sizzle,oink=oink,bonk=bonk,slide=slide,moo=moo,ring=ring,squawk=squawk,tick=tick,run=run,game=game,splash=splash,sad=sad,outro=outro,rain=lambda t,d=2:noise(t,d,.07,2),wind=lambda t,d=2:noise(t,d,.05,60),crow=lambda t,d=0:squawk(t,0,620,.14),zap=lambda t,d=0:slide(t,.3,900,160))
+def sea(t,d=3,a=.05):
+    n=int(d*R);x=X(d);w=np.convolve(rg.uniform(-1,1,n),np.ones(9)/9,'same')*3;put(t,a*w*(.45+.55*np.sin(2*np.pi*x/2.6+.6)**2)*np.minimum(1,np.minimum(x,d-x)*5))
+def bark(t,d=0,a=.26):
+    for o,f in((0,430),(.2,390)):
+        x=X(.15);p=np.cumsum(f*(1.15-1.1*(x/.15)**1.5*.6))/R;put(t+o,a*np.sin(np.pi*np.minimum(1,x/.15)**.6)*(.55*np.sign(sn(p))+.5*sn(2*p)+.4*rg.uniform(-1,1,len(x))))
+def pop(t,d=0,a=.32):
+    x=X(.09);put(t,a*np.sin(np.pi*x/.09)*sn(300*x+7500*x*x))
+def shutter(t,d=0):
+    for o,g in((0,.3),(.09,.22)):x=X(.05);put(t+o,g*np.exp(-90*x)*rg.uniform(-1,1,len(x)))
+F=dict(sea=sea,bark=bark,pop=pop,shutter=shutter,thud=thud,tink=tink,snore=snore,scribble=scribble,tada=tada,siren=siren,engine=engine,sizzle=sizzle,oink=oink,bonk=bonk,slide=slide,moo=moo,ring=ring,squawk=squawk,tick=tick,run=run,game=game,splash=splash,sad=sad,outro=outro,rain=lambda t,d=2:noise(t,d,.07,2),wind=lambda t,d=2:noise(t,d,.05,60),crow=lambda t,d=0:squawk(t,0,620,.14),zap=lambda t,d=0:slide(t,.3,900,160))
 def quiet(t):return any(Q[n]['t']-.1<t<Q[n]['t']+Q[n]['L'] for n in st.get('quiet',[]))
 seq=st.get('tune') or [60,67,64,67,57,64,60,64,53,60,57,60,55,62,59,62];t=0;k=0
 while t<J['T']-.6:
