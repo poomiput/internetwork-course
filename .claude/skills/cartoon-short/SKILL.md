@@ -34,7 +34,7 @@ Always original characters, stories, music and mini-games. Never draw or retell 
 
 ## story.json
 
-- `title`: shown during shot 1. `sets`: any of `street bedroom bathroom living kitchen classroom field`.
+- `title`: shown during shot 1. `sets`: any of `street bedroom bathroom living kitchen classroom field beach`.
 - `shots`: `[name, pre_seconds, speaker, text, post_seconds, {rate,pitch}?]`. Empty text = silent shot of pre+post seconds.
 - Speakers: `n` narrator, `m` the narrator character speaking on screen, `b` Bom, `d` high voice. Override in `voices`.
 - `quiet`: shots without the beat. `sfx`: `[type, shot, offset or "v+x" (x s after the voice), duration?]`. Types: bonk slide moo ring squawk crow tick run game splash rain wind sad zap outro.
@@ -49,7 +49,7 @@ Must define `STORY`: one function per shot name, each returning its scene, plus 
 - Helpers: `walk(p,t)`, `sit(p)`, `lie(p)`, `wind(t,amount,lean)`, `shirtless(on)`, `sun(scene,color,intensity,env)`, `ez(x)` smooth 0-1, `H(i)` stable random.
 - Face: `p.f.set({m:'open|flat|smirk|frown|wob', o:0-1, lid:0-1, lx, ly, br, ang, bag, soot, sp:'x|tear'})`. For talking use `m:c.sp?'open':'smirk', o:c.op`.
 - Camera: `A(x,y,z, lookX,lookY,lookZ, fov)`; also sets focus. Portrait is narrow: visible width is about 0.37 x distance. Head centre is y 2.45, so one face needs z about 5.5, two people about 9.
-- Scenes: `st` street, `rm` bedroom, `ba` bathroom, `lv` living room, `kt` kitchen, `cl` classroom, `fd` field. Props: `dr` glass door, `rn` rain, `bf` buffalo, `sg` sign, `um` umbrella, `hat` chef hat, `ph`/`pb` phones. Hide `dr` and `rn` in `reset` when using the street.
+- Scenes: `st` street, `rm` bedroom, `ba` bathroom, `lv` living room, `kt` kitchen, `cl` classroom, `fd` field, `bc` beach (`swr` swim ring, `waves`). Props: `dr` glass door, `rn` rain, `bf` buffalo, `sg` sign, `um` umbrella, `hat` chef hat, `ph`/`pb` phones. Hide `dr` and `rn` in `reset` when using the street.
 
 ## Better voices (ElevenLabs)
 
