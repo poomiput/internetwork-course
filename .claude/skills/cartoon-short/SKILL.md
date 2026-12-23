@@ -51,6 +51,15 @@ Must define `STORY`: one function per shot name, each returning its scene, plus 
 - Camera: `A(x,y,z, lookX,lookY,lookZ, fov)`; also sets focus. Portrait is narrow: visible width is about 0.37 x distance. Head centre is y 2.45, so one face needs z about 5.5, two people about 9.
 - Scenes: `st` street, `rm` bedroom, `ba` bathroom, `lv` living room, `kt` kitchen, `cl` classroom, `fd` field. Props: `dr` glass door, `rn` rain, `bf` buffalo, `sg` sign, `um` umbrella, `hat` chef hat, `ph`/`pb` phones. Hide `dr` and `rn` in `reset` when using the street.
 
+## Better voices (ElevenLabs)
+
+Run `ENGINE=eleven make.sh ...`. The key comes from the environment's saved network secret for `api.elevenlabs.io` (header `xi-api-key`) or `ELEVENLABS_API_KEY`; never ask for it in chat. Default model `eleven_v4` speaks Thai (override with `ELEVEN_MODEL`).
+
+- Per-shot options: `"el": "[deadpan]"` acting tags, `"elv": "<voice id>"` a different voice for one line. Story-wide: `eleven_voices`.
+- Keep tags light: "trembling" made a line unintelligible. Check every line by transcribing it back with `/v1/speech-to-text` (`scribe_v2`, `th`).
+- Lines run longer than with edge-tts, so time long gags from `c.after`, not `c.u`, and use "v+x" sfx offsets.
+- Unchanged lines are reused from the work folder and cost nothing. The free plan is not for commercial use.
+
 ## Known traps
 
 - Raise look-at y if the title covers hair; subtitles sit at about 75% of the height.
