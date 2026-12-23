@@ -1,0 +1,377 @@
+{
+ "title": "โก๊ะโจ",
+ "share": "แชร์ไปให้เพื่อนที่\nคิดว่าตัวเองเป็นโกโจ",
+ "sets": [
+  "street",
+  "bathroom",
+  "kitchen"
+ ],
+ "shots": [
+  [
+   "hook",
+   0.3,
+   "n",
+   "เมื่อคืน เพื่อนกูดูอนิเมะจบ",
+   0.5,
+   {
+    "el": "[deadpan]"
+   }
+  ],
+  [
+   "enter",
+   0.7,
+   "b",
+   "ไม่ต้องกลัว... กูมาแล้ว",
+   0.8,
+   {
+    "el": "[cocky, cool]",
+    "elv": "cjVigY5qzO86Huf0OWal"
+   }
+  ],
+  [
+   "hair",
+   0.4,
+   "n",
+   "ผมขาว... แป้งเด็กทั้งกระป๋อง",
+   0.7,
+   {
+    "el": "[deadpan]"
+   }
+  ],
+  [
+   "see",
+   0.3,
+   "b",
+   "กูปิดตา เพราะกูเห็นทุกอย่าง",
+   0.25,
+   {
+    "el": "[cocky, cool]",
+    "elv": "cjVigY5qzO86Huf0OWal"
+   }
+  ],
+  [
+   "pole",
+   1.3,
+   "",
+   "",
+   0
+  ],
+  [
+   "pole2",
+   0.2,
+   "n",
+   "ยกเว้นเสา",
+   0.8,
+   {
+    "el": "[deadpan]"
+   }
+  ],
+  [
+   "inf",
+   0.3,
+   "b",
+   "ระหว่างเรา... มีระยะอนันต์",
+   0.5,
+   {
+    "el": "[mysterious, cool]",
+    "elv": "cjVigY5qzO86Huf0OWal"
+   }
+  ],
+  [
+   "poke",
+   1.5,
+   "m",
+   "จิ้มได้นี่",
+   0.7,
+   {
+    "el": "[flat, unimpressed]"
+   }
+  ],
+  [
+   "allow",
+   0.8,
+   "b",
+   "กู... อนุญาต",
+   0.9,
+   {
+    "el": "[awkward, trying to stay cool]",
+    "elv": "cjVigY5qzO86Huf0OWal"
+   }
+  ],
+  [
+   "dom",
+   0.4,
+   "b",
+   "กางอาณาเขต!",
+   0.4,
+   {
+    "el": "[shouting dramatically]",
+    "elv": "cjVigY5qzO86Huf0OWal"
+   }
+  ],
+  [
+   "space",
+   0.6,
+   "b",
+   "จักรวาล ไร้ที่สิ้นสุด!",
+   0.5,
+   {
+    "el": "[epic, booming]",
+    "elv": "cjVigY5qzO86Huf0OWal"
+   }
+  ],
+  [
+   "space2",
+   0.3,
+   "m",
+   "เชี่ย! กูอยู่ที่ไหนเนี่ย!",
+   0.6,
+   {
+    "el": "[panicking]"
+   }
+  ],
+  [
+   "light",
+   0.5,
+   "n",
+   "มันแค่ปิดไฟห้องน้ำ",
+   1.0,
+   {
+    "el": "[deadpan]"
+   }
+  ],
+  [
+   "mixc",
+   0.3,
+   "b",
+   "แดง ผสมน้ำเงิน กลายเป็นม่วง!",
+   0.6,
+   {
+    "el": "[epic, building up]",
+    "elv": "cjVigY5qzO86Huf0OWal"
+   }
+  ],
+  [
+   "drink",
+   0.3,
+   "n",
+   "น้ำแดง ผสมน้ำอัญชัน",
+   0.4,
+   {
+    "el": "[deadpan]"
+   }
+  ],
+  [
+   "drink2",
+   0.8,
+   "m",
+   "เออ อร่อยว่ะ",
+   0.8,
+   {
+    "el": "[pleasantly surprised]"
+   }
+  ],
+  [
+   "glass",
+   0.4,
+   "m",
+   "เฮ้ย! แตะมันไม่ได้จริง ๆ!",
+   0.4,
+   {
+    "el": "[shocked]"
+   }
+  ],
+  [
+   "glass2",
+   0.9,
+   "n",
+   "ประตูกระจก",
+   0.9,
+   {
+    "el": "[deadpan]"
+   }
+  ],
+  [
+   "mom",
+   0.3,
+   "d",
+   "บอม! ใครเทแป้งหมดกระป๋อง!",
+   0.5,
+   {
+    "el": "[furious, shouting]",
+    "elv": "XrExE9yKIg1WjnnlVkGX"
+   }
+  ],
+  [
+   "calm",
+   0.4,
+   "b",
+   "หึ... ไม่มีอะไรแตะกูได้",
+   0.4,
+   {
+    "el": "[smug]",
+    "elv": "cjVigY5qzO86Huf0OWal"
+   }
+  ],
+  [
+   "shoe",
+   3.0,
+   "",
+   "",
+   0
+  ],
+  [
+   "end",
+   0.7,
+   "n",
+   "อนันต์ แพ้รองเท้าแม่",
+   3.4,
+   {
+    "el": "[deadpan]"
+   }
+  ]
+ ],
+ "quiet": [
+  "pole",
+  "poke",
+  "allow",
+  "space",
+  "space2",
+  "light",
+  "glass2",
+  "mom",
+  "calm",
+  "shoe"
+ ],
+ "sfx": [
+  [
+   "wind",
+   "enter",
+   0,
+   3
+  ],
+  [
+   "splash",
+   "hair",
+   0.1,
+   0.8
+  ],
+  [
+   "bonk",
+   "pole",
+   0.62
+  ],
+  [
+   "bonk",
+   "pole2",
+   "v+.1"
+  ],
+  [
+   "zap",
+   "inf",
+   0.2
+  ],
+  [
+   "squawk",
+   "poke",
+   0.75
+  ],
+  [
+   "tick",
+   "allow",
+   0,
+   1
+  ],
+  [
+   "zap",
+   "dom",
+   "v+.1"
+  ],
+  [
+   "wind",
+   "space",
+   0,
+   6
+  ],
+  [
+   "zap",
+   "space",
+   0.1
+  ],
+  [
+   "bonk",
+   "light",
+   0.05
+  ],
+  [
+   "zap",
+   "mixc",
+   "v+.2"
+  ],
+  [
+   "zap",
+   "mixc",
+   "v+1.5"
+  ],
+  [
+   "bonk",
+   "drink",
+   "v+.1"
+  ],
+  [
+   "splash",
+   "drink2",
+   0.1,
+   0.7
+  ],
+  [
+   "bonk",
+   "glass",
+   0.2
+  ],
+  [
+   "slide",
+   "glass2",
+   0,
+   0.5
+  ],
+  [
+   "bonk",
+   "mom",
+   "v+.05"
+  ],
+  [
+   "wind",
+   "shoe",
+   0,
+   2.4
+  ],
+  [
+   "tick",
+   "shoe",
+   0.8,
+   1.3
+  ],
+  [
+   "slide",
+   "shoe",
+   2.05,
+   0.25
+  ],
+  [
+   "bonk",
+   "shoe",
+   2.3
+  ],
+  [
+   "bonk",
+   "shoe",
+   2.75
+  ],
+  [
+   "outro",
+   "end",
+   "v+.6"
+  ]
+ ]
+}
