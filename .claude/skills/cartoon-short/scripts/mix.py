@@ -33,7 +33,12 @@ def sad(t,d=6):
         if i*.42<d:pl(t+i*.42,m,.16,2,2.2);i%4==0 and pl(t+i*.42,m-12,.2,2.4,1.6)
 def outro(t,d=0):
     for i,m in enumerate((67,64,60,48)):pl(t+i*.16,m,.18,.9,5)
-F=dict(bonk=bonk,slide=slide,moo=moo,ring=ring,squawk=squawk,tick=tick,run=run,game=game,splash=splash,sad=sad,outro=outro,rain=lambda t,d=2:noise(t,d,.07,2),wind=lambda t,d=2:noise(t,d,.05,60),crow=lambda t,d=0:squawk(t,0,620,.14),zap=lambda t,d=0:slide(t,.3,900,160))
+def sizzle(t,d=2,a=.16):
+    x=X(d);n=np.diff(rg.uniform(-1,1,len(x)+1));put(t,a*n*np.minimum(1,x*60)*(.35+.65*np.exp(-2.2*x))*np.minimum(1,(d-x)*4)*(1+.5*(rg.uniform(0,1,len(x))>.9993)))
+    for i in range(int(d*9)):y=X(.03);put(t+rg.uniform(0,d-.05),.1*np.exp(-150*y)*rg.uniform(-1,1,len(y)))
+def oink(t,d=.4,a=.2):
+    for i in range(2):x=X(.17);p=np.cumsum(240+260*x/.17+50*sn(30*x))/R;put(t+i*.24,a*np.sin(np.pi*x/.17)**.5*(np.sign(sn(p))*.35+.5*rg.uniform(-1,1,len(x))*(sn(32*x)>0)))
+F=dict(sizzle=sizzle,oink=oink,bonk=bonk,slide=slide,moo=moo,ring=ring,squawk=squawk,tick=tick,run=run,game=game,splash=splash,sad=sad,outro=outro,rain=lambda t,d=2:noise(t,d,.07,2),wind=lambda t,d=2:noise(t,d,.05,60),crow=lambda t,d=0:squawk(t,0,620,.14),zap=lambda t,d=0:slide(t,.3,900,160))
 def quiet(t):return any(Q[n]['t']-.1<t<Q[n]['t']+Q[n]['L'] for n in st.get('quiet',[]))
 seq=st.get('tune') or [60,67,64,67,57,64,60,64,53,60,57,60,55,62,59,62];t=0;k=0
 while t<J['T']-.6:
