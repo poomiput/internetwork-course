@@ -35,12 +35,12 @@ Always original characters, stories, music and mini-games. Never draw or retell 
 
 ## story.json
 
-- `title`: shown during shot 1. `sets`: any of `street bedroom bathroom living kitchen classroom field beach foodstall neighbors mookata clinic ride exam ui trip` (`ride` needs `neighbors` before it; `exam` needs `neighbors` and `classroom`; `trip` needs `ui neighbors beach ride` before it).
+- `title`: shown during shot 1. `sets`: any of `street bedroom bathroom living kitchen classroom field beach foodstall neighbors mookata clinic ride exam ui trip kit noodle condo yard ghost salon gym dorm cafe office` (`ride` needs `neighbors` before it; `exam` needs `neighbors` and `classroom`; `trip` needs `ui neighbors beach ride` before it; the newer sets list what they need in their first line; load `ui`, then `neighbors`, then places, then `kit`).
 - `shots`: `[name, pre_seconds, speaker, text, post_seconds, {rate,pitch}?]`. Empty text = silent shot of pre+post seconds.
 - Speakers: `n` narrator, `m` the narrator character speaking on screen, `b` Bom, `d` high voice, `g` Bom's girlfriend Mint. Override in `voices`.
 - `share` (required, the user wants it on every clip): `แชร์ไปให้เพื่อนที่...` finished to fit the joke, `\n` to break the line. It pops up at the top 0.5 s after the last line, so give the last shot a `post` of 3 s or more and keep the top fifth of that frame clear.
 - Optional: `share_at` (seconds into the last shot; use it to land one more gag after the line appears) and `note` (small text at the bottom of the last shot). `share` may also start `ส่งคลิปนี้ไปให้เพื่อน`.
-- `quiet`: shots without the beat. `sfx`: `[type, shot, offset or "v+x" (x s after the voice), duration?]`. Types: bonk slide moo ring squawk crow tick run game splash rain wind sad zap sizzle oink siren engine thud tink snore scribble tada sea bark pop shutter outro.
+- `quiet`: shots without the beat. `sfx`: `[type, shot, offset or "v+x" (x s after the voice), duration?]`. Types: bonk slide moo ring squawk crow tick run game splash rain wind sad zap sizzle oink siren engine thud tink snore scribble tada sea bark pop shutter slurp ding knock snip ghost fan cash boing outro.
 
 ## story.js
 
@@ -56,6 +56,8 @@ Must define `STORY`: one function per shot name, each returning its scene, plus 
 - Scenes: `st` street, `rm` bedroom, `ba` bathroom, `lv` living room, `kt` kitchen, `cl` classroom, `fd` field, `bc` beach (`swr` swim ring, `waves`), `fs` curry stall (`stallSteam(t)`), `mk` night mookata (`pork(parent,raw)`, `panSmoke(t,k)`), `cn` clinic with `doctor`, `hw` food street (`town(distance,night)` scrolls it; `mint`, `food[0-3]`, `tbl`; call `mintReset(c.t)` in `reset`; see `ride()` in `stories/kinraidee.js` for two people on the bike), `hl` hall outside the exam room and exam desks in `cl` (`atDesk(p,x)`; teacher `kru` with `kruReset(t)` and `kruIn(scene,x,z)`; textbooks `pile`; `hold(p,sheet)` with `score('98',1,name)`; `confetti(t)`). Props: `dr` glass door, `rn` rain, `bf` buffalo, `sg` sign, `um` umbrella, `hat` chef hat, `ph`/`pb` phones. Hide `dr` and `rn` in `reset` when using the street.
 
 - `ui` (overlays, call `uiReset()` in `reset`): `speed(t,color)` impact lines, `word(text,k,top,rot,color,size)`, `tag(name,role,color,k)` character label, `chat({title,msgs,typing,read,top,k})`, `frame(name,caption)` photo post, `hud(out,pop)` who is still in, `circle(obj,k,r)` red ring around an object, `flash`.
+- `kit` (use it in every new story): `put(p,scene,x,z,ry,y)`, `say(p,c,face)` talking mouth, `cell(p,'ear'|'look')` phone, `sweat(p,t)`, `board(parent,w,h,px,py,draw,x,y,z)` drawn sign, `hide(...)`, `fresh(p,t)`, `tube(mesh,points,r)`, `mouth(p)`, `WAI`, `spot(k)`, `shades(p)`, `micOn(p)`, `pages(...)`; call `kitReset()` in `reset`.
+- `noodle` stall with slurping `noodles(t,from,to)`; `condo` cut-open building `dh` and lift `lf`; `yard` window with `mom`, `pa`, `kitty`, `squat(p)`; `ghost` (`pee`, stretchy `arm2`, air conditioner `acSet`, video call `callUI`); `salon` with falling hair `spikeFall`; `gym` with `tumble`; `dorm` corridor and door; `cafe` with bush `hideIn` and mannequin `man`; `office` birthday.
 - `trip`: quiet friend `ton` with a phone (`tonReset`, `tonPhone`), dog ears `dogOn(person, seconds since pop)`, shirts on sticks `stk.{n,m,t,b}` with `sticks([...],t)`, `van` and `bags` in `hw`.
 
 ## Making people watch to the end and send it
@@ -79,6 +81,10 @@ Run `ENGINE=eleven make.sh ...`. The key comes from the environment's saved netw
 
 ## Known traps
 
+- Four renderers each draw every fourth frame, so anything a shot changes (light with `sun`, visibility, position, overlay) must be put back in `reset`, or the picture flickers.
+- `visible` must be a real boolean: `0` still draws.
+- Keep each line of `share` under about 24 letters, or it wraps to a third line.
+- To make several stories, render one at a time: one render already uses all four cores. Write the next story meanwhile.
 - Raise look-at y if the title covers hair; subtitles sit at about 75% of the height.
 - Cameras placed behind a wall see only the wall: hide it for that shot.
 - edge-tts is an unofficial route to Microsoft's voices and sends the script text to them. For monetized clips use Azure Speech or a recorded voice.
