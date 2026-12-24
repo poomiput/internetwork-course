@@ -63,7 +63,23 @@ def pop(t,d=0,a=.32):
     x=X(.09);put(t,a*np.sin(np.pi*x/.09)*sn(300*x+7500*x*x))
 def shutter(t,d=0):
     for o,g in((0,.3),(.09,.22)):x=X(.05);put(t+o,g*np.exp(-90*x)*rg.uniform(-1,1,len(x)))
-F=dict(sea=sea,bark=bark,pop=pop,shutter=shutter,thud=thud,tink=tink,snore=snore,scribble=scribble,tada=tada,siren=siren,engine=engine,sizzle=sizzle,oink=oink,bonk=bonk,slide=slide,moo=moo,ring=ring,squawk=squawk,tick=tick,run=run,game=game,splash=splash,sad=sad,outro=outro,rain=lambda t,d=2:noise(t,d,.07,2),wind=lambda t,d=2:noise(t,d,.05,60),crow=lambda t,d=0:squawk(t,0,620,.14),zap=lambda t,d=0:slide(t,.3,900,160))
+def slurp(t,d=1.5,a=.3):
+    x=X(d);n=np.diff(np.convolve(rg.uniform(-1,1,len(x)+1),np.ones(5)/5,'same'));n=n/np.abs(n).max();put(t,a*n*(.45+.55*np.sin(2*np.pi*(13+4*np.sin(5*x))*x)**2)*np.minimum(1,np.minimum(x,d-x)*14)+.05*np.sin(np.pi*x/d)*sn(480*x+190*x*x/d))
+def ding(t,d=0,a=.22):
+    x=X(1.1);put(t,a*np.exp(-4*x)*(sn(1318*x)+.5*sn(2637*x)+.2*sn(3951*x)))
+def knock(t,d=3,a=.45):
+    for i in range(int(d)):x=X(.14);put(t+i*.22,a*np.exp(-38*x)*(sn(210*x)+.5*sn(330*x)+.35*rg.uniform(-1,1,len(x))*np.exp(-90*x)))
+def snip(t,d=2,a=.24):
+    for i in range(int(d)*2):x=X(.06);put(t+i*.13,a*np.exp(-60*x)*(rg.uniform(-1,1,len(x))*.8+sn(4200*x)*.4))
+def ghost(t,d=2,a=.09):
+    x=X(d);p=np.cumsum(520+170*np.sin(2*np.pi*.45*x)+14*np.sin(2*np.pi*6*x))/R;put(t,a*np.minimum(1,np.minimum(x,d-x)*4)*(sn(p)+.3*sn(2*p)))
+def fan(t,d=2,a=.06):
+    x=X(d);n=np.convolve(rg.uniform(-1,1,len(x)),np.ones(14)/14,'same')*3.5;put(t,a*n*(.7+.3*sn(22*x))*np.minimum(1,np.minimum(x,d-x)*8))
+def cash(t,d=0):
+    ding(t,0,.13);ding(t+.09,0,.17)
+def boing(t,d=.5,a=.22):
+    x=X(d);p=np.cumsum(260+190*np.sin(2*np.pi*11*x)*np.exp(-5*x))/R;put(t,a*np.exp(-6*x)*sn(p))
+F=dict(slurp=slurp,ding=ding,knock=knock,snip=snip,ghost=ghost,fan=fan,cash=cash,boing=boing,sea=sea,bark=bark,pop=pop,shutter=shutter,thud=thud,tink=tink,snore=snore,scribble=scribble,tada=tada,siren=siren,engine=engine,sizzle=sizzle,oink=oink,bonk=bonk,slide=slide,moo=moo,ring=ring,squawk=squawk,tick=tick,run=run,game=game,splash=splash,sad=sad,outro=outro,rain=lambda t,d=2:noise(t,d,.07,2),wind=lambda t,d=2:noise(t,d,.05,60),crow=lambda t,d=0:squawk(t,0,620,.14),zap=lambda t,d=0:slide(t,.3,900,160))
 def quiet(t):return any(Q[n]['t']-.1<t<Q[n]['t']+Q[n]['L'] for n in st.get('quiet',[]))
 seq=st.get('tune') or [60,67,64,67,57,64,60,64,53,60,57,60,55,62,59,62];t=0;k=0
 while t<J['T']-.6:
