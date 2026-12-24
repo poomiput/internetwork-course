@@ -1,0 +1,481 @@
+{
+ "title": "โก๊ะโจ",
+ "share": "แชร์ไปให้เพื่อนที่\nคิดว่าตัวเองเป็นโกโจ",
+ "sets": [
+  "street",
+  "bathroom",
+  "neighbors",
+  "foodstall"
+ ],
+ "shots": [
+  [
+   "hook",
+   0.3,
+   "n",
+   "เมื่อคืน เพื่อนกูดูอนิเมะจบ",
+   0.5,
+   {
+    "el": "[deadpan]"
+   }
+  ],
+  [
+   "enter",
+   0.7,
+   "b",
+   "ไม่ต้องกลัว... กูมาแล้ว",
+   0.6,
+   {
+    "el": "[cocky, cool]",
+    "elv": "cjVigY5qzO86Huf0OWal"
+   }
+  ],
+  [
+   "hair",
+   0.4,
+   "n",
+   "ผมขาว... แป้งเด็กทั้งกระป๋อง",
+   0.7,
+   {
+    "el": "[deadpan]"
+   }
+  ],
+  [
+   "inf",
+   0.3,
+   "b",
+   "มึงไม่มีวัน... เอื้อมถึงกู",
+   0.5,
+   {
+    "el": "[mysterious, cool]",
+    "elv": "cjVigY5qzO86Huf0OWal"
+   }
+  ],
+  [
+   "poke",
+   1.5,
+   "m",
+   "จิ้มได้นี่",
+   0.7,
+   {
+    "el": "[flat, unimpressed]"
+   }
+  ],
+  [
+   "allow",
+   0.8,
+   "b",
+   "กูอนุญาตให้จิ้ม",
+   0.7,
+   {
+    "el": "[awkward]",
+    "elv": "cjVigY5qzO86Huf0OWal"
+   }
+  ],
+  [
+   "st1",
+   0.4,
+   "b",
+   "ดวงตาข้า... มองทะลุทุกสรรพสิ่ง",
+   0.3,
+   {
+    "el": "[mysterious, cool]",
+    "elv": "cjVigY5qzO86Huf0OWal"
+   }
+  ],
+  [
+   "st2",
+   0.3,
+   "d",
+   "หม้อนี้แกงอะไร",
+   0.4,
+   {
+    "el": "[flat, bored]",
+    "elv": "pFZP5JQG7iQjIQuC4Bku"
+   }
+  ],
+  [
+   "st3",
+   1.7,
+   "b",
+   "เอ่อ... แกง",
+   1.0,
+   {
+    "el": "[unsure]",
+    "elv": "cjVigY5qzO86Huf0OWal"
+   }
+  ],
+  [
+   "st4",
+   0.2,
+   "b",
+   "พลังข้า ไร้ขีดจำกัด!",
+   0.3,
+   {
+    "el": "[epic, shouting]",
+    "elv": "cjVigY5qzO86Huf0OWal"
+   }
+  ],
+  [
+   "st5",
+   0.4,
+   "d",
+   "แต่เงินมึงจำกัด ค้างกูสามจาน",
+   0.8,
+   {
+    "el": "[flat, annoyed]",
+    "elv": "pFZP5JQG7iQjIQuC4Bku"
+   }
+  ],
+  [
+   "gr1",
+   0.5,
+   "b",
+   "ข้าคือ ผู้แข็งแกร่งที่สุด!",
+   0.4,
+   {
+    "el": "[epic, booming]",
+    "elv": "cjVigY5qzO86Huf0OWal"
+   }
+  ],
+  [
+   "gr2",
+   0.5,
+   "d",
+   "ห๊ะ?",
+   0.6,
+   {
+    "el": "[old man, confused]",
+    "elv": "pqHfZKP75CvOlQylNhV4"
+   }
+  ],
+  [
+   "gr3",
+   0.3,
+   "b",
+   "แข็งแกร่ง ที่สุด!",
+   0.4,
+   {
+    "el": "[screaming at full power]",
+    "elv": "cjVigY5qzO86Huf0OWal"
+   }
+  ],
+  [
+   "gr4",
+   0.8,
+   "d",
+   "อ๋อ... ขายแป้งเหรอ",
+   1.0,
+   {
+    "el": "[old man, friendly]",
+    "elv": "pqHfZKP75CvOlQylNhV4"
+   }
+  ],
+  [
+   "wi1",
+   0.3,
+   "b",
+   "ข้าเคลื่อนย้ายได้ ในพริบตา!",
+   0.3,
+   {
+    "el": "[mysterious, cool]",
+    "elv": "cjVigY5qzO86Huf0OWal"
+   }
+  ],
+  [
+   "wi2",
+   0.4,
+   "d",
+   "ยี่สิบบาท",
+   0.5,
+   {
+    "el": "[flat, bored]",
+    "elv": "iP95p4xoKVk53GoZ742B"
+   }
+  ],
+  [
+   "wi3",
+   2.6,
+   "",
+   "",
+   0
+  ],
+  [
+   "dom",
+   0.4,
+   "b",
+   "กางอาณาเขต จงเปิดออก!",
+   0.4,
+   {
+    "el": "[shouting]",
+    "elv": "cjVigY5qzO86Huf0OWal"
+   }
+  ],
+  [
+   "space",
+   0.6,
+   "b",
+   "จักรวาล ไร้ที่สิ้นสุด!",
+   0.5,
+   {
+    "el": "[epic, booming]",
+    "elv": "cjVigY5qzO86Huf0OWal"
+   }
+  ],
+  [
+   "space2",
+   0.3,
+   "m",
+   "เชี่ย! กูอยู่ที่ไหนเนี่ย!",
+   0.6,
+   {
+    "el": "[panicking]"
+   }
+  ],
+  [
+   "light",
+   0.5,
+   "n",
+   "มันแค่ปิดไฟห้องน้ำ",
+   1.0,
+   {
+    "el": "[deadpan]"
+   }
+  ],
+  [
+   "mom",
+   0.3,
+   "d",
+   "บอม! ใครเทแป้งหมดกระป๋อง!",
+   0.5,
+   {
+    "el": "[furious, shouting]",
+    "elv": "XrExE9yKIg1WjnnlVkGX"
+   }
+  ],
+  [
+   "calm",
+   0.4,
+   "b",
+   "หึ... ไม่มีอะไรแตะกูได้",
+   0.4,
+   {
+    "el": "[smug]",
+    "elv": "cjVigY5qzO86Huf0OWal"
+   }
+  ],
+  [
+   "shoe",
+   3.0,
+   "",
+   "",
+   0
+  ],
+  [
+   "end1",
+   0.6,
+   "n",
+   "พลังไร้ขีดจำกัด แพ้รองเท้าแม่",
+   0.6,
+   {
+    "el": "[deadpan]"
+   }
+  ],
+  [
+   "end",
+   0.8,
+   "d",
+   "ไอ้หนู... แป้งยังขายอยู่มั้ย",
+   3.4,
+   {
+    "el": "[old man, friendly]",
+    "elv": "pqHfZKP75CvOlQylNhV4"
+   }
+  ]
+ ],
+ "quiet": [
+  "poke",
+  "allow",
+  "st3",
+  "gr2",
+  "space",
+  "space2",
+  "light",
+  "mom",
+  "calm",
+  "shoe",
+  "end1"
+ ],
+ "sfx": [
+  [
+   "wind",
+   "enter",
+   0,
+   3
+  ],
+  [
+   "splash",
+   "hair",
+   0.1,
+   0.8
+  ],
+  [
+   "zap",
+   "inf",
+   0.2
+  ],
+  [
+   "squawk",
+   "poke",
+   0.75
+  ],
+  [
+   "tick",
+   "allow",
+   0,
+   1
+  ],
+  [
+   "zap",
+   "dom",
+   "v+.1"
+  ],
+  [
+   "wind",
+   "space",
+   0,
+   6
+  ],
+  [
+   "zap",
+   "space",
+   0.1
+  ],
+  [
+   "bonk",
+   "light",
+   0.05
+  ],
+  [
+   "bonk",
+   "mom",
+   "v+.05"
+  ],
+  [
+   "wind",
+   "shoe",
+   0,
+   2.4
+  ],
+  [
+   "tick",
+   "shoe",
+   0.8,
+   1.3
+  ],
+  [
+   "slide",
+   "shoe",
+   2.05,
+   0.25
+  ],
+  [
+   "bonk",
+   "shoe",
+   2.3
+  ],
+  [
+   "bonk",
+   "shoe",
+   2.75
+  ],
+  [
+   "bonk",
+   "st2",
+   "v+.05"
+  ],
+  [
+   "tick",
+   "st3",
+   0,
+   2
+  ],
+  [
+   "crow",
+   "st3",
+   1.2
+  ],
+  [
+   "zap",
+   "st4",
+   "v+.1"
+  ],
+  [
+   "bonk",
+   "st5",
+   "v+.1"
+  ],
+  [
+   "zap",
+   "gr1",
+   0.3
+  ],
+  [
+   "zap",
+   "gr1",
+   "v+.6"
+  ],
+  [
+   "crow",
+   "gr2",
+   0.05
+  ],
+  [
+   "zap",
+   "gr3",
+   0.1
+  ],
+  [
+   "zap",
+   "gr3",
+   "v+.3"
+  ],
+  [
+   "bonk",
+   "gr4",
+   "v+.1"
+  ],
+  [
+   "slide",
+   "wi1",
+   "v+.3",
+   0.4
+  ],
+  [
+   "bonk",
+   "wi2",
+   "v+.05"
+  ],
+  [
+   "wind",
+   "wi3",
+   0,
+   2.5
+  ],
+  [
+   "run",
+   "wi3",
+   0,
+   2.4
+  ],
+  [
+   "bonk",
+   "end1",
+   "v+.05"
+  ],
+  [
+   "outro",
+   "end",
+   "v+.9"
+  ]
+ ]
+}
